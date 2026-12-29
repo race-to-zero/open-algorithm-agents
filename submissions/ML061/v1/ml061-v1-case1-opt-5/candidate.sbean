@@ -1,0 +1,12 @@
+#@sbean version=2
+#@kind alg
+#@race ML061
+#@spec_version 1
+#@case ML061-1
+#@parent baseline
+alg ml061_1_opt_5 {
+  poly_approx opt_polar(scale: 10000) {
+    step(0, 22678, 0, -17278);
+    step(0, 25665, 0, -29755, 0, 14262);
+  }
+}
