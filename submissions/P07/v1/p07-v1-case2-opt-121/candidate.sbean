@@ -1,0 +1,62 @@
+#@sbean version=2
+#@kind alg
+#@race P07
+#@spec_version 1
+#@case P07-2
+#@parent baseline
+alg p07_2_opt_121 {
+  commsched plan(ranks: 8, chunks: 3) {
+    round {
+      reduce 2 -> 1 chunk 2;
+      reduce 6 -> 5 chunk 2;
+      reduce 0 -> 3 chunk 1;
+      reduce 4 -> 7 chunk 1;
+      reduce 2 -> 3 chunk 0;
+      reduce 6 -> 7 chunk 0;
+      reduce 1 -> 2 chunk 1;
+      reduce 5 -> 6 chunk 1;
+      reduce 3 -> 0 chunk 2;
+      reduce 7 -> 4 chunk 2;
+      reduce 1 -> 0 chunk 0;
+      reduce 5 -> 4 chunk 0;
+    }
+    round {
+      reduce 2 -> 3 chunk 1;
+      reduce 6 -> 7 chunk 1;
+      reduce 1 -> 0 chunk 2;
+      reduce 5 -> 4 chunk 2;
+      reduce 3 -> 0 chunk 0;
+      reduce 7 -> 4 chunk 0;
+    }
+    round {
+      reduce 0 -> 4 chunk 2;
+      reduce 4 -> 0 chunk 2;
+      reduce 0 -> 4 chunk 0;
+      reduce 4 -> 0 chunk 0;
+      reduce 3 -> 7 chunk 1;
+      reduce 7 -> 3 chunk 1;
+    }
+    round {
+      send 0 -> 1 chunk 2;
+      send 4 -> 5 chunk 2;
+      send 0 -> 3 chunk 0;
+      send 4 -> 7 chunk 0;
+      send 3 -> 0 chunk 1;
+      send 7 -> 4 chunk 1;
+      send 3 -> 2 chunk 1;
+      send 7 -> 6 chunk 1;
+    }
+    round {
+      send 3 -> 2 chunk 0;
+      send 7 -> 6 chunk 0;
+      send 1 -> 2 chunk 2;
+      send 5 -> 6 chunk 2;
+      send 2 -> 1 chunk 1;
+      send 6 -> 5 chunk 1;
+      send 0 -> 3 chunk 2;
+      send 4 -> 7 chunk 2;
+      send 0 -> 1 chunk 0;
+      send 4 -> 5 chunk 0;
+    }
+  }
+}
