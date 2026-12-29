@@ -1,0 +1,26 @@
+#@sbean version=2
+#@kind alg
+#@race F01
+#@spec_version 1
+#@case F01-1
+#@parent baseline
+alg f01_1_opt_12 {
+  memsched main(capacity: 4, allow_recompute: false) {
+    load(0);
+    compute(2);
+    load(1);
+    compute(3);
+    evict(0);
+    compute(4);
+    evict(3);
+    compute(6);
+    evict(4);
+    compute(5);
+    evict(1);
+    evict(2);
+    compute(7);
+    evict(5);
+    evict(6);
+    store(7);
+  }
+}
