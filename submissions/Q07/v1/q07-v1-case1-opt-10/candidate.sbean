@@ -1,0 +1,46 @@
+#@sbean version=2
+#@kind alg
+#@race Q07
+#@spec_version 1
+#@case Q07-1
+#@parent baseline
+alg q07_1_opt_10 {
+  bitdag main(inputs: 8, outputs: 6, cost_mode: nonlinear) {
+    t0 = xor(x0, x1);
+    t1 = xor(x2, x3);
+    t2 = xor(x4, x5);
+    t3 = xor(x6, x7);
+    t4 = and(t0, t1);
+    t5 = and(t1, t2);
+    t6 = and(t2, t3);
+    t7 = and(t3, t0);
+    t8 = xor(x0, x4);
+    t9 = xor(x1, x5);
+    t10 = and(t8, t9);
+    t11 = xor(x2, x6);
+    t12 = xor(x3, x7);
+    t13 = and(t11, t12);
+    t14 = xor(t2, x7);
+    t15 = and(t4, t14);
+    t16 = xor(t3, x0);
+    t17 = and(t5, t16);
+    t18 = xor(t0, x5);
+    t19 = and(t6, t18);
+    t20 = xor(t1, x2);
+    t21 = and(t7, t20);
+    t22 = xor(t4, t10);
+    t23 = xor(t5, t13);
+    t24 = xor(t6, t15);
+    t25 = xor(t7, t17);
+    t26 = xor(t10, t13);
+    t27 = xor(t26, t19);
+    t28 = xor(t4, t6);
+    t29 = xor(t28, t21);
+    out[0] = t22;
+    out[1] = t23;
+    out[2] = t24;
+    out[3] = t25;
+    out[4] = t27;
+    out[5] = t29;
+  }
+}
