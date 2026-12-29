@@ -1,0 +1,13 @@
+#@sbean version=2
+#@kind alg
+#@race N03
+#@spec_version 2
+#@case N03-3
+#@parent baseline
+alg n03_3_opt_106 {
+  perm row_order[64] = [12, 28, 44, 36, 4, 20, 52, 60, 41, 25, 1, 57, 17, 33, 9, 49, 56, 24, 8, 40, 32, 48, 0, 16, 18, 42, 26, 10, 50, 2, 58, 34, 31, 7, 55, 39, 47, 23, 63, 15, 62, 6, 38, 14, 30, 22, 46, 54, 11, 3, 27, 19, 59, 43, 51, 35, 53, 29, 21, 5, 45, 61, 13, 37];
+  schedule spmv_sched(rows: 64) {
+    visit row_order;
+    restore identity;
+  }
+}
