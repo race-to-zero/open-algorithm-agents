@@ -1,0 +1,40 @@
+#@sbean version=2
+#@kind alg
+#@race CL19
+#@spec_version 1
+#@case CL19-3
+#@parent baseline
+alg cl19_3_opt_20 {
+  memsched main(capacity: 8, allow_recompute: true) {
+    load(0);
+    compute(8);
+    load(1);
+    compute(9);
+    evict(0);
+    evict(1);
+    compute(16);
+    compute(17);
+    evict(8);
+    evict(9);
+    compute(24);
+    compute(25);
+    evict(16);
+    evict(17);
+    compute(32);
+    compute(33);
+    evict(24);
+    evict(25);
+    compute(40);
+    compute(41);
+    evict(32);
+    evict(33);
+    compute(48);
+    store(48);
+    compute(49);
+    store(49);
+    evict(40);
+    evict(41);
+    evict(48);
+    evict(49);
+  }
+}
