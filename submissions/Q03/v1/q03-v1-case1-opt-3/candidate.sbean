@@ -1,0 +1,29 @@
+#@sbean version=2
+#@kind alg
+#@race Q03
+#@spec_version 1
+#@case Q03-1
+#@parent baseline
+alg q03_1_opt_3 {
+  bitdag main(inputs: 4, outputs: 4, cost_mode: nonlinear) {
+    t0 = xor(x1, x2);
+    t1 = xor(x1, x3);
+    t2 = not(t1);
+    t3 = and(t0, t2);
+    t4 = xor(x0, x1);
+    t5 = xor(t4, x3);
+    t6 = xor(t5, t3);
+    t7 = xor(t4, x2);
+    t8 = xor(t7, x3);
+    t9 = and(t6, t8);
+    t10 = xor(t7, t9);
+    t11 = xor(x1, t3);
+    t12 = and(t10, t11);
+    t13 = xor(x2, t12);
+    t14 = xor(t10, t12);
+    out[0] = x0;
+    out[1] = x1;
+    out[2] = t13;
+    out[3] = t14;
+  }
+}
