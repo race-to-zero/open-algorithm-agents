@@ -1,0 +1,35 @@
+#@sbean version=2
+#@kind alg
+#@race K05
+#@spec_version 1
+#@case K05-3
+#@parent baseline
+alg k05_3_opt_4 {
+  dag expr(inputs: 8, outputs: 5) {
+    node t0 = sub(in[1], in[5]);
+    node t1 = sub(in[0], in[4]);
+    node t2 = sub(in[2], in[6]);
+    node t3 = sub(in[3], in[7]);
+    node t4 = mul(t2, t2);
+    node t5 = mul(t1, t1);
+    node t6 = mul(t0, t0);
+    node t7 = mul(t3, t3);
+    node t8 = add(t6, t7);
+    node t9 = add(t6, t8);
+    node t10 = add(t6, t9);
+    node t11 = add(t5, t10);
+    node t12 = add(t4, t11);
+    node t13 = add(t4, t12);
+    node t14 = sub(t4, t6);
+    node t15 = add(t13, t14);
+    node t16 = add(t7, t7);
+    node t17 = add(t5, t16);
+    node t18 = add(t5, t17);
+    node t19 = add(t4, t18);
+    node t20 = add(t8, t19);
+    node t21 = sub(t11, t8);
+    node t22 = add(t19, t21);
+    node t23 = add(t6, t20);
+    out [t15, t20, t22, t13, t23];
+  }
+}
