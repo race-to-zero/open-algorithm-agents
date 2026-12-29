@@ -1,0 +1,17 @@
+#@sbean version=2
+#@kind alg
+#@race C06
+#@spec_version 1
+#@case C06-1
+#@parent baseline
+alg c06_1_opt_6 {
+  dag expr(inputs: 6, outputs: 3) {
+    node t0 = add(in[2], in[3]);
+    node t1 = add(in[1], t0);
+    node t2 = add(in[0], t1);
+    node t3 = add(t1, in[4]);
+    node t4 = add(t0, in[4]);
+    node t5 = add(t4, in[5]);
+    out [t2, t3, t5];
+  }
+}
