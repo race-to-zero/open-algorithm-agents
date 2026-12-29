@@ -1,0 +1,69 @@
+#@sbean version=2
+#@kind alg
+#@race K02
+#@spec_version 1
+#@case K02-2
+#@parent baseline
+alg k02_2_opt_10 {
+  dag expr(inputs: 10, outputs: 6) {
+    node t0 = sub(in[2], in[6]);
+    node t1 = sub(in[6], in[8]);
+    node t2 = sub(in[4], in[6]);
+    node t3 = sub(in[1], in[3]);
+    node t4 = sub(in[0], in[6]);
+    node t5 = sub(in[3], in[7]);
+    node t6 = sub(t0, t5);
+    node t7 = sub(in[1], in[7]);
+    node t8 = add(t5, t7);
+    node t9 = add(in[8], in[9]);
+    node t10 = sub(t9, in[2]);
+    node t11 = sub(in[1], t10);
+    node t12 = add(t0, t5);
+    node t13 = sub(in[4], in[5]);
+    node t14 = sub(in[2], t13);
+    node t15 = sub(in[1], t14);
+    node t16 = sub(in[0], in[3]);
+    node t17 = sub(t16, t13);
+    node t18 = sub(in[8], in[9]);
+    node t19 = sub(t16, t18);
+    node t20 = sub(in[0], in[4]);
+    node t21 = add(t0, t20);
+    node t22 = add(in[0], in[3]);
+    node t23 = sub(t22, t9);
+    node t24 = sub(in[1], in[2]);
+    node t25 = add(t18, t24);
+    node t26 = sub(in[0], in[8]);
+    node t27 = add(t0, t26);
+    node t28 = sub(in[3], in[5]);
+    node t29 = add(t20, t28);
+    node t30 = add(in[4], in[5]);
+    node t31 = sub(t30, in[2]);
+    node t32 = sub(in[1], t31);
+    node t33 = mul(t25, t11);
+    node t34 = mul(t17, t29);
+    node t35 = mul(t23, t19);
+    node t36 = mul(t0, t0);
+    node t37 = mul(t2, t21);
+    node t38 = mul(t1, t27);
+    node t39 = mul(t6, t12);
+    node t40 = mul(t8, t3);
+    node t41 = mul(t4, t4);
+    node t42 = mul(t32, t15);
+    node t43 = sub(t36, t39);
+    node t44 = add(t36, t43);
+    node t45 = add(t40, t41);
+    node t46 = add(t43, t45);
+    node t47 = add(t41, t42);
+    node t48 = sub(t47, t37);
+    node t49 = sub(t37, t48);
+    node t50 = sub(t36, t49);
+    node t51 = add(t34, t42);
+    node t52 = sub(t50, t51);
+    node t53 = add(t38, t41);
+    node t54 = add(t38, t53);
+    node t55 = add(t36, t54);
+    node t56 = sub(t55, t35);
+    node t57 = add(t33, t55);
+    out [t50, t46, t57, t52, t44, t56];
+  }
+}
