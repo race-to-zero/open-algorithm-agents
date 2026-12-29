@@ -1,0 +1,86 @@
+#@sbean version=2
+#@kind alg
+#@race D02
+#@spec_version 1
+#@case D02-3
+#@parent baseline
+alg d02_3_opt_60 {
+  tropdag main(inputs: 16, outputs: 16, semiring: max_plus) {
+    t0 = add(x6, 19);
+    t1 = add(x11, 18);
+    t2 = max(t0, t1);
+    t3 = add(x15, 21);
+    t4 = max(t3, t2);
+    t5 = add(x1, 7);
+    t6 = max(t5, x12);
+    t7 = add(x14, 15);
+    t8 = max(t7, t4);
+    t9 = add(x0, 2);
+    t10 = add(x2, 5);
+    t11 = max(t9, t10);
+    t12 = max(x7, t6);
+    t13 = add(x9, 2);
+    t14 = max(t13, t12);
+    t15 = add(x13, 7);
+    t16 = max(t15, t11);
+    t17 = add(x14, 4);
+    t18 = max(t17, t16);
+    t19 = add(x1, 12);
+    t20 = max(t19, t8);
+    t21 = add(t20, -9);
+    t22 = add(x14, -4);
+    t23 = max(t22, t14);
+    t24 = add(t23, 5);
+    t25 = max(t9, x3);
+    t26 = add(x6, 10);
+    t27 = max(t19, t26);
+    t28 = add(x12, 6);
+    t29 = max(t28, t20);
+    t30 = max(t5, t11);
+    t31 = add(x5, 9);
+    t32 = max(t31, t20);
+    t33 = add(x0, -1);
+    t34 = max(t33, t23);
+    t35 = add(x14, -2);
+    t36 = max(x11, t35);
+    t37 = add(t25, 1);
+    t38 = max(t37, t36);
+    t39 = add(x3, 5);
+    t40 = add(t23, 11);
+    t41 = max(t39, t40);
+    t42 = add(x6, 6);
+    t43 = max(t42, t18);
+    t44 = add(x13, -1);
+    t45 = max(t44, t38);
+    t46 = add(t20, -2);
+    t47 = max(x7, t46);
+    t48 = add(t47, 1);
+    t49 = add(t16, 2);
+    t50 = max(t49, t27);
+    t51 = add(t2, -8);
+    t52 = max(t51, t30);
+    t53 = add(t45, 7);
+    t54 = add(t45, 10);
+    t55 = add(t34, 8);
+    t56 = add(t43, 9);
+    t57 = add(t45, 19);
+    t58 = add(t43, 6);
+    t59 = add(t45, 16);
+    out[0] = t21;
+    out[1] = t53;
+    out[2] = t24;
+    out[3] = t43;
+    out[4] = t48;
+    out[5] = t54;
+    out[6] = t55;
+    out[7] = t56;
+    out[8] = t32;
+    out[9] = t57;
+    out[10] = t41;
+    out[11] = t58;
+    out[12] = t29;
+    out[13] = t59;
+    out[14] = t50;
+    out[15] = t52;
+  }
+}
