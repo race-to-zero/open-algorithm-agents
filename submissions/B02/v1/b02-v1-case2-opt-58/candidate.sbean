@@ -1,0 +1,69 @@
+#@sbean version=2
+#@kind alg
+#@race B02
+#@spec_version 1
+#@case B02-2
+#@parent E-B02-v1-PR884
+alg b02_2_opt_58 {
+  dag expr(inputs: 14, outputs: 14) {
+    node t0 = add(in[7], in[8]);
+    node t1 = add(in[10], in[12]);
+    node t2 = add(in[9], in[13]);
+    node t3 = add(in[3], in[4]);
+    node t4 = sub(in[8], in[6]);
+    node t5 = sub(t4, in[5]);
+    node t6 = sub(t2, in[12]);
+    node t7 = add(in[1], in[6]);
+    node t8 = add(in[0], in[1]);
+    node t9 = sub(t0, t1);
+    node t10 = add(in[4], in[7]);
+    node t11 = add(in[11], in[13]);
+    node t12 = sub(t5, in[4]);
+    node t13 = sub(t8, t11);
+    node t14 = add(in[4], t10);
+    node t15 = add(t0, t1);
+    node t16 = add(t0, t6);
+    node t17 = add(t14, t16);
+    node t18 = add(in[12], t7);
+    node t19 = add(in[8], t3);
+    node t20 = sub(t15, in[2]);
+    node t21 = sub(t8, in[3]);
+    node t22 = sub(in[10], in[5]);
+    node t23 = sub(in[1], t9);
+    node t24 = add(in[2], t18);
+    node t25 = sub(t12, t24);
+    node t26 = add(in[11], t5);
+    node t27 = sub(in[9], in[10]);
+    node t28 = sub(in[3], t9);
+    node t29 = sub(t14, t28);
+    node t30 = sub(t4, in[6]);
+    node t31 = sub(t27, t13);
+    node t32 = add(t10, t30);
+    node t33 = sub(t32, t6);
+    node t34 = sub(t3, in[5]);
+    node t35 = sub(t20, t4);
+    node t36 = sub(t22, in[5]);
+    node t37 = add(in[7], t31);
+    node t38 = add(in[7], t37);
+    node t39 = sub(t21, t36);
+    node t40 = add(t11, t39);
+    node t41 = sub(t13, t34);
+    node t42 = sub(t41, in[2]);
+    node t43 = add(in[9], t19);
+    node t44 = add(t9, t43);
+    node t45 = sub(t3, t12);
+    node t46 = sub(t1, t45);
+    node t47 = add(t5, t18);
+    node t48 = add(t3, t35);
+    node t49 = sub(t48, in[9]);
+    node t50 = add(t23, t26);
+    node t51 = sub(in[6], t50);
+    node t52 = add(in[5], t16);
+    node t53 = add(t4, t52);
+    node t54 = add(in[11], t15);
+    node t55 = add(t7, t54);
+    node t56 = add(t5, t47);
+    node t57 = add(in[13], t56);
+    out [t49, t53, t46, t42, t55, t29, t33, t57, t38, t51, t44, t17, t25, t40];
+  }
+}
