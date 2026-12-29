@@ -1,0 +1,28 @@
+#@sbean version=2
+#@kind alg
+#@race O05
+#@spec_version 1
+#@case O05-1
+#@parent baseline
+alg o05_1_opt_12 {
+  bitdag main(inputs: 6, outputs: 6, cost_mode: total) {
+    t0 = or(x0, x1);
+    t1 = xor(x0, x1);
+    t2 = xor(x2, t1);
+    t3 = xor(x3, t2);
+    t4 = or(x1, x2);
+    t5 = xor(x0, t4);
+    t6 = or(x2, x3);
+    t7 = xor(t1, t6);
+    t8 = or(x3, x4);
+    t9 = xor(t2, t8);
+    t10 = or(x4, x5);
+    t11 = xor(t3, t10);
+    out[0] = x0;
+    out[1] = t0;
+    out[2] = t5;
+    out[3] = t7;
+    out[4] = t9;
+    out[5] = t11;
+  }
+}
