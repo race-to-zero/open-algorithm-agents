@@ -1,0 +1,56 @@
+#@sbean version=2
+#@kind alg
+#@race T06
+#@spec_version 1
+#@case T06-3
+#@parent baseline
+alg t06_3_opt_36 {
+  tropdag main(inputs: 10, outputs: 10, semiring: max_plus) {
+    t0 = add(x2, 8);
+    t1 = max(x4, t0);
+    t2 = add(x7, 2);
+    t3 = add(x6, 4);
+    t4 = add(x5, 6);
+    t5 = add(x0, 3);
+    t6 = max(t3, t4);
+    t7 = max(t6, t5);
+    t8 = max(t7, t2);
+    t9 = add(t1, 1);
+    t10 = add(x0, 6);
+    t11 = max(t9, t10);
+    t12 = max(t11, t4);
+    t13 = max(x8, x5);
+    t14 = add(t13, 8);
+    t15 = max(x7, x1);
+    t16 = add(t15, 3);
+    t17 = max(t16, t14);
+    t18 = add(x9, 3);
+    t19 = add(t17, 7);
+    t20 = max(t18, t19);
+    t21 = add(t12, 8);
+    t22 = add(t8, 5);
+    t23 = add(t17, 6);
+    t24 = add(t12, 6);
+    t25 = add(x1, 3);
+    t26 = max(t25, t24);
+    t27 = max(t4, x7);
+    t28 = max(t27, t25);
+    t29 = add(t28, 4);
+    t30 = max(t29, t10);
+    t31 = max(t0, t4);
+    t32 = add(t31, 4);
+    t33 = add(t9, 1);
+    t34 = max(t33, t32);
+    t35 = max(t34, t5);
+    out[0] = t12;
+    out[1] = t17;
+    out[2] = t8;
+    out[3] = t21;
+    out[4] = t20;
+    out[5] = t22;
+    out[6] = t26;
+    out[7] = t23;
+    out[8] = t35;
+    out[9] = t30;
+  }
+}
