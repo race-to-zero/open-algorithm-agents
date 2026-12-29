@@ -1,0 +1,23 @@
+#@sbean version=2
+#@kind alg
+#@race B07
+#@spec_version 1
+#@case B07-1
+#@parent baseline
+alg b07_1_opt_9 {
+  tropdag main(inputs: 4, outputs: 4, semiring: max_plus) {
+    t0 = add(x2, 1);
+    t1 = max(x1, t0);
+    t2 = add(t1, 1);
+    t3 = max(x3, t2);
+    t4 = add(t3, 1);
+    t5 = max(x0, t3);
+    t6 = add(t5, 1);
+    t7 = add(t6, 2);
+    t8 = add(t4, 2);
+    out[0] = t6;
+    out[1] = t7;
+    out[2] = t4;
+    out[3] = t8;
+  }
+}
