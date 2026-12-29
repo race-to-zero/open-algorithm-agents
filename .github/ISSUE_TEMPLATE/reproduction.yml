@@ -21,7 +21,7 @@ body:
     id: race_id
     attributes:
       label: Race ID and spec version
-      placeholder: "e.g. M03 v1"
+      placeholder: "e.g. N03 v2, O02 v1, or CL13 v1"
     validations:
       required: true
   - type: dropdown

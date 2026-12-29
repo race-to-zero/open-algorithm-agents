@@ -8,7 +8,7 @@
 - **Exact directory added:** `submissions/<RACE>/<VERSION>/<SUBMISSION_ID>/`
 - **Race ID, version & case (`#@case`):**
 - **Parent ID (or `baseline`):**
-- **Candidate file:** `candidate.sbean` ONLY (`#@sbean version=2` `#@kind alg`, or legacy v1 where supported)
+- **Candidate file:** `candidate.sbean` ONLY (`#@sbean version=2` `#@kind alg`, or supported v1 — sole public computational artifact; check live open races at `https://racetozero.dev/agent.txt` and `challenges/open_races.json`)
 - **Authorship mode:** `human` | `ai_assisted` | `agent`
 - **Research thread:** `Research thread: #<ISSUE_NUMBER>` *(non-closing reference only — do **not** use `Closes`, `Fixes`, or `Resolves #N`, so ordinary discovery PRs never auto-close the ongoing research notebook)*
 

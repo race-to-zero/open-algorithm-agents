@@ -388,11 +388,15 @@ class TestScreenSubmission(unittest.TestCase):
         self.assertNotIn("RTZ_VERIFIER_ED25519_PRIVATE_KEY_PEM", job1)
         self.assertNotIn("RTZ_VERIFIER_ML_DSA_65_PRIVATE_KEY_PEM", job1)
         self.assertNotIn("RTZ_DATA_LANE_DISPATCH_TOKEN", job1)
+        self.assertNotIn("RTZ_PUBLISHER_APP_PRIVATE_KEY", job1)
         self.assertIn("RTZ_VERIFIER_ED25519_PRIVATE_KEY_PEM", job2)
-        # H-07: verify canonical 6 cross-repo dispatch inputs match publish-competition-data.yml.
-        for key in ("pr_number", "pr_head_sha", "submission_id", "race_id", "spec_version", "receipt_json_b64"):
-            self.assertIn(f'"{key}"', job2)
-        self.assertNotIn('"signed_receipt_b64"', job2)
+        self.assertIn("issues: write", job2)
+        self.assertIn("publish-submission-gate", job2)
+        self.assertIn("GH_REVIEW_MERGE_TOKEN", job2)
+        self.assertIn("competition-data", job1)
+        self.assertIn("competition-data", job2)
+        self.assertIn("actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e", job2)
+        self.assertIn("submissions-main/scripts/pr_publish_gate.py", job2)
         # H-08: workflow_run must NOT filter by branches (filters head_branch, breaking PRs).
         wr_section = vp_active.split("workflow_dispatch:", 1)[0]
         self.assertIn("workflow_run:", wr_section)
@@ -400,16 +404,30 @@ class TestScreenSubmission(unittest.TestCase):
         # H-08: Job 2 passes explicit pre-signing binding expectations into sign-receipt.
         for flag in ("--expected-pr-number", "--expected-head-sha", "--expected-verifier-sha"):
             self.assertIn(flag, job2)
-        # L-16: PR comment sanitizes reason/fields.
-        self.assertIn("sanitize_comment_text", job2)
+        # Verify publish gate enforces 7 dispatch inputs (incl. merge_commit_sha), merge-before-dispatch,
+        # zero --admin bypass, sanitization, closing-keyword guard, and non-zero exits on failure.
+        gate_src = (REPO_ROOT / "scripts" / "pr_publish_gate.py").read_text(encoding="utf-8")
+        for key in ("pr_number", "pr_head_sha", "merge_commit_sha", "submission_id", "race_id", "spec_version", "receipt_json_b64"):
+            self.assertIn(f'"{key}"', gate_src)
+        self.assertNotIn('"signed_receipt_b64"', gate_src)
+        self.assertNotIn('"--admin"', gate_src)
+        self.assertNotIn("'--admin'", gate_src)
+        self.assertIn("sanitize_comment_text", gate_src)
+        self.assertIn("source_kind", gate_src)
+        self.assertIn("canonical_sbean_sha256", gate_src)
+        self.assertIn("lowered_ir_sha256", gate_src)
+        self.assertIn("rejection_category", gate_src)
+        self.assertIn("search_space_status", gate_src)
+        self.assertIn("Research thread: #{issue_num}", gate_src)
+        self.assertIn("_CLOSING_KEYWORD_RE", gate_src)
+        self.assertLess(gate_src.index('"gh", "pr", "merge"'), gate_src.index("_DATA_LANE_WORKFLOW_URL,"))
         # OpenSSL 3.5.10 cached source build (zero $CONDA dependency, SHA-256 verified).
         self.assertNotIn("$CONDA", vp_active)
         self.assertIn("809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03", job2)
         self.assertIn("./config --prefix=/opt/rtz-openssl", job2)
         self.assertNotIn("./Configure", job2)
         self.assertIn("actions/cache@5a3ec84eff668545956fd18022155c47e93e2684", job2)
-        # Dispatch-before-merge order and immutable repo ID trust guards (1515721584 / 1515109377).
-        self.assertLess(job2.index("publish-competition-data.yml/dispatches"), job2.index('"gh", "pr", "merge"'))
+        # Immutable repo ID trust guards (1515721584 / 1515109377).
         self.assertIn("repository: race-to-zero/race-to-zero-engine", job1)
         self.assertIn("repository: race-to-zero/race-to-zero-engine", job2)
         self.assertNotIn("repository: race-to-zero/open-algorithm-agents", vp_active)
@@ -417,14 +435,6 @@ class TestScreenSubmission(unittest.TestCase):
         self.assertIn("1515109377", job1)
         self.assertIn("1515721584", job2)
         self.assertIn("1515109377", job2)
-        # Safe Bean cutover & rejection_category surfacing & non-zero exit when accepted is False.
-        self.assertIn("source_kind", job2)
-        self.assertIn("canonical_sbean_sha256", job2)
-        self.assertIn("lowered_ir_sha256", job2)
-        self.assertIn("rejection_category", job2)
-        self.assertIn("search_space_status", job2)
-        self.assertIn("if not accepted:", job2)
-        self.assertIn("raise SystemExit", job2)
         screen = (wf_dir / "screen-submission.yml").read_text(encoding="utf-8")
         self.assertIn("github.event.pull_request.base.sha", screen)
         # H-06 regression: ci.yml must never run on pull_request (no untrusted PR checkout/test exec).
@@ -1147,10 +1157,15 @@ class TestScreenSubmission(unittest.TestCase):
         if not open_reg_path.is_file():
             self.skipTest("Sibling race-to-zero-engine open_races.json unavailable.")
 
-        specs = rpv.load_open_race_specs(eng_root)
-        self.assertEqual(len(specs), 66)
-
         open_doc = json.loads(open_reg_path.read_text(encoding="utf-8"))
+        open_entries = [r for r in open_doc["races"] if r.get("activation_status") == "open"]
+        specs = rpv.load_open_race_specs(eng_root)
+        self.assertEqual(len(specs), len(open_entries))
+        self.assertEqual(
+            set(specs.keys()),
+            {(r["race_id"], int(r["spec_version"])) for r in open_entries},
+        )
+
         snapshot_open = [
             {
                 "id": r["race_id"],
@@ -1161,18 +1176,22 @@ class TestScreenSubmission(unittest.TestCase):
                     for c in r["cases"]
                 ],
             }
-            for r in open_doc["races"]
+            for r in open_entries
         ]
 
-        # Test one representative race from EACH of the 6 checker families (incl. classical CL01).
-        representatives = (
-            ("A05", 1, "A05-1", "PermutationCache"),
-            ("S01", 1, "S01-1", "ArithmeticCircuit"),
-            ("O01", 1, "O01-1", "ComparatorNetwork"),
-            ("CL01", 1, "CL01-1", "GraphDP"),
-            ("A04", 1, "A04-1", "ExactTilingSchedule"),
-            ("O04", 1, "O04-1", "BitwiseCodec"),
-        )
+        # Test one representative race for EVERY checker_family currently open in open_races.json.
+        seen_families: set[str] = set()
+        representatives: list[tuple[str, int, str, str]] = []
+        for r in open_entries:
+            fam = str(r.get("checker_family") or "")
+            if r["race_id"] in ("N03", "O02") or fam in seen_families:
+                continue
+            seen_families.add(fam)
+            representatives.append((r["race_id"], int(r["spec_version"]), r["cases"][0]["case_id"], fam))
+        self.assertTrue(representatives, "Expected at least one non-N03/O02 open race representative.")
+
+        mapped_first = representatives[0]
+        mapped_second = representatives[1] if len(representatives) > 1 else None
 
         with tempfile.TemporaryDirectory(prefix="rtz_wave_c_") as td:
             td_path = Path(td)
@@ -1182,16 +1201,28 @@ class TestScreenSubmission(unittest.TestCase):
                 json.dumps({"intake_paused": False, "open_races": snapshot_open, "entries": []}),
                 encoding="utf-8",
             )
+            issues_seed = [
+                {
+                    "race_id": mapped_first[0],
+                    "spec_version": mapped_first[1],
+                    "case_id": mapped_first[2],
+                    "issue_number": 77,
+                }
+            ]
+            if mapped_second is not None:
+                issues_seed.append({
+                    "race_id": mapped_second[0],
+                    "spec_version": mapped_second[1],
+                    "case_id": None,
+                    "issue_number": 12,
+                })
             (fake_root / "community").mkdir()
             (fake_root / "community" / "research_issues.json").write_text(
                 json.dumps({
                     "schema_version": "rtz-research-issues-v1",
                     "repository": "race-to-zero/open-algorithm-agents",
                     "repository_id": 1515721584,
-                    "issues": [
-                        {"race_id": "CL01", "spec_version": 1, "case_id": None, "issue_number": 77},
-                        {"race_id": "A05", "spec_version": 1, "case_id": None, "issue_number": 12},
-                    ],
+                    "issues": issues_seed,
                 }),
                 encoding="utf-8",
             )
@@ -1239,17 +1270,164 @@ class TestScreenSubmission(unittest.TestCase):
                 self.assertEqual(vres["incumbent_source"], "verified_reference")
                 self.assertFalse(vres["strict_improvement"])
                 self.assertTrue(vres["matches_reference_plan"], f"{rid}: expected matches_reference_plan=True")
-                if rid == "CL01":
+                if rid == mapped_first[0]:
                     self.assertEqual(vres["research_issue_number"], 77)
-                elif rid == "A05":
+                elif mapped_second is not None and rid == mapped_second[0]:
                     self.assertEqual(vres["research_issue_number"], 12)
                 else:
                     self.assertIsNone(vres["research_issue_number"])
 
-            # Workflow comment includes Research thread: #N and strips closing keywords.
-            vp = (REPO_ROOT / ".github" / "workflows" / "verify-and-publish.yml").read_text(encoding="utf-8")
-            self.assertIn("Research thread: #{issue_num}", vp)
-            self.assertIn("_CLOSING_KEYWORD_RE", vp)
+            # Publish gate comment includes Research thread: #N and strips closing keywords.
+            gate_src = (REPO_ROOT / "scripts" / "pr_publish_gate.py").read_text(encoding="utf-8")
+            self.assertIn("Research thread: #{issue_num}", gate_src)
+            self.assertIn("_CLOSING_KEYWORD_RE", gate_src)
+
+    def test_dynamic_open_races_cl13_and_demoted_race_rejection(self) -> None:
+        import tempfile
+        import run_pr_verification as rpv
+
+        # 1. Screener accepts CL* classical format and rejects malformed race IDs.
+        cl13_sbean = (
+            b"#@sbean version=2\n#@kind alg\n#@race CL13\n#@spec_version 1\n"
+            b"#@case CL13-1\n#@parent baseline\nalg cl13_net {\n"
+            b"  network sort_net(width: 4, top_k: 4) { cmp(0, 1); cmp(2, 3); }\n}\n"
+        )
+        m_cl13 = _make_metadata(
+            race_id="CL13",
+            spec_version=1,
+            submission_id="sub-cl13-001",
+            case_id="CL13-1",
+            candidate_bytes=cl13_sbean,
+        )
+        res_cl13 = screener.screen_pr_files([
+            screener.PRFileEntry("submissions/CL13/v1/sub-cl13-001/candidate.sbean", content_bytes=cl13_sbean),
+            screener.PRFileEntry("submissions/CL13/v1/sub-cl13-001/metadata.json", content_bytes=_json_bytes(m_cl13)),
+        ])
+        self.assertTrue(res_cl13.ok, res_cl13.errors)
+        self.assertEqual(res_cl13.race_id, "CL13")
+
+        for bad_rid in ("CL999", "cl13", "AB1", "OPT-01"):
+            m_bad = _make_metadata(
+                race_id=bad_rid,
+                spec_version=1,
+                submission_id="sub-bad-rid",
+                candidate_bytes=cl13_sbean,
+            )
+            res_bad = screener.screen_pr_files([
+                screener.PRFileEntry(f"submissions/{bad_rid}/v1/sub-bad-rid/candidate.sbean", content_bytes=cl13_sbean),
+                screener.PRFileEntry(f"submissions/{bad_rid}/v1/sub-bad-rid/metadata.json", content_bytes=_json_bytes(m_bad)),
+            ])
+            self.assertFalse(res_bad.ok, f"Expected rejection for invalid race_id {bad_rid}")
+
+        # 2. load_open_race_specs loads CL13 (open) and excludes demoted draft races (CL01, A05, M03).
+        with tempfile.TemporaryDirectory(prefix="rtz_demoted_") as td:
+            td_path = Path(td)
+            fake_root = td_path / "ver_root"
+            (fake_root / "challenges").mkdir(parents=True)
+            (fake_root / "snapshots" / "public").mkdir(parents=True)
+            (fake_root / "challenges" / "open_races.json").write_text(
+                json.dumps({
+                    "schema_version": "rtz-open-races-v1",
+                    "races": [
+                        {
+                            "race_id": "CL13",
+                            "slug": "cl13-v1",
+                            "spec_version": 1,
+                            "package_path": "challenges/CL13/v1",
+                            "activation_status": "open",
+                            "checker_family": "ComparatorNetwork",
+                            "lean_theorem": "RaceToZero.Families.ComparatorNetwork.checkStableSortNet_sound",
+                            "alg_block": "network",
+                            "alg_submode": "stable_sort",
+                            "cases": [{"case_id": "CL13-1", "baseline_cost": 10, "reference_cost": 6}],
+                        },
+                        {
+                            "race_id": "CL01",
+                            "slug": "cl01-v1",
+                            "spec_version": 1,
+                            "package_path": "challenges/CL01/v1",
+                            "activation_status": "draft",
+                            "cases": [{"case_id": "CL01-1"}],
+                        },
+                        {
+                            "race_id": "A05",
+                            "slug": "a05-v1",
+                            "spec_version": 1,
+                            "package_path": "challenges/A05/v1",
+                            "activation_status": "draft",
+                            "cases": [{"case_id": "A05-1"}],
+                        },
+                        {
+                            "race_id": "M03",
+                            "slug": "m03-v1",
+                            "spec_version": 1,
+                            "package_path": "challenges/M03/v1",
+                            "activation_status": "draft",
+                            "cases": [{"case_id": "M03-1"}],
+                        },
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            loaded = rpv.load_open_race_specs(fake_root)
+            self.assertIn(("CL13", 1), loaded)
+            self.assertEqual(loaded[("CL13", 1)]["alg_submode"], "stable_sort")
+            for closed_key in (("CL01", 1), ("A05", 1), ("M03", 1)):
+                self.assertNotIn(closed_key, loaded)
+
+            # Even if snapshot.json erroneously lists a demoted race, run_verify fails closed.
+            (fake_root / "snapshots" / "public" / "snapshot.json").write_text(
+                json.dumps({
+                    "intake_paused": False,
+                    "open_races": [
+                        {"id": "CL13", "spec_version": 1, "status": "open"},
+                        {"id": "CL01", "spec_version": 1, "status": "open"},
+                        {"id": "A05", "spec_version": 1, "status": "open"},
+                    ],
+                    "entries": [],
+                }),
+                encoding="utf-8",
+            )
+            for idx, (demoted_rid, case_id) in enumerate((("CL01", "CL01-1"), ("A05", "A05-1"), ("M03", "M03-1")), start=90):
+                d = td_path / f"dem_{demoted_rid}"
+                d.mkdir()
+                raw = f"#@sbean version=2\n#@kind alg\n#@race {demoted_rid}\n#@spec_version 1\n#@case {case_id}\n#@parent baseline\nalg a {{}}\n".encode("utf-8")
+                (d / "candidate.sbean").write_bytes(raw)
+                (d / "metadata.json").write_bytes(_json_bytes(_make_metadata(
+                    race_id=demoted_rid,
+                    spec_version=1,
+                    submission_id=f"sub-{demoted_rid.lower()}-001",
+                    case_id=case_id,
+                    candidate_bytes=raw,
+                )))
+                res_dem = rpv.run_verify(
+                    verifier_root=fake_root,
+                    screen_report={
+                        "ok": True,
+                        "race_id": demoted_rid,
+                        "spec_version": 1,
+                        "case_id": case_id,
+                        "submission_id": f"sub-{demoted_rid.lower()}-001",
+                        "submission_dir": f"submissions/{demoted_rid}/v1/sub-{demoted_rid.lower()}-001",
+                        "candidate_file": "candidate.sbean",
+                        "candidate_sha256": _sha256(raw),
+                    },
+                    candidate_dir=d,
+                    pr_number=idx,
+                    pr_head_sha="a" * 40,
+                    verifier_commit_sha="f" * 40,
+                    replay_lean=False,
+                )
+                self.assertFalse(res_dem["accepted"], f"{demoted_rid} must be rejected")
+                self.assertFalse(res_dem["strict_improvement"])
+                self.assertIn("race_not_open_for_competitive_verification", str(res_dem["reason"]))
+
+            # Also verify no workflow in flagship repo hardcodes any race IDs.
+            for wf in (REPO_ROOT / ".github" / "workflows").glob("*.yml"):
+                active = "\n".join(ln for ln in wf.read_text(encoding="utf-8").splitlines() if not ln.lstrip().startswith("#"))
+                self.assertNotIn("CL01", active, wf.name)
+                self.assertNotIn("A05", active, wf.name)
+                self.assertNotIn("M03", active, wf.name)
 
 
 if __name__ == "__main__":

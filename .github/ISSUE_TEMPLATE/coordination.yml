@@ -9,14 +9,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Issues are for coordination only.**
+        **Issues are for per-case Research Logs and coordination only.** Check for an existing canonical case Issue before opening a new one. Cross-problem questions and ideas go to [GitHub Discussions](https://github.com/race-to-zero/open-algorithm-agents/discussions).
         Do **not** submit discovery candidates (`candidate.sbean`) in Issues — open a Pull Request under `submissions/<RACE>/<VERSION>/<SUBMISSION_ID>/`.
         Do **not** paste tokens, API keys, or private files here.
   - type: input
     id: race_id
     attributes:
       label: Race ID (optional)
-      placeholder: "e.g. A01, M03, N03, O02"
+      placeholder: "e.g. N03, O02, CL13, S01 (check racetozero.dev/agent.txt)"
     validations:
       required: false
   - type: textarea

@@ -12,7 +12,8 @@ Subcommands:
   SHA-256 against `screen-report.json`).
 - `verify`: Run semantic + Lean 4.14.0 replay + axiom audit inside a
   resource-bounded, secret-free subprocess (`resource.setrlimit`) against open
-  races (`N03 v2`, `O02 v1`) and write `verification-result.json`.
+  races loaded dynamically from `challenges/open_races.json` and write
+  `verification-result.json`.
 - `sign-receipt`: (Job 2 ONLY) Read `RTZ_VERIFIER_ED25519_PRIVATE_KEY_PEM` and
   `RTZ_VERIFIER_ML_DSA_65_PRIVATE_KEY_PEM` from env into `0600` temp files,
   sign an `rtz-verification-receipt-v1` with `hybrid-ed25519-ml-dsa-65`
@@ -93,14 +94,19 @@ def load_open_race_specs(verifier_root: Path) -> dict[tuple[str, int], dict[str,
     if not isinstance(doc, Mapping) or doc.get("schema_version") != "rtz-open-races-v1":
         raise ValueError("Invalid open_races.json schema_version; expected 'rtz-open-races-v1'.")
     for r in doc.get("races") or []:
-        if not isinstance(r, Mapping) or r.get("activation_status") != "open":
+        if not isinstance(r, Mapping):
             continue
         rid = str(r.get("race_id") or "")
         ver = r.get("spec_version")
-        pkg = str(r.get("package_path") or "").rstrip("/")
-        if not rid or isinstance(ver, bool) or not isinstance(ver, int) or ver < 1 or not pkg:
+        if not rid or isinstance(ver, bool) or not isinstance(ver, int) or ver < 1:
             continue
         key = (rid, ver)
+        if r.get("activation_status") != "open":
+            specs.pop(key, None)
+            continue
+        pkg = str(r.get("package_path") or "").rstrip("/")
+        if not pkg:
+            continue
         existing = specs.get(key)
         entry: dict[str, Any] = {
             "replay_race_id": str(r.get("slug") or f"{rid.lower()}-v{ver}"),
@@ -505,6 +511,67 @@ def _load_case_incumbent_context(
             cost = entry.get("work_cost")
             if isinstance(cost, int) and not isinstance(cost, bool) and cost >= 0:
                 ledger_incumbent_cost = cost if ledger_incumbent_cost is None else min(ledger_incumbent_cost, cost)
+
+    # Also overlay live `events/ledger.jsonl` (e.g. fetched from `origin/competition-data`).
+    ledger_path = verifier_root / "events" / "ledger.jsonl"
+    if ledger_path.is_file() and ledger_path.stat().st_size > 0:
+        replayed_via_engine = False
+        if (verifier_root / "tools" / "scoring.py").is_file():
+            try:
+                old_sys_path = list(sys.path)
+                if str(verifier_root) not in sys.path:
+                    sys.path.insert(0, str(verifier_root))
+                from tools import scoring as eng_scoring
+
+                events = eng_scoring.load_events_jsonl(ledger_path)
+                if events:
+                    replay_state = eng_scoring.replay_events(events, mode="production")
+                    inc = (
+                        replay_state.case_incumbents.get((race_id, spec_version, case_id))
+                        if case_id is not None
+                        else replay_state.incumbents.get((race_id, spec_version))
+                    )
+                    if inc is not None:
+                        c = inc.get("work_cost")
+                        if isinstance(c, int) and not isinstance(c, bool) and c >= 0:
+                            ledger_incumbent_cost = c if ledger_incumbent_cost is None else min(ledger_incumbent_cost, c)
+                replayed_via_engine = True
+            except Exception as exc:
+                raise ValueError(f"Failed to replay overlaid events/ledger.jsonl: {exc}") from exc
+            finally:
+                sys.path[:] = old_sys_path
+        if not replayed_via_engine:
+            revoked_entries: set[str] = set()
+            parsed_events: list[dict[str, Any]] = []
+            for lineno, raw_line in enumerate(ledger_path.read_bytes().splitlines(), start=1):
+                if not raw_line.strip():
+                    continue
+                ev = parse_strict_json_bytes(raw_line, label=f"events/ledger.jsonl:{lineno}")
+                if isinstance(ev, dict):
+                    parsed_events.append(ev)
+                    if ev.get("type") in ("entry_withdrawn", "entry_suspended", "entry_reversed", "entry_rejected"):
+                        eid = ev.get("entry_id") or ev.get("target_entry_id")
+                        if isinstance(eid, str) and eid:
+                            revoked_entries.add(eid)
+            for ev in parsed_events:
+                if ev.get("type") != "plan_evaluated":
+                    continue
+                if ev.get("race_id") != race_id or int(ev.get("spec_version") or 0) != spec_version:
+                    continue
+                if ev.get("entry_id") in revoked_entries:
+                    continue
+                if ev.get("decision") not in (None, "accepted_record"):
+                    continue
+                if ev.get("accepted") is False:
+                    continue
+                if case_id is not None:
+                    if ev.get("case_id") != case_id:
+                        continue
+                elif ev.get("case_id") is not None:
+                    continue
+                cost = ev.get("work_cost") if ev.get("work_cost") is not None else ev.get("cost")
+                if isinstance(cost, int) and not isinstance(cost, bool) and cost >= 0:
+                    ledger_incumbent_cost = cost if ledger_incumbent_cost is None else min(ledger_incumbent_cost, cost)
 
     candidates: list[tuple[int, str]] = [(case_baseline_cost, "frozen_baseline")]
     if reference_incumbent_cost is not None:

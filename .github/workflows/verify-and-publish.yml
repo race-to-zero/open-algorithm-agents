@@ -38,7 +38,7 @@ on:
       verifier_ref:
         description: "Exact 40-char lowercase hex commit SHA of race-to-zero/race-to-zero-engine verifier."
         required: true
-        default: "fc35c6265eaac5888c942c060b4398bd4fd5120f"
+        default: "8a5f3f189d8e15f3f9b8915ca72ac5893d28455d"
         type: string
 
 permissions:
@@ -158,7 +158,7 @@ jobs:
                   )
               )
               # Pin workflow_run verification to the reviewed, CI-green race-to-zero-engine commit.
-              vref = "fc35c6265eaac5888c942c060b4398bd4fd5120f"
+              vref = "8a5f3f189d8e15f3f9b8915ca72ac5893d28455d"
               if not re.fullmatch(r"[0-9a-f]{40}", vref):
                   raise SystemExit(f"ERROR: invalid pinned verifier SHA {vref!r}")
 
@@ -213,6 +213,20 @@ jobs:
           rm -f "$archive"
           echo "/opt/lean-4.14.0-linux/bin" >> "$GITHUB_PATH"
 
+      - name: Overlay live competition-data ledger if branch exists (read-only)
+        run: |
+          set -euo pipefail
+          if git ls-remote --heads https://github.com/race-to-zero/race-to-zero-engine.git competition-data | grep -q 'refs/heads/competition-data'; then
+            git -C verifier fetch --depth=1 https://github.com/race-to-zero/race-to-zero-engine.git competition-data
+            if git -C verifier cat-file -e FETCH_HEAD:events/ledger.jsonl 2>/dev/null; then
+              mkdir -p verifier/events
+              git -C verifier show FETCH_HEAD:events/ledger.jsonl > verifier/events/ledger.jsonl
+              echo "Overlaid live competition-data events/ledger.jsonl ($(wc -c < verifier/events/ledger.jsonl) bytes)."
+            fi
+          else
+            echo "competition-data branch not present yet; using main ledger."
+          fi
+
       - name: Build Lean 4.14.0 workspace, verify allowed axioms, and run isolated PR replay
         env:
           PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
@@ -258,9 +272,13 @@ jobs:
       needs.verify-submission.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: publish-submission-gate
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
+      issues: write
       attestations: read
     steps:
       - name: Verify immutable repository IDs before signing or dispatch (flagship 1515721584, engine 1515109377)
@@ -379,156 +397,73 @@ jobs:
           path: signed-receipt.json
           if-no-files-found: error
 
-      - name: Comment PR summary, merge verified winner (head-SHA pinned), and dispatch data lane
+      - name: Overlay live competition-data ledger before pre-merge incumbent check
+        run: |
+          set -euo pipefail
+          if git ls-remote --heads https://github.com/race-to-zero/race-to-zero-engine.git competition-data | grep -q 'refs/heads/competition-data'; then
+            git -C verifier fetch --depth=1 https://github.com/race-to-zero/race-to-zero-engine.git competition-data
+            if git -C verifier cat-file -e FETCH_HEAD:events/ledger.jsonl 2>/dev/null; then
+              mkdir -p verifier/events
+              git -C verifier show FETCH_HEAD:events/ledger.jsonl > verifier/events/ledger.jsonl
+              echo "Overlaid live competition-data events/ledger.jsonl ($(wc -c < verifier/events/ledger.jsonl) bytes)."
+            fi
+          else
+            echo "competition-data branch not present yet; using main ledger."
+          fi
+
+      - name: Check optional GitHub App dispatch credentials
+        id: app_check
+        env:
+          RTZ_PUBLISHER_APP_ID: ${{ secrets.RTZ_PUBLISHER_APP_ID }}
+          RTZ_PUBLISHER_APP_PRIVATE_KEY: ${{ secrets.RTZ_PUBLISHER_APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "${RTZ_PUBLISHER_APP_ID:-}" ] && [ -n "${RTZ_PUBLISHER_APP_PRIVATE_KEY:-}" ]; then
+            echo "has_app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_app=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mint Token 1 (dedicated App reviewer/merge token scoped to open-algorithm-agents)
+        id: reviewer_token
+        if: steps.app_check.outputs.has_app == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.RTZ_PUBLISHER_APP_ID }}
+          private-key: ${{ secrets.RTZ_PUBLISHER_APP_PRIVATE_KEY }}
+          owner: race-to-zero
+          repositories: open-algorithm-agents
+          permission-pull-requests: write
+          permission-contents: write
+          permission-issues: write
+
+      - name: Mint Token 2 (dedicated App dispatch token scoped to race-to-zero-engine)
+        id: app_token
+        if: steps.app_check.outputs.has_app == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.RTZ_PUBLISHER_APP_ID }}
+          private-key: ${{ secrets.RTZ_PUBLISHER_APP_PRIVATE_KEY }}
+          owner: race-to-zero
+          repositories: race-to-zero-engine
+          permission-actions: write
+
+      - name: Run fail-closed approval, merge, Research Issue update, and data-lane dispatch gate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REVIEW_MERGE_TOKEN: ${{ steps.reviewer_token.outputs.token }}
           GITHUB_REPOSITORY_SLUG: ${{ github.repository }}
           PR_NUMBER: ${{ needs.verify-submission.outputs.pr_number }}
           EXPECTED_HEAD_SHA: ${{ needs.verify-submission.outputs.expected_head_sha }}
+          RTZ_APP_DISPATCH_TOKEN: ${{ steps.app_token.outputs.token }}
           RTZ_DATA_LANE_DISPATCH_TOKEN: ${{ secrets.RTZ_DATA_LANE_DISPATCH_TOKEN }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import base64, json, os, pathlib, subprocess, sys, urllib.request
-          sys.path.insert(0, "submissions-main/scripts")
-          import run_pr_verification as rpv
-
-          repo = os.environ["GITHUB_REPOSITORY_SLUG"]
-          pr_num = os.environ["PR_NUMBER"]
-          expected_head = os.environ["EXPECTED_HEAD_SHA"]
-          dispatch_token = os.environ.get("RTZ_DATA_LANE_DISPATCH_TOKEN", "").strip()
-
-          res = rpv.parse_strict_json_bytes(open("verification-result.json", "rb").read(), label="verification-result.json")
-          signed = rpv.parse_strict_json_bytes(open("signed-receipt.json", "rb").read(), label="signed-receipt.json")
-
-          accepted = res.get("accepted") is True
-          proof_engine = str(res.get("proof_engine") or "")
-          theorem = str(res.get("theorem") or "").strip()
-          axioms = res.get("axioms") if isinstance(res.get("axioms"), list) else []
-          allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
-          axioms_ok = all(isinstance(a, str) and a in allowed_axioms for a in axioms)
-          case_id = res.get("case_id")
-          all_cases_present = res.get("all_cases_present")
-          case_id_ok = (all_cases_present is True) or (isinstance(case_id, str) and bool(case_id.strip()))
-          authorship_mode = str(res.get("authorship_mode") or "")
-          authorship_ok = authorship_mode in ("human", "ai_assisted", "agent")
-          improved = res.get("strict_improvement") is True
-          head_match = res.get("pr_head_sha") == expected_head
-          eligible = (
-              accepted
-              and proof_engine == "lean-4.14.0-isolated"
-              and bool(theorem)
-              and axioms_ok
-              and case_id_ok
-              and authorship_ok
-              and improved
-              and head_match
-          )
-
-          safe_race = rpv.sanitize_comment_text(res.get("race_id"), max_len=32)
-          safe_case = rpv.sanitize_comment_text(case_id, max_len=64)
-          safe_auth = rpv.sanitize_comment_text(authorship_mode, max_len=32)
-          safe_src = rpv.sanitize_comment_text(res.get("incumbent_source"), max_len=32)
-          safe_status = rpv.sanitize_comment_text(res.get("search_space_status"), max_len=48)
-          safe_strat = rpv.sanitize_comment_text(res.get("proof_strategy"), max_len=48)
-          safe_rej = rpv.sanitize_comment_text(res.get("rejection_category"), max_len=48)
-          safe_reason = rpv.sanitize_comment_text(res.get("reason"), max_len=240)
-          issue_num = res.get("research_issue_number")
-          if not isinstance(issue_num, int) or isinstance(issue_num, bool) or issue_num < 1:
-              issue_num = rpv.lookup_research_issue_number(
-                  pathlib.Path("verifier"),
-                  res.get("race_id"),
-                  int(res.get("spec_version") or 0),
-                  case_id if isinstance(case_id, str) else None,
-              )
-          lines = [
-              "### Race to Zero Automated Verification Summary",
-              f"- Race: `{safe_race} v{res.get('spec_version')}` (case `{safe_case}`)",
-              f"- Source format: `{rpv.sanitize_comment_text(res.get('source_kind') or 'sbean', max_len=24)}`",
-              f"- Authorship mode: `{safe_auth}`",
-              f"- PR head SHA: `{rpv.sanitize_comment_text(res.get('pr_head_sha'), max_len=40)}`",
-              f"- Verifier commit: `{rpv.sanitize_comment_text(res.get('verifier_commit_sha'), max_len=40)}`",
-              f"- Accepted by Lean 4.14.0: `{accepted}`",
-              f"- Derived cost: `{res.get('cost')}` (case baseline: `{res.get('case_baseline_cost')}`, incumbent: `{res.get('incumbent_cost')}` via `{safe_src}`)",
-              f"- Strict improvement: `{improved}`",
-              f"- All cases present: `{all_cases_present}`",
-              f"- Matches reference plan: `{bool(res.get('matches_reference_plan', False))}`",
-              f"- Canonical Safe Bean SHA-256: `{rpv.sanitize_comment_text(res.get('canonical_sbean_sha256'), max_len=64)}`",
-              f"- Lowered IR SHA-256: `{rpv.sanitize_comment_text(res.get('lowered_ir_sha256'), max_len=64)}`",
-              f"- Receipt algorithm: `{rpv.sanitize_comment_text(signed.get('signature', {}).get('algorithm'), max_len=48)}`",
-          ]
-          if isinstance(issue_num, int) and not isinstance(issue_num, bool) and issue_num >= 1:
-              lines.append(f"- Research thread: #{issue_num}")
-          if safe_status:
-              lines.append(f"- Search space status: `{safe_status}`")
-          if safe_strat:
-              lines.append(f"- Proof strategy: `{safe_strat}`")
-          if safe_rej:
-              lines.append(f"- Rejection category: `{safe_rej}`")
-          if safe_reason:
-              lines.append(f"- Note: `{safe_reason}`")
-          comment_body = rpv._CLOSING_KEYWORD_RE.sub("ref ", "\n".join(lines))
-
-          subprocess.run(
-              ["gh", "pr", "comment", pr_num, "--repo", repo, "--body", comment_body],
-              check=True,
-          )
-
-          if eligible:
-              if dispatch_token:
-                  receipt_b64 = base64.b64encode(
-                      json.dumps(signed, sort_keys=True, separators=(",", ":")).encode("utf-8")
-                  ).decode("ascii")
-                  req = urllib.request.Request(
-                      "https://api.github.com/repos/race-to-zero/race-to-zero-engine/actions/workflows/publish-competition-data.yml/dispatches",
-                      data=json.dumps({
-                          "ref": "main",
-                          "inputs": {
-                              "pr_number": pr_num,
-                              "pr_head_sha": expected_head,
-                              "submission_id": str(res.get("submission_id") or ""),
-                              "race_id": str(res.get("race_id") or ""),
-                              "spec_version": str(res.get("spec_version") or ""),
-                              "receipt_json_b64": receipt_b64,
-                          },
-                      }).encode("utf-8"),
-                      headers={
-                          "Authorization": f"Bearer {dispatch_token}",
-                          "Accept": "application/vnd.github+json",
-                          "Content-Type": "application/json",
-                          "X-GitHub-Api-Version": "2022-11-28",
-                      },
-                      method="POST",
-                  )
-                  with urllib.request.urlopen(req, timeout=20) as resp:
-                      print(f"Dispatched publish-competition-data.yml (HTTP {resp.status})")
-              else:
-                  print(
-                      "NOTICE: RTZ_DATA_LANE_DISPATCH_TOKEN is not configured; "
-                      "signed-receipt.json artifact was uploaded, but cross-repo dispatch to "
-                      "race-to-zero-engine/publish-competition-data.yml was skipped."
-                  )
-              merge_proc = subprocess.run(
-                  ["gh", "pr", "merge", pr_num, "--repo", repo, "--squash", "--match-head-commit", expected_head],
-                  capture_output=True,
-                  text=True,
-                  check=False,
-              )
-              if merge_proc.returncode != 0:
-                  print(
-                      "NOTICE: automatic gh pr merge was blocked (e.g. branch protection requires "
-                      "an approving review); signed receipt and data-lane dispatch (if configured) "
-                      f"were preserved. stderr={merge_proc.stderr.strip()[:240]}"
-                  )
-          else:
-              print(
-                  "PR not merged (accepted=%s, engine=%s, theorem=%s, axioms_ok=%s, case_id_ok=%s, "
-                  "authorship_ok=%s, strict_improvement=%s, head_match=%s)."
-                  % (accepted, proof_engine, bool(theorem), axioms_ok, case_id_ok, authorship_ok, improved, head_match)
-              )
-              if not accepted:
-                  raise SystemExit(
-                      "ERROR: Mathematical verification failed (accepted=false); "
-                      "failing check so an unverified submission never turns green."
-                  )
-          PY
+          python3 submissions-main/scripts/pr_publish_gate.py \
+            --repo "$GITHUB_REPOSITORY_SLUG" \
+            --pr-number "$PR_NUMBER" \
+            --expected-head-sha "$EXPECTED_HEAD_SHA" \
+            --verifier-root verifier \
+            --verification-result verification-result.json \
+            --signed-receipt signed-receipt.json \
+            --keyring verifier/transparency/keyring.json \
+            --report-out publish-gate-report.json

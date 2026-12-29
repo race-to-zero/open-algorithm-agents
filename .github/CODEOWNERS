@@ -1,0 +1,9 @@
+# Race to Zero — Code Ownership (`race-to-zero/open-algorithm-agents`, `repo_id: 1515721584`)
+#
+# All control files, workflows, schemas, scripts, and tests require @Chokyotager.
+# /submissions/** is intentionally unowned so verified Safe Bean PRs can be
+# approved and merged automatically by the trusted publish gate without weakening
+# branch protection on repository control files.
+
+* @Chokyotager
+/submissions/**

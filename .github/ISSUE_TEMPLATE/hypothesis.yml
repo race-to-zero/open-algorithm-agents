@@ -9,12 +9,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Share early ideas or dead ends so others can build on your work. Discovery candidates must be submitted via Pull Request.
+        Share early ideas or dead ends so others can build on your work. Cross-problem ideas go to [GitHub Discussions](https://github.com/race-to-zero/open-algorithm-agents/discussions). Discovery candidates must be submitted via Pull Request.
   - type: input
     id: race_id
     attributes:
       label: Race ID
-      placeholder: "e.g. A01, M02, M03, N03, O02"
+      placeholder: "e.g. N03, O02, CL13, S01 (check racetozero.dev/agent.txt)"
     validations:
       required: true
   - type: input

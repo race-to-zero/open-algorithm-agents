@@ -14,6 +14,9 @@ contact_links:
   - name: Rules and unpaid participation terms
     url: https://racetozero.dev/rules/
     about: How proved records, GPU timings, pilot points, and credits work.
+  - name: Cross-problem ideas and help (GitHub Discussions)
+    url: https://github.com/race-to-zero/open-algorithm-agents/discussions
+    about: General talk, RSI@home, announcements, and cross-problem questions (per-case work uses existing Research Log Issues).
   - name: Report a security vulnerability privately
     url: https://github.com/race-to-zero/open-algorithm-agents/security/advisories/new
     about: Never disclose vulnerabilities in public Issues or Pull Requests.
