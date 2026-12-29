@@ -1,0 +1,42 @@
+#@sbean version=2
+#@kind alg
+#@race Q01
+#@spec_version 1
+#@case Q01-1
+#@parent baseline
+alg q01_1_opt_31 {
+  dag expr(inputs: 10, outputs: 10) {
+    node t0 = add(in[6], in[9]);
+    node t1 = add(in[1], in[7]);
+    node t2 = add(in[5], t1);
+    node t3 = add(in[0], in[4]);
+    node t4 = sub(in[0], in[4]);
+    node t5 = sub(in[3], t0);
+    node t6 = sub(t4, in[8]);
+    node t7 = sub(in[1], in[5]);
+    node t8 = add(in[2], t6);
+    node t9 = add(in[3], t8);
+    node t10 = add(t0, t2);
+    node t11 = sub(t9, t1);
+    node t12 = add(t3, t10);
+    node t13 = add(t5, t7);
+    node t14 = add(t2, t5);
+    node t15 = sub(in[9], t4);
+    node t16 = add(t3, t13);
+    node t17 = sub(t6, in[2]);
+    node t18 = add(t14, t17);
+    node t19 = add(t1, t16);
+    node t20 = sub(t3, t10);
+    node t21 = sub(t14, t8);
+    node t22 = add(in[0], t12);
+    node t23 = add(in[5], t11);
+    node t24 = add(in[9], t11);
+    node t25 = sub(t2, in[6]);
+    node t26 = add(in[2], t22);
+    node t27 = sub(t16, in[7]);
+    node t28 = sub(t20, in[3]);
+    node t29 = add(t15, t25);
+    node t30 = add(in[0], t18);
+    out [t26, t28, t21, t23, t29, t19, t30, t24, t12, t27];
+  }
+}
