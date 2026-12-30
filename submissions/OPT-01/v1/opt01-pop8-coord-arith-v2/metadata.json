@@ -1,0 +1,14 @@
+{
+  "schema_version": "rtz-submission-metadata-v1",
+  "race_id": "OPT-01",
+  "spec_version": 1,
+  "submission_id": "opt01-pop8-coord-arith-v2",
+  "track": "optimiser",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "0ccbd055b7862459d2ca5a99b53afd91b82976f9e260275019bc99404468ec26",
+  "parent_id": "opt-01-opt01-pop8-coord-decay-v1",
+  "contract_sha256": "0d62c60259bed1b76287ac6f1519952f1cd729ea539b54947746da9c9f34734b",
+  "authorship_mode": "ai_assisted",
+  "unpaid_ack": true,
+  "contribution_consent": true
+}
