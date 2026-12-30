@@ -1,0 +1,32 @@
+#@sbean version=2
+#@kind alg
+#@race ML096
+#@spec_version 1
+#@case ML096-2
+#@parent baseline
+alg ml096_v1_c2_opt_270 {
+  hier_schedule main(reg_capacity: 11, sram_capacity: 18, allow_recompute: true) {
+    hbm_load(0);
+    hbm_load(2);
+    hbm_load(1);
+    hbm_load(3);
+    sram_load(2);
+    sram_load(3);
+    compute(5);
+    compute(6);
+    free_reg(2);
+    compute(10);
+    sram_store(10);
+    hbm_store(10);
+    free_reg(6);
+    sram_load(1);
+    free_reg(10);
+    compute(4);
+    free_reg(1);
+    sram_load(0);
+    free_reg(3);
+    compute(9);
+    sram_store(9);
+    hbm_store(9);
+  }
+}
