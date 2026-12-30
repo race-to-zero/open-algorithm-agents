@@ -203,15 +203,19 @@ jobs:
                       print(f"Skipping closed/merged PR #{pr_num} (state={pr_obj.get('state')!r}).")
               else:
                   open_prs = rpv.fetch_paginated_open_prs(repo, token)
-                  pr_num = str(
-                      rpv.resolve_workflow_run_pr(
-                          open_prs,
-                          head_sha=head_sha,
-                          head_repo=head_repo,
-                          head_branch=head_branch,
-                          base_ref="main",
-                      )
+                  resolved = rpv.resolve_workflow_run_pr_or_merged_skip(
+                      open_prs,
+                      head_sha=head_sha,
+                      head_repo=head_repo,
+                      head_branch=head_branch,
+                      base_ref="main",
+                      repo=repo,
+                      token=token,
                   )
+                  pr_num = str(resolved["pr_number"])
+                  if resolved.get("skipped"):
+                      pr_is_open = False
+                      print(f"Skipping already-merged PR #{pr_num} ({resolved.get('reason')}).")
               # Pin workflow_run verification to the reviewed, CI-green race-to-zero-engine commit.
               vref = "6ee512da27711cad0b50c3b78d8841445bc1ba9c"
               if not re.fullmatch(r"[0-9a-f]{40}", vref):

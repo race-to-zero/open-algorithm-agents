@@ -296,21 +296,108 @@ def sanitize_comment_text(value: Any, *, max_len: int = 240) -> str:
     return cleaned[:max_len]
 
 
-def resolve_workflow_run_pr(
+def find_merged_workflow_run_pr(
+    closed_prs: Sequence[Mapping[str, Any]],
+    *,
+    head_sha: str,
+    head_repo: str,
+    head_branch: str,
+    base_ref: str = "main",
+) -> Mapping[str, Any] | None:
+    """Return the unique **merged** PR matching the exact 4-tuple, or ``None``.
+
+    Fails closed (raises ``ValueError``) on invalid inputs or ambiguous
+    duplicate matches. Closed-but-unmerged PRs are ignored so only genuine
+    post-merge ``workflow_run`` echoes are eligible for a harmless skip.
+    """
+    if not _SHA1_RE.fullmatch(head_sha):
+        raise ValueError(f"Invalid head_sha: {head_sha!r}.")
+    if not head_repo or not head_branch:
+        raise ValueError("head_repo and head_branch are required to resolve a workflow_run PR safely.")
+
+    matches: list[tuple[str, int, Mapping[str, Any]]] = []
+    for item in closed_prs:
+        if not isinstance(item, Mapping):
+            continue
+        state = item.get("state")
+        if state is not None and state != "closed":
+            continue
+        merged_at = item.get("merged_at")
+        if not isinstance(merged_at, str) or not merged_at.strip():
+            continue
+        base_obj = item.get("base") or {}
+        head_obj = item.get("head") or {}
+        head_repo_obj = head_obj.get("repo") or {}
+        if base_obj.get("ref") != base_ref:
+            continue
+        if head_obj.get("sha") != head_sha:
+            continue
+        if head_repo_obj.get("full_name") != head_repo:
+            continue
+        if head_obj.get("ref") != head_branch:
+            continue
+        num = item.get("number")
+        if isinstance(num, int) and not isinstance(num, bool) and num >= 1:
+            matches.append((str(item.get("created_at") or ""), num, item))
+
+    matches.sort(key=lambda triple: (triple[0], triple[1]))
+    if len(matches) > 1:
+        raise ValueError(
+            f"Expected at most 1 merged PR matching base={base_ref}, repo={head_repo}, "
+            f"branch={head_branch}, head_sha={head_sha}; found {len(matches)}."
+        )
+    return matches[0][2] if matches else None
+
+
+def fetch_paginated_closed_prs_for_head(
+    repo: str,
+    token: str,
+    *,
+    head_repo: str,
+    head_branch: str,
+    max_pages: int = 3,
+) -> list[dict[str, Any]]:
+    """Fetch closed PRs filtered by ``head=<owner>:<branch>`` (bounded to ``max_pages * 100``)."""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        raise ValueError(f"Invalid repo slug: {repo!r}.")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", head_repo):
+        raise ValueError(f"Invalid head_repo slug: {head_repo!r}.")
+    if not head_branch:
+        raise ValueError("head_branch is required.")
+    owner = head_repo.split("/", 1)[0]
+    head_param = urllib.parse.quote(f"{owner}:{head_branch}", safe=":")
+    all_prs: list[dict[str, Any]] = []
+    for page in range(1, max_pages + 1):
+        batch = _github_api_json(
+            f"https://api.github.com/repos/{repo}/pulls?state=closed&head={head_param}"
+            f"&sort=updated&direction=desc&per_page=100&page={page}",
+            token,
+        )
+        if not isinstance(batch, list):
+            raise ValueError("Unexpected GitHub pulls API response.")
+        all_prs.extend(item for item in batch if isinstance(item, dict))
+        if len(batch) < 100:
+            break
+    return all_prs
+
+
+def resolve_workflow_run_pr_or_merged_skip(
     open_prs: Sequence[Mapping[str, Any]],
     *,
     head_sha: str,
     head_repo: str,
     head_branch: str,
     base_ref: str = "main",
-) -> int:
-    """Deterministically resolve the single matching open PR for a `workflow_run`.
+    repo: str | None = None,
+    token: str | None = None,
+    closed_prs: Sequence[Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Resolve an open PR for a ``workflow_run``, or return a harmless skip if already merged.
 
-    Fails closed unless `len(matches) == 1` matching ALL of:
-    - `base.ref == base_ref` (default `"main"`)
-    - `head.sha == head_sha`
-    - `head.repo.full_name == head_repo`
-    - `head.ref == head_branch`
+    Security invariants preserved:
+    - Still matches ALL 4 fields: ``base.ref``, ``head.sha``, ``head.repo.full_name``, ``head.ref``.
+    - Only skips when a **merged** PR (non-empty ``merged_at``) uniquely matches that exact 4-tuple.
+    - Closed-but-unmerged PRs, unknown refs, missing auth/API errors, and duplicate matches raise ``ValueError``.
     """
     if not _SHA1_RE.fullmatch(head_sha):
         raise ValueError(f"Invalid head_sha: {head_sha!r}.")
@@ -337,12 +424,90 @@ def resolve_workflow_run_pr(
             matches.append((str(item.get("created_at") or ""), num))
 
     matches.sort(key=lambda pair: (pair[0], pair[1]))
-    if len(matches) != 1:
+    if len(matches) == 1:
+        return {
+            "status": "open",
+            "pr_number": matches[0][1],
+            "pr_is_open": True,
+            "skipped": False,
+            "reason": None,
+        }
+    if len(matches) > 1:
         raise ValueError(
             f"Expected exactly 1 open PR matching base={base_ref}, repo={head_repo}, "
             f"branch={head_branch}, head_sha={head_sha}; found {len(matches)}."
         )
-    return matches[0][1]
+
+    # 0 open PRs matched — check if a merged PR already exists for this exact 4-tuple.
+    candidate_closed: Sequence[Mapping[str, Any]] | None = closed_prs
+    if candidate_closed is None and repo and token:
+        candidate_closed = fetch_paginated_closed_prs_for_head(
+            repo,
+            token,
+            head_repo=head_repo,
+            head_branch=head_branch,
+        )
+    if candidate_closed is not None:
+        merged_pr = find_merged_workflow_run_pr(
+            candidate_closed,
+            head_sha=head_sha,
+            head_repo=head_repo,
+            head_branch=head_branch,
+            base_ref=base_ref,
+        )
+        if merged_pr is not None:
+            pr_num = int(merged_pr["number"])
+            return {
+                "status": "skipped_already_merged",
+                "pr_number": pr_num,
+                "pr_is_open": False,
+                "skipped": True,
+                "merged_at": merged_pr.get("merged_at"),
+                "merge_commit_sha": merged_pr.get("merge_commit_sha"),
+                "reason": (
+                    f"Skipping post-merge workflow_run echo: PR #{pr_num} already merged for "
+                    f"base={base_ref}, repo={head_repo}, branch={head_branch}, head_sha={head_sha}."
+                ),
+            }
+
+    raise ValueError(
+        f"Expected exactly 1 open PR matching base={base_ref}, repo={head_repo}, "
+        f"branch={head_branch}, head_sha={head_sha}; found 0."
+    )
+
+
+def resolve_workflow_run_pr(
+    open_prs: Sequence[Mapping[str, Any]],
+    *,
+    head_sha: str,
+    head_repo: str,
+    head_branch: str,
+    base_ref: str = "main",
+    repo: str | None = None,
+    token: str | None = None,
+    closed_prs: Sequence[Mapping[str, Any]] | None = None,
+) -> int:
+    """Deterministically resolve the single matching open PR for a `workflow_run`.
+
+    Fails closed unless `len(matches) == 1` matching ALL of:
+    - `base.ref == base_ref` (default `"main"`)
+    - `head.sha == head_sha`
+    - `head.repo.full_name == head_repo`
+    - `head.ref == head_branch`
+    """
+    outcome = resolve_workflow_run_pr_or_merged_skip(
+        open_prs,
+        head_sha=head_sha,
+        head_repo=head_repo,
+        head_branch=head_branch,
+        base_ref=base_ref,
+        repo=repo,
+        token=token,
+        closed_prs=closed_prs,
+    )
+    if outcome.get("status") != "open":
+        raise ValueError(str(outcome.get("reason") or "No open PR matched workflow_run."))
+    return int(outcome["pr_number"])
 
 
 def fetch_paginated_open_prs(repo: str, token: str, *, max_pages: int = 10) -> list[dict[str, Any]]:

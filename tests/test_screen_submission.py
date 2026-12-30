@@ -830,6 +830,89 @@ class TestScreenSubmission(unittest.TestCase):
                 head_branch="submit/n03-v2-001",
             )
 
+        # Post-merge workflow_run echo: 0 open PRs, exact merged PR exists -> clean harmless skip.
+        merged_pr = {
+            **base_pr,
+            "number": 42,
+            "state": "closed",
+            "merged_at": "2026-12-30T19:40:00Z",
+            "merge_commit_sha": "2" * 40,
+        }
+        skip_out = rpv.resolve_workflow_run_pr_or_merged_skip(
+            [],
+            head_sha=sha,
+            head_repo="alice/submissions",
+            head_branch="submit/n03-v2-001",
+            closed_prs=[merged_pr],
+        )
+        self.assertEqual(skip_out["status"], "skipped_already_merged")
+        self.assertTrue(skip_out["skipped"])
+        self.assertFalse(skip_out["pr_is_open"])
+        self.assertEqual(skip_out["pr_number"], 42)
+        self.assertEqual(skip_out["merge_commit_sha"], "2" * 40)
+
+        # Closed-but-UNMERGED PR must NOT skip (still raises ValueError).
+        closed_unmerged = {**base_pr, "number": 43, "state": "closed", "merged_at": None}
+        with self.assertRaises(ValueError):
+            rpv.resolve_workflow_run_pr_or_merged_skip(
+                [],
+                head_sha=sha,
+                head_repo="alice/submissions",
+                head_branch="submit/n03-v2-001",
+                closed_prs=[closed_unmerged],
+            )
+
+        # Merged PR with mismatched head_sha / branch / repo / base must NOT skip.
+        for bad_merged in (
+            {**merged_pr, "head": {**merged_pr["head"], "sha": "3" * 40}},
+            {**merged_pr, "head": {**merged_pr["head"], "ref": "submit/other"}},
+            {**merged_pr, "head": {**merged_pr["head"], "repo": {"full_name": "mallory/submissions"}}},
+            {**merged_pr, "base": {"ref": "other"}},
+        ):
+            with self.assertRaises(ValueError):
+                rpv.resolve_workflow_run_pr_or_merged_skip(
+                    [],
+                    head_sha=sha,
+                    head_repo="alice/submissions",
+                    head_branch="submit/n03-v2-001",
+                    closed_prs=[bad_merged],
+                )
+
+        # Duplicate merged PRs matching identical tuple fail closed.
+        dup_merged = {**merged_pr, "number": 44, "created_at": "2026-12-28T20:10:00Z"}
+        with self.assertRaises(ValueError):
+            rpv.resolve_workflow_run_pr_or_merged_skip(
+                [],
+                head_sha=sha,
+                head_repo="alice/submissions",
+                head_branch="submit/n03-v2-001",
+                closed_prs=[merged_pr, dup_merged],
+            )
+
+        # API lookup fallback when repo + token are supplied and closed_prs is None.
+        from unittest import mock as _mock
+        with _mock.patch.object(
+            rpv,
+            "fetch_paginated_closed_prs_for_head",
+            return_value=[merged_pr],
+        ) as mock_fetch:
+            api_skip = rpv.resolve_workflow_run_pr_or_merged_skip(
+                [],
+                head_sha=sha,
+                head_repo="alice/submissions",
+                head_branch="submit/n03-v2-001",
+                repo="race-to-zero/open-algorithm-agents",
+                token="fake-token",
+            )
+            mock_fetch.assert_called_once_with(
+                "race-to-zero/open-algorithm-agents",
+                "fake-token",
+                head_repo="alice/submissions",
+                head_branch="submit/n03-v2-001",
+            )
+            self.assertEqual(api_skip["status"], "skipped_already_merged")
+            self.assertEqual(api_skip["pr_number"], 42)
+
         # L-16: strict JSON rejects duplicate keys, NaN, Infinity.
         for bad_json in (b'{"a":1,"a":2}', b'{"x":NaN}', b'{"x":Infinity}', b'{"x":-Infinity}'):
             with self.assertRaises(ValueError):
