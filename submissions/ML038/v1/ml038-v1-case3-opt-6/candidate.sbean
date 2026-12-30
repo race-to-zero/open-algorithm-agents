@@ -1,0 +1,47 @@
+#@sbean version=2
+#@kind alg
+#@race ML038
+#@spec_version 1
+#@case ML038-3
+#@parent baseline
+alg ml038_v1_c3_opt_6 {
+  bitdag main(inputs: 6, outputs: 4, cost_mode: nonlinear) {
+    t0 = not(x4);
+    t1 = and(x5, t0);
+    t2 = not(x0);
+    t3 = xor(x0, x2);
+    t4 = and(t2, t3);
+    t5 = xor(x2, t4);
+    t6 = xor(x0, x1);
+    t7 = xor(t6, x2);
+    t8 = xor(t7, x5);
+    t9 = xor(t8, t1);
+    t10 = xor(t9, t4);
+    t11 = not(t10);
+    t12 = and(t5, t11);
+    t13 = xor(x1, x2);
+    t14 = xor(t13, t4);
+    t15 = xor(t14, t12);
+    t16 = xor(x3, t12);
+    t17 = and(t15, t16);
+    t18 = xor(t7, t4);
+    t19 = xor(t18, t12);
+    t20 = xor(t7, x3);
+    t21 = not(t20);
+    t22 = and(t19, t21);
+    t23 = xor(x1, t17);
+    t24 = not(t23);
+    t25 = xor(x3, t17);
+    t26 = and(t24, t25);
+    t27 = xor(x2, x5);
+    t28 = xor(t27, t1);
+    t29 = xor(t28, t4);
+    t30 = xor(t5, t17);
+    t31 = xor(t30, t22);
+    t32 = xor(t25, t26);
+    out[0] = t29;
+    out[1] = t31;
+    out[2] = t17;
+    out[3] = t32;
+  }
+}
