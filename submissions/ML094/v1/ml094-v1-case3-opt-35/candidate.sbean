@@ -1,0 +1,13 @@
+#@sbean version=2
+#@kind alg
+#@race ML094
+#@spec_version 1
+#@case ML094-3
+#@parent E-ML094-v1-PR1492
+alg ml094_3_opt_35 {
+  perm row_order[40] = [13, 1, 21, 29, 37, 5, 33, 7, 17, 9, 25, 11, 3, 23, 27, 15, 35, 31, 39, 19, 20, 0, 36, 4, 24, 12, 8, 32, 28, 16, 30, 22, 26, 6, 34, 18, 10, 2, 38, 14];
+  schedule visit_rows(rows: 40) {
+    visit row_order;
+    restore identity;
+  }
+}
