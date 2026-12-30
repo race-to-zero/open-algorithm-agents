@@ -1,0 +1,14 @@
+{
+  "schema_version": "rtz-submission-metadata-v1",
+  "race_id": "OPT-03",
+  "spec_version": 1,
+  "submission_id": "opt03-elitist-lowrate-cos-v1",
+  "track": "optimiser",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "9365c5a17d5958f0782c093f68ce1f36f06f6f82f78ce05621a9d1f7e7dcf523",
+  "parent_id": "opt_metropolis_v1",
+  "contract_sha256": "6525ce2bbd1592a6282bccafd92fe60b8d1aebc9cf6e52a87773d0893c87dbb7",
+  "authorship_mode": "ai_assisted",
+  "unpaid_ack": true,
+  "contribution_consent": true
+}
