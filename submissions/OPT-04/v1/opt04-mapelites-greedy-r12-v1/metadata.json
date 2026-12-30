@@ -1,0 +1,14 @@
+{
+  "schema_version": "rtz-submission-metadata-v1",
+  "race_id": "OPT-04",
+  "spec_version": 1,
+  "submission_id": "opt04-mapelites-greedy-r12-v1",
+  "track": "optimiser",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "5786d0cd66dcdfafa20840086f0e396eac793d7a5685ae3c7dc63bf3b1f16217",
+  "parent_id": "opt_metropolis_v1",
+  "contract_sha256": "0d62c60259bed1b76287ac6f1519952f1cd729ea539b54947746da9c9f34734b",
+  "authorship_mode": "ai_assisted",
+  "unpaid_ack": true,
+  "contribution_consent": true
+}

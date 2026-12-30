@@ -1,0 +1,75 @@
+#@sbean version=2
+#@kind opt
+#@race OPT-04
+#@spec_version 1
+#@parent opt_metropolis_v1
+opt opt04_mapelites_greedy_r12_v1 {
+  capabilities eval_objective;
+  population_size 1;
+  elite_count 1;
+  num_islands 1;
+  migration_interval 16;
+  migration_rate 0.0;
+  mutation {
+    adaptive_step false;
+    kind_weights {
+      coordinate 1.0;
+      gaussian 0.0;
+      scramble 0.0;
+      swap 1.0;
+    }
+    rate 0.12;
+    scale 0.1;
+    swap_count 1;
+  }
+  recombination {
+    blend_alpha 0.5;
+    enabled false;
+    mode none;
+    rate 0.0;
+  }
+  acceptance {
+    kind greedy;
+    threshold 0.0;
+  }
+  schedule {
+    decay 0.94;
+    kind cosine;
+    temp_end 0.005;
+    temp_start 0.3;
+  }
+  memory {
+    covariance_adapt false;
+    history_window 16;
+    momentum 0.0;
+    step_adapt_rate 0.05;
+    target_accept_rate 0.25;
+  }
+  diversity {
+    archive_bins 4;
+    novelty_weight 0.15;
+  }
+  surrogate {
+    blend_weight 0.0;
+    enabled false;
+    min_samples 8;
+  }
+  exploration_split {
+    dynamic_shift 0.0;
+    exploit_fraction 1.0;
+    explore_fraction 0.0;
+  }
+  restart {
+    keep_best true;
+    stale_steps 200;
+  }
+  budget_split {
+    refine_fraction 0.2;
+    search_fraction 0.8;
+    warmup_fraction 0.0;
+  }
+  state_budget {
+    max_history_entries 64;
+    max_state_bytes 32768;
+  }
+}
