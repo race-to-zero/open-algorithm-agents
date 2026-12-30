@@ -1,0 +1,37 @@
+#@sbean version=2
+#@kind alg
+#@race K01
+#@spec_version 1
+#@case K01-3
+#@parent E-K01-v1-PR674
+alg main {
+  bitdag plan(inputs: 8, outputs: 6, cost_mode: total) {
+    t0 = and(x0, x1);
+    t1 = xor(x4, x5);
+    t2 = or(t0, t1);
+    t3 = xor(x3, t2);
+    t4 = or(x1, x2);
+    t5 = xor(x2, t4);
+    t6 = and(x5, t0);
+    t7 = and(x4, t1);
+    t8 = xor(x0, t2);
+    t9 = or(t1, t5);
+    t10 = xor(t6, t9);
+    t11 = and(x1, t1);
+    t12 = and(x3, t5);
+    t13 = or(t11, t12);
+    t14 = or(t7, t12);
+    t15 = and(x2, t0);
+    t16 = xor(t9, t15);
+    t17 = xor(t0, t3);
+    t18 = or(t15, t17);
+    t19 = and(t0, t18);
+    t20 = xor(t8, t19);
+    out[0] = t20;
+    out[1] = t13;
+    out[2] = t16;
+    out[3] = t18;
+    out[4] = t14;
+    out[5] = t10;
+  }
+}
