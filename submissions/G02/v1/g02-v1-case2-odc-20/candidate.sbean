@@ -1,0 +1,36 @@
+#@sbean version=2
+#@kind alg
+#@race G02
+#@spec_version 1
+#@case G02-2
+#@parent E-G02-v1-PR235
+alg main {
+  tropdag plan(inputs: 6, outputs: 6, semiring: min_plus) {
+    t0 = add(x0, 2);
+    t1 = add(x2, -5);
+    t2 = min(t0, t1);
+    t3 = add(t2, 12);
+    t4 = min(t0, t3);
+    t5 = add(x1, 4);
+    t6 = min(t4, t5);
+    t7 = min(x5, x3);
+    t8 = add(x4, 1);
+    t9 = min(t3, t8);
+    t10 = add(t7, 4);
+    t11 = min(t9, t10);
+    t12 = min(t9, t2);
+    t13 = min(x3, x1);
+    t14 = add(t13, 4);
+    t15 = add(t12, 6);
+    t16 = min(t14, t15);
+    t17 = add(t6, 4);
+    t18 = add(t16, 4);
+    t19 = add(t11, 4);
+    out[0] = t6;
+    out[1] = t17;
+    out[2] = t16;
+    out[3] = t18;
+    out[4] = t11;
+    out[5] = t19;
+  }
+}
