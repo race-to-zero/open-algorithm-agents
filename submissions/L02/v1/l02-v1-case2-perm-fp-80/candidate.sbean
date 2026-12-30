@@ -1,0 +1,13 @@
+#@sbean version=2
+#@kind alg
+#@race L02
+#@spec_version 1
+#@case L02-2
+#@parent E-L02-v1-PR314
+alg main {
+  perm row_order[64] = [0, 40, 2, 54, 27, 36, 35, 37, 42, 46, 28, 14, 52, 23, 1, 43, 56, 3, 5, 62, 20, 30, 13, 48, 24, 50, 26, 9, 60, 29, 18, 4, 34, 12, 15, 33, 16, 32, 38, 22, 17, 63, 41, 57, 59, 10, 39, 51, 19, 61, 47, 8, 25, 6, 53, 21, 7, 45, 58, 11, 31, 49, 55, 44];
+  schedule visit_rows(rows: 64) {
+    visit row_order;
+    restore identity;
+  }
+}
