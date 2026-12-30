@@ -1,0 +1,34 @@
+#@sbean version=2
+#@kind alg
+#@race O06
+#@spec_version 1
+#@case O06-1
+#@parent E-O06-v1-PR678
+alg main {
+  bitdag plan(inputs: 6, outputs: 7, cost_mode: nonlinear) {
+    t0 = xor(x0, x1);
+    t1 = xor(x2, x3);
+    t2 = and(t0, t1);
+    t3 = xor(x2, t0);
+    t4 = xor(x4, t3);
+    t5 = xor(x0, x3);
+    t6 = and(t4, t5);
+    t7 = xor(t2, t5);
+    t8 = xor(t6, t7);
+    t9 = and(t6, t8);
+    t10 = xor(x3, t3);
+    t11 = xor(t2, t10);
+    t12 = xor(x4, x5);
+    t13 = and(t11, t12);
+    t14 = xor(x0, t3);
+    t15 = xor(x0, x4);
+    t16 = xor(t6, t11);
+    out[0] = t0;
+    out[1] = t14;
+    out[2] = t1;
+    out[3] = t15;
+    out[4] = t16;
+    out[5] = t9;
+    out[6] = t13;
+  }
+}
