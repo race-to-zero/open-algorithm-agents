@@ -1,0 +1,94 @@
+#@sbean version=2
+#@kind alg
+#@race ML108
+#@spec_version 1
+#@case ML108-3
+#@parent baseline
+alg ml108_3_opt_68 {
+  quant_linear opt_3(inputs: 16, outputs: 16) {
+    t0 = sub(x4, x6);
+    t1 = add(t0, x4);
+    t2 = add(x10, x11);
+    t3 = sub(x13, t2);
+    t4 = shl(x11, 1);
+    t5 = sub(x3, x5);
+    t6 = sub(t4, t3);
+    t7 = add(x3, x5);
+    t8 = add(t1, t5);
+    t9 = shl(t8, 1);
+    t10 = add(t9, t5);
+    t11 = shl(t10, 2);
+    t12 = sub(t0, t11);
+    t13 = add(t7, t12);
+    t14 = shl(t6, 2);
+    t15 = shl(x8, 3);
+    t16 = shl(x9, 2);
+    t17 = shl(x7, 3);
+    t18 = add(t16, t17);
+    t19 = sub(x10, x12);
+    t20 = shl(t19, 1);
+    t21 = sub(t15, t20);
+    t22 = shl(x0, 1);
+    t23 = sub(x1, t22);
+    t24 = sub(x4, x9);
+    t25 = sub(t13, t24);
+    t26 = add(x7, t25);
+    t27 = sub(x8, t26);
+    t28 = sub(x8, t24);
+    t29 = add(t18, t27);
+    t30 = shl(t28, 4);
+    t31 = add(t30, t29);
+    t32 = add(x6, t2);
+    t33 = add(x8, x12);
+    t34 = sub(t4, t32);
+    t35 = add(t32, t33);
+    t36 = add(t21, t4);
+    t37 = shl(t34, 3);
+    t38 = shl(t36, 1);
+    t39 = add(t35, t37);
+    t40 = add(t38, t39);
+    t41 = add(x7, t1);
+    t42 = sub(t18, t15);
+    t43 = shl(t41, 2);
+    t44 = add(t42, t43);
+    t45 = sub(x1, x2);
+    t46 = sub(x2, t45);
+    t47 = shl(t46, 2);
+    t48 = sub(t47, t45);
+    t49 = sub(x10, x15);
+    t50 = add(t14, t48);
+    t51 = add(t3, x15);
+    t52 = sub(t50, t51);
+    t53 = shl(t49, 2);
+    t54 = add(t53, x13);
+    t55 = shl(t54, 2);
+    t56 = sub(t52, t55);
+    t57 = sub(t16, t21);
+    t58 = add(t14, t57);
+    t59 = sub(t48, t13);
+    t60 = sub(x5, t23);
+    t61 = add(t10, t60);
+    t62 = shl(t61, 1);
+    t63 = sub(t14, t53);
+    t64 = shl(x14, 3);
+    t65 = shl(t23, 1);
+    t66 = sub(t64, t65);
+    t67 = add(t63, t66);
+    out[0] = t62;
+    out[1] = t59;
+    out[2] = t44;
+    out[3] = t31;
+    out[4] = t58;
+    out[5] = t40;
+    out[6] = t67;
+    out[7] = t56;
+    out[8] = t62;
+    out[9] = t59;
+    out[10] = t44;
+    out[11] = t31;
+    out[12] = t58;
+    out[13] = t40;
+    out[14] = t67;
+    out[15] = t56;
+  }
+}
