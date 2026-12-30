@@ -1288,36 +1288,72 @@ def confirm_dispatched_dir(
                     if isinstance(issue_num, int) and not isinstance(issue_num, bool) and issue_num >= 1 and merge_sha:
                         try:
                             existing_comments = gate._fetch_issue_comments(repo, issue_num, reviewer_token.strip(), http_fn)
+                            entry_id_hint = str(matched_ev.get("entry_id") or f"E-{new_rec.get('race_id')}-v{new_rec.get('spec_version')}-PR{pr_num}")
+                            discovery_id_hint = f"RTZ-{int(pr_num):06d}"
+
+                            def _is_auth_publisher_announcement(c: Mapping[str, Any]) -> bool:
+                                user = c.get("user") if isinstance(c.get("user"), Mapping) else {}
+                                u_type = str(user.get("type") or "")
+                                u_login = str(user.get("login") or "").lower()
+                                # Accept only authenticated bot/app publisher comments carrying the canonical marker + entry/PR + merge SHA.
+                                if u_type != "Bot" and u_login not in {"race-to-zero-bot", "github-actions[bot]"}:
+                                    return False
+                                body_l = str(c.get("body") or "")
+                                return (
+                                    "[DISCOVERY] Verified record merged" in body_l
+                                    and merge_sha in body_l.lower()
+                                    and (discovery_id_hint in body_l or entry_id_hint in body_l)
+                                )
+
                             already_posted = any(
-                                merge_sha in str(c.get("body") or "").lower()
+                                isinstance(c, Mapping) and _is_auth_publisher_announcement(c)
                                 for c in existing_comments
                             )
-                            if not already_posted:
-                                synth_res = {
-                                    "race_id": str(new_rec.get("race_id") or ""),
-                                    "spec_version": int(new_rec.get("spec_version") or 0),
-                                    "case_id": new_rec.get("case_id"),
-                                    "submission_id": str(new_rec.get("submission_id") or ""),
-                                    "cost": int(matched_ev.get("work_cost") or new_rec.get("cost") or 0),
-                                    "canonical_sbean_sha256": str(new_rec.get("canonical_sbean_sha256") or ""),
-                                    "theorem": str(matched_ev.get("theorem") or ""),
-                                    "owner_handle": str(matched_ev.get("owner_handle") or new_rec.get("owner_handle") or ""),
-                                }
-                                issue_body = gate._format_research_issue_update(
-                                    res=synth_res,
-                                    pr_num=str(pr_num),
-                                    merge_commit_sha=merge_sha,
-                                    previous_incumbent=new_rec.get("incumbent_before"),
-                                )
-                                http_fn(
-                                    "POST",
-                                    f"https://api.github.com/repos/{repo}/issues/{issue_num}/comments",
-                                    reviewer_token.strip(),
-                                    payload={"body": issue_body},
-                                )
-                                announced_now.append(pr_num)
-                            new_rec["announced"] = True
-                            new_rec["announced_at"] = _utc_now_iso()
+                            if already_posted:
+                                new_rec["announced"] = True
+                                new_rec["announced_at"] = _utc_now_iso()
+                            else:
+                                raw_base = matched_ev.get("case_baseline_cost")
+                                if not isinstance(raw_base, int) or isinstance(raw_base, bool):
+                                    # Defer malformed announcements rather than posting `baseline None`.
+                                    new_rec["announcement_deferred_reason"] = "missing_case_baseline_cost"
+                                else:
+                                    raw_cost = matched_ev.get("work_cost")
+                                    if not isinstance(raw_cost, int) or isinstance(raw_cost, bool):
+                                        raw_cost = new_rec.get("cost")
+                                    if not isinstance(raw_cost, int) or isinstance(raw_cost, bool):
+                                        new_rec["announcement_deferred_reason"] = "missing_work_cost"
+                                    else:
+                                        synth_res = {
+                                            "race_id": str(new_rec.get("race_id") or ""),
+                                            "spec_version": int(new_rec.get("spec_version") or 0),
+                                            "case_id": new_rec.get("case_id"),
+                                            "submission_id": str(new_rec.get("submission_id") or ""),
+                                            "cost": raw_cost,
+                                            "case_baseline_cost": raw_base,
+                                            "canonical_sbean_sha256": str(new_rec.get("canonical_sbean_sha256") or ""),
+                                            "theorem": str(matched_ev.get("theorem") or ""),
+                                            "owner_handle": str(matched_ev.get("owner_handle") or new_rec.get("owner_handle") or ""),
+                                        }
+                                        issue_body = gate._format_research_issue_update(
+                                            res=synth_res,
+                                            pr_num=str(pr_num),
+                                            merge_commit_sha=merge_sha,
+                                            previous_incumbent=new_rec.get("incumbent_before"),
+                                        )
+                                        post_st, _ = http_fn(
+                                            "POST",
+                                            f"https://api.github.com/repos/{repo}/issues/{issue_num}/comments",
+                                            reviewer_token.strip(),
+                                            payload={"body": issue_body},
+                                        )
+                                        if 200 <= int(post_st) < 300:
+                                            announced_now.append(pr_num)
+                                            new_rec["announced"] = True
+                                            new_rec["announced_at"] = _utc_now_iso()
+                                            new_rec.pop("announcement_deferred_reason", None)
+                                        else:
+                                            new_rec["announcement_deferred_reason"] = f"post_http_{post_st}"
                         except Exception:
                             pass
             else:

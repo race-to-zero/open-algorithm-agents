@@ -589,6 +589,7 @@ class TestSyntheticBurstRegression(unittest.TestCase):
                 "spec_version": 1,
                 "case_id": "O02-1",
                 "work_cost": 30,
+                "case_baseline_cost": 40,
                 "canonical_sbean_sha256": "8" * 64,
             }) + "\n", encoding="utf-8")
             cf_bad = pq.confirm_dispatched_dir(
@@ -614,6 +615,7 @@ class TestSyntheticBurstRegression(unittest.TestCase):
                 "spec_version": 1,
                 "case_id": "O02-1",
                 "work_cost": 30,
+                "case_baseline_cost": 40,
                 "canonical_sbean_sha256": "8" * 64,
                 "theorem": "RaceToZero.Test.sound",
                 "owner_handle": "riatzukiza",
