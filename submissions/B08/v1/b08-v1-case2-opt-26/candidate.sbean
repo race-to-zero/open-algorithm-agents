@@ -1,0 +1,44 @@
+#@sbean version=2
+#@kind alg
+#@race B08
+#@spec_version 1
+#@case B08-2
+#@parent E-B08-v1-PR685
+alg b08_v1_case2_opt_26 {
+  tropdag main(inputs: 8, outputs: 8, semiring: max_plus) {
+    t0 = add(x4, -1);
+    t1 = max(x0, t0);
+    t2 = max(x3, t0);
+    t3 = add(x2, 4);
+    t4 = max(t3, x0);
+    t5 = add(t2, 7);
+    t6 = max(t5, t3);
+    t7 = add(t1, 9);
+    t8 = max(t5, t7);
+    t9 = add(x6, 8);
+    t10 = max(t9, t6);
+    t11 = add(x7, 5);
+    t12 = max(t8, t11);
+    t13 = add(x7, 3);
+    t14 = max(t13, t9);
+    t15 = add(t14, 7);
+    t16 = add(t4, 11);
+    t17 = max(t15, t16);
+    t18 = max(t6, x0);
+    t19 = add(t8, 3);
+    t20 = max(t19, t3);
+    t21 = add(t18, 3);
+    t22 = add(t12, 7);
+    t23 = add(t10, 5);
+    t24 = max(t13, t23);
+    t25 = add(t17, -8);
+    out[0] = t25;
+    out[1] = t10;
+    out[2] = t12;
+    out[3] = t17;
+    out[4] = t24;
+    out[5] = t22;
+    out[6] = t21;
+    out[7] = t20;
+  }
+}
