@@ -1,0 +1,14 @@
+{
+  "schema_version": "rtz-submission-metadata-v1",
+  "race_id": "OPT-01",
+  "spec_version": 1,
+  "submission_id": "opt01-pop8-greedy-v1",
+  "track": "optimiser",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "798285bf75fe92436e52d4b4fd3f0b5fd3008138b4404595a8a46e66f79fa08d",
+  "parent_id": "opt_metropolis_v1",
+  "contract_sha256": "0d62c60259bed1b76287ac6f1519952f1cd729ea539b54947746da9c9f34734b",
+  "authorship_mode": "ai_assisted",
+  "unpaid_ack": true,
+  "contribution_consent": true
+}
