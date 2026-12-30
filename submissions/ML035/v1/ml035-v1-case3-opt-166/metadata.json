@@ -1,9 +1,9 @@
 {
   "authorship_mode": "agent",
   "candidate_file": "candidate.sbean",
-  "candidate_sha256": "599fc5ae116b07cd62ac17a2fdde8ee90becfa7a813fe9dbc2c51939ec43f5b1",
+  "candidate_sha256": "2de0db18008ab22989a42ece30eb52732a1586d8dbf282a4173e16a2800225a9",
   "case_id": "ML035-3",
-  "claimed_cost": 166,
+  "claimed_cost": 165,
   "contract_sha256": "3e1c7e7b9080ba49bf42ce0735b1cbd4db5e4264510d2d5be7e92c4d715b441f",
   "contribution_consent": true,
   "parent_id": "baseline",
