@@ -1,0 +1,41 @@
+#@sbean version=2
+#@kind alg
+#@race B08
+#@spec_version 1
+#@case B08-1
+#@parent E-B08-v1-PR684
+alg main {
+  tropdag plan(inputs: 6, outputs: 6, semiring: max_plus) {
+    t0 = max(x1, x2);
+    t1 = max(t0, x3);
+    t2 = add(t1, 1);
+    t3 = add(x1, 2);
+    t4 = add(x3, 5);
+    t5 = max(t2, t3);
+    t6 = max(x4, t4);
+    t7 = add(t6, 6);
+    t8 = max(t5, t7);
+    t9 = max(x0, x2);
+    t10 = add(t9, 2);
+    t11 = add(x1, 5);
+    t12 = max(t10, t11);
+    t13 = max(t5, t4);
+    t14 = add(x5, 3);
+    t15 = max(t13, t14);
+    t16 = add(x4, -6);
+    t17 = max(t2, t16);
+    t18 = add(t17, 14);
+    t19 = add(t17, 8);
+    t20 = add(x3, 9);
+    t21 = max(t20, t12);
+    t22 = max(t16, x2);
+    t23 = add(t22, 7);
+    t24 = max(t12, t23);
+    out[0] = t19;
+    out[1] = t24;
+    out[2] = t15;
+    out[3] = t18;
+    out[4] = t21;
+    out[5] = t8;
+  }
+}
