@@ -8978,9 +8978,9 @@
       "content_sha256": "20a17a47b17a11d99d5bdc3c6c66680308890ffadda04a76951d03ecc5157520",
       "content_type": "issue_comment",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-30T10:59:57Z",
+      "evaluated_utc": "2026-12-30T20:16:19Z",
       "override_applied": false,
-      "policy_version": "1.2.1",
+      "policy_version": "1.2.2",
       "repository_id": 1515721584,
       "revision": "2026-12-30T10:11:21Z",
       "updated_at": "2026-12-30T10:11:21Z",
@@ -9225,9 +9225,9 @@
       "content_sha256": "6a0c5f032c80624b72131ff391bb53306c432b95c55f768c1cb9f86ff4b4c510",
       "content_type": "issue_comment",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-30T10:59:57Z",
+      "evaluated_utc": "2026-12-30T20:16:19Z",
       "override_applied": false,
-      "policy_version": "1.2.1",
+      "policy_version": "1.2.2",
       "repository_id": 1515721584,
       "revision": "2026-12-30T10:22:18Z",
       "updated_at": "2026-12-30T10:22:18Z",
@@ -12327,6 +12327,32 @@
       "updated_at": "2026-12-30T20:14:42Z",
       "would_enforce_decision": "ALLOW"
     },
+    "IC_kwDOWlgTcM8AAAAB6r94uA": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6r94uA",
+      "content_sha256": "ff15c08d8d8e2a8fe07c7794dd9ede37b1a56832d29eee9987dea38e3ba502ee",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-30T20:16:19Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-30T20:15:36Z",
+      "updated_at": "2026-12-30T20:15:36Z",
+      "would_enforce_decision": "ALLOW"
+    },
+    "IC_kwDOWlgTcM8AAAAB6r9zNQ": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6r9zNQ",
+      "content_sha256": "b83617652ceaca422e045c3fc2b0bbebd835f58f299a226c44760aa8a75807be",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-30T20:16:19Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-30T20:15:33Z",
+      "updated_at": "2026-12-30T20:15:33Z",
+      "would_enforce_decision": "ALLOW"
+    },
     "I_kwDOWlgTcM8AAAABt1u0yw": {
       "content_node_id": "I_kwDOWlgTcM8AAAABt1u0yw",
       "content_sha256": "9cef404af448b19fbe399193678c656a209ced9484d1d6daa28117bea3b076c1",
@@ -13762,12 +13788,12 @@
       "content_sha256": "322d68edf60dca46d4e8a564e186fcb26b08eeb02dc121a9e982110dbb71a240",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-30T12:32:32Z",
+      "evaluated_utc": "2026-12-30T20:16:19Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-30T07:58:15Z",
-      "updated_at": "2026-12-30T07:58:15Z",
+      "revision": "2026-12-30T20:15:33Z",
+      "updated_at": "2026-12-30T20:15:33Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABt2_Dmg": {
@@ -20860,12 +20886,12 @@
       "content_sha256": "322b2e65f7221498774f780c7cfe5a3324102355a675fabf7592e410b00b4a39",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-30T12:32:32Z",
+      "evaluated_utc": "2026-12-30T20:16:19Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-30T10:22:18Z",
-      "updated_at": "2026-12-30T10:22:18Z",
+      "revision": "2026-12-30T20:15:36Z",
+      "updated_at": "2026-12-30T20:15:36Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABtyM7PQ": {
@@ -21974,7 +22000,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2026-12-30T20:15:34Z",
+  "last_scan_utc": "2026-12-30T20:16:19Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -21992,12 +22018,12 @@
     "issues_comments_since_used": 1,
     "open_issues": 735,
     "per_issue_comment_targets": 29,
-    "per_issue_comments": 47,
-    "recent_comments_scanned": 10,
+    "per_issue_comments": 44,
+    "recent_comments_scanned": 8,
     "skipped_unchanged_issues": 732
   },
   "schema_version": "rtz-automod-clearance-v1",
   "stale_after_seconds": 1800,
-  "verified_ledger_sha256": "ada91763c97d2e5ff59d0031bb8d47f27f753bf381be07877700baa3d08cc4c4",
+  "verified_ledger_sha256": "7955ec413689aa5a0ba91087c1ac9af96dd2638c3436c75e2da0b561ec32fd77",
   "warn_after_seconds": 900
 }
