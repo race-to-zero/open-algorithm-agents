@@ -1,0 +1,75 @@
+#@sbean version=2
+#@kind opt
+#@race OPT-01
+#@spec_version 1
+#@parent opt_metropolis_v1
+opt opt_small_scale_gauss_v1 {
+  capabilities eval_objective;
+  population_size 1;
+  elite_count 1;
+  num_islands 1;
+  migration_interval 16;
+  migration_rate 0.0;
+  mutation {
+    adaptive_step true;
+    kind_weights {
+      coordinate 0.0;
+      gaussian 1.0;
+      scramble 0.2;
+      swap 1.0;
+    }
+    rate 0.5;
+    scale 0.06;
+    swap_count 1;
+  }
+  recombination {
+    blend_alpha 0.5;
+    enabled false;
+    mode none;
+    rate 0.5;
+  }
+  acceptance {
+    kind greedy;
+    threshold 0.0;
+  }
+  schedule {
+    decay 1.0;
+    kind constant;
+    temp_end 0.8;
+    temp_start 0.8;
+  }
+  memory {
+    covariance_adapt false;
+    history_window 16;
+    momentum 0.0;
+    step_adapt_rate 0.15;
+    target_accept_rate 0.25;
+  }
+  diversity {
+    archive_bins 4;
+    novelty_weight 0.0;
+  }
+  surrogate {
+    blend_weight 0.0;
+    enabled false;
+    min_samples 8;
+  }
+  exploration_split {
+    dynamic_shift 0.0;
+    exploit_fraction 1.0;
+    explore_fraction 0.0;
+  }
+  restart {
+    keep_best true;
+    stale_steps 80;
+  }
+  budget_split {
+    refine_fraction 0.2;
+    search_fraction 0.78;
+    warmup_fraction 0.02;
+  }
+  state_budget {
+    max_history_entries 64;
+    max_state_bytes 32768;
+  }
+}

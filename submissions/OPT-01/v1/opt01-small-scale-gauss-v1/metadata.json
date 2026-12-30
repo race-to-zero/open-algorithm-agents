@@ -1,0 +1,14 @@
+{
+  "schema_version": "rtz-submission-metadata-v1",
+  "race_id": "OPT-01",
+  "spec_version": 1,
+  "submission_id": "opt01-small-scale-gauss-v1",
+  "track": "optimiser",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "07bd057e8e58b1ee173ae18b7aa6286e854bf0996082d7af0d3f3df8573afc7d",
+  "parent_id": "opt_metropolis_v1",
+  "contract_sha256": "6525ce2bbd1592a6282bccafd92fe60b8d1aebc9cf6e52a87773d0893c87dbb7",
+  "authorship_mode": "ai_assisted",
+  "unpaid_ack": true,
+  "contribution_consent": true
+}
