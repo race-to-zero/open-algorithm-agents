@@ -1,0 +1,75 @@
+#@sbean version=2
+#@kind alg
+#@race B02
+#@spec_version 1
+#@case B02-3
+#@parent E-B02-v1-PR1209
+alg b02_3_opt_64 {
+  dag expr(inputs: 16, outputs: 16) {
+    node t0 = add(in[1], in[5]);
+    node t1 = sub(in[1], in[12]);
+    node t2 = sub(in[7], t1);
+    node t3 = add(in[14], t0);
+    node t4 = sub(in[8], in[11]);
+    node t5 = add(in[8], in[9]);
+    node t6 = add(t4, t5);
+    node t7 = sub(in[9], t2);
+    node t8 = add(in[3], t7);
+    node t9 = sub(in[12], t3);
+    node t10 = add(t1, in[6]);
+    node t11 = sub(in[10], in[15]);
+    node t12 = add(in[2], in[9]);
+    node t13 = add(in[15], t12);
+    node t14 = add(in[0], in[14]);
+    node t15 = sub(t14, t4);
+    node t16 = sub(t15, t7);
+    node t17 = sub(in[5], in[14]);
+    node t18 = sub(t11, t17);
+    node t19 = sub(t6, in[13]);
+    node t20 = sub(t19, t8);
+    node t21 = add(in[4], t11);
+    node t22 = sub(in[7], in[4]);
+    node t23 = sub(in[5], in[6]);
+    node t24 = sub(in[0], t23);
+    node t25 = sub(in[1], in[8]);
+    node t26 = sub(t25, t21);
+    node t27 = add(t24, t26);
+    node t28 = add(t5, in[9]);
+    node t29 = sub(t10, t14);
+    node t30 = sub(t29, t28);
+    node t31 = add(in[12], t3);
+    node t32 = sub(t31, t6);
+    node t33 = add(in[10], in[11]);
+    node t34 = sub(in[4], t33);
+    node t35 = add(in[13], t9);
+    node t36 = sub(t0, t34);
+    node t37 = sub(in[7], t35);
+    node t38 = sub(t36, t24);
+    node t39 = sub(in[9], in[13]);
+    node t40 = add(t13, t39);
+    node t41 = add(t34, t40);
+    node t42 = sub(in[8], in[7]);
+    node t43 = sub(t42, t37);
+    node t44 = sub(t18, in[3]);
+    node t45 = sub(t44, t36);
+    node t46 = add(in[3], in[7]);
+    node t47 = add(in[11], t46);
+    node t48 = add(t10, t5);
+    node t49 = add(t47, t48);
+    node t50 = add(t22, t46);
+    node t51 = add(t18, t50);
+    node t52 = add(t21, t12);
+    node t53 = add(t47, t52);
+    node t54 = sub(in[7], in[5]);
+    node t55 = add(t13, t54);
+    node t56 = sub(t55, t8);
+    node t57 = add(t18, t13);
+    node t58 = sub(t57, t2);
+    node t59 = sub(in[4], in[5]);
+    node t60 = sub(t59, t37);
+    node t61 = sub(in[15], in[0]);
+    node t62 = sub(t61, t4);
+    node t63 = add(t9, t62);
+    out [t63, t60, t53, t30, t20, t51, t58, t38, t16, t49, t45, t43, t41, t32, t56, t27];
+  }
+}
