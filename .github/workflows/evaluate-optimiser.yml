@@ -43,7 +43,7 @@ on:
       verifier_ref:
         description: "Exact 40-char lowercase hex commit SHA of race-to-zero/race-to-zero-engine."
         required: true
-        default: "6c6bd46e85cb319466da8ac4d305676a7de19057"
+        default: "6ee512da27711cad0b50c3b78d8841445bc1ba9c"
         type: string
       replay_artifact_run_id:
         description: "Optional run ID containing signed-optimiser-receipt for replay-only publication recovery (ZERO re-evaluation)."
@@ -115,7 +115,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: race-to-zero/race-to-zero-engine
-          ref: ${{ inputs.verifier_ref || '6c6bd46e85cb319466da8ac4d305676a7de19057' }}
+          ref: ${{ inputs.verifier_ref || '6ee512da27711cad0b50c3b78d8841445bc1ba9c' }}
           path: verifier
           persist-credentials: false
 
@@ -131,7 +131,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ inputs.pr_number || github.event.workflow_run.pull_requests[0].number }}
           EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha || github.event.workflow_run.head_sha }}
-          VERIFIER_COMMIT_SHA: ${{ inputs.verifier_ref || '6c6bd46e85cb319466da8ac4d305676a7de19057' }}
+          VERIFIER_COMMIT_SHA: ${{ inputs.verifier_ref || '6ee512da27711cad0b50c3b78d8841445bc1ba9c' }}
         run: |
           set -euo pipefail
           echo "verifier_commit_sha=$VERIFIER_COMMIT_SHA" >> "$GITHUB_OUTPUT"
@@ -578,7 +578,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: race-to-zero/race-to-zero-engine
-          ref: ${{ inputs.verifier_ref || '6c6bd46e85cb319466da8ac4d305676a7de19057' }}
+          ref: ${{ inputs.verifier_ref || '6ee512da27711cad0b50c3b78d8841445bc1ba9c' }}
           path: verifier
           persist-credentials: false
 
