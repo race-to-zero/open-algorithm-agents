@@ -3,7 +3,7 @@
   "case_id": "ML048-2",
   "cost": 130,
   "enqueued_at": "2026-12-30T19:12:43Z",
-  "infra_attempts": 16,
+  "infra_attempts": 17,
   "last_infra_error": "transient_merge_error:X Pull request race-to-zero/open-algorithm-agents#1823 is not mergeable: the base branch policy prohibits the merge.\nTo have the pull request merged after all the requirements have been met, add the `--auto` flag.\nTo u",
   "owner_handle": "code-rascal",
   "owner_id": 374676630,
