@@ -1,0 +1,46 @@
+#@sbean version=2
+#@kind alg
+#@race ML108
+#@spec_version 1
+#@case ML108-1
+#@parent baseline
+alg ml108_1_opt_28 {
+  quant_linear opt_1(inputs: 8, outputs: 8) {
+    t0 = shl(x3, 2);
+    t1 = sub(t0, x3);
+    t2 = shl(x1, 2);
+    t3 = shl(x6, 1);
+    t4 = sub(t2, x1);
+    t5 = add(x0, x5);
+    t6 = sub(t3, t5);
+    t7 = sub(x4, x5);
+    t8 = sub(t7, x2);
+    t9 = sub(t8, t6);
+    t10 = add(t9, x7);
+    t11 = add(t5, t4);
+    t12 = add(x7, t11);
+    t13 = add(t6, t12);
+    t14 = add(t1, t13);
+    t15 = sub(x4, t14);
+    t16 = sub(t10, t15);
+    t17 = add(t9, t11);
+    t18 = shl(t16, 1);
+    t19 = sub(x0, t15);
+    t20 = sub(x2, t8);
+    t21 = add(t12, t20);
+    t22 = add(t6, t4);
+    t23 = sub(t16, t22);
+    t24 = sub(t14, t7);
+    t25 = add(t7, t23);
+    t26 = shl(t23, 1);
+    t27 = shl(t24, 1);
+    out[0] = t23;
+    out[1] = t26;
+    out[2] = t19;
+    out[3] = t17;
+    out[4] = t27;
+    out[5] = t25;
+    out[6] = t21;
+    out[7] = t18;
+  }
+}
