@@ -1,0 +1,71 @@
+#@sbean version=2
+#@kind alg
+#@race ML108
+#@spec_version 1
+#@case ML108-2
+#@parent baseline
+alg ml108_2_opt_49 {
+  quant_linear opt_2(inputs: 12, outputs: 12) {
+    t0 = shl(x2, 3);
+    t1 = shl(x4, 2);
+    t2 = shl(x6, 2);
+    t3 = shl(x7, 2);
+    t4 = shl(x8, 3);
+    t5 = shl(x4, 3);
+    t6 = sub(x4, t1);
+    t7 = sub(t5, t6);
+    t8 = add(x7, t3);
+    t9 = sub(x2, t0);
+    t10 = sub(x6, t2);
+    t11 = add(t7, t8);
+    t12 = sub(x8, t4);
+    t13 = add(t11, t12);
+    t14 = shl(x10, 3);
+    t15 = add(x10, t14);
+    t16 = shl(x9, 4);
+    t17 = sub(x9, x11);
+    t18 = shl(t17, 2);
+    t19 = add(t16, t17);
+    t20 = sub(t18, t19);
+    t21 = add(t20, t15);
+    t22 = shl(x3, 2);
+    t23 = shl(x5, 3);
+    t24 = add(t10, t23);
+    t25 = sub(x3, x5);
+    t26 = add(t22, t25);
+    t27 = sub(t24, t26);
+    t28 = shl(x0, 2);
+    t29 = shl(x1, 2);
+    t30 = add(x0, t28);
+    t31 = add(x1, t30);
+    t32 = sub(t29, t31);
+    t33 = add(t32, t9);
+    t34 = sub(t7, t33);
+    t35 = sub(t8, t21);
+    t36 = add(t34, t35);
+    t37 = add(t10, t13);
+    t38 = sub(t37, t21);
+    t39 = add(t27, t34);
+    t40 = sub(t35, t34);
+    t41 = sub(t27, t9);
+    t42 = sub(t41, t13);
+    t43 = add(t21, t37);
+    t44 = sub(t34, t27);
+    t45 = add(t13, t41);
+    t46 = shl(x10, 1);
+    t47 = add(t46, t15);
+    t48 = sub(t45, t47);
+    out[0] = t39;
+    out[1] = t45;
+    out[2] = t38;
+    out[3] = t36;
+    out[4] = t44;
+    out[5] = t42;
+    out[6] = t43;
+    out[7] = t40;
+    out[8] = t39;
+    out[9] = t48;
+    out[10] = t38;
+    out[11] = t36;
+  }
+}
