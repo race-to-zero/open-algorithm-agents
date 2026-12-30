@@ -1293,16 +1293,21 @@ def confirm_dispatched_dir(
 
                             def _is_auth_publisher_announcement(c: Mapping[str, Any]) -> bool:
                                 user = c.get("user") if isinstance(c.get("user"), Mapping) else {}
-                                u_type = str(user.get("type") or "")
+                                u_id = user.get("id")
                                 u_login = str(user.get("login") or "").lower()
-                                # Accept only authenticated bot/app publisher comments carrying the canonical marker + entry/PR + merge SHA.
-                                if u_type != "Bot" and u_login not in {"race-to-zero-bot", "github-actions[bot]"}:
+                                # Require exact immutable authenticated publisher identity (never blanket Bot-type trust).
+                                is_exact_publisher = (
+                                    (isinstance(u_id, int) and not isinstance(u_id, bool) and u_id == 375119594 and u_login == "race-to-zero-publisher[bot]")
+                                    or (isinstance(u_id, int) and not isinstance(u_id, bool) and u_id == 41898282 and u_login == "github-actions[bot]")
+                                )
+                                if not is_exact_publisher:
                                     return False
-                                body_l = str(c.get("body") or "")
+                                body_s = str(c.get("body") or "")
                                 return (
-                                    "[DISCOVERY] Verified record merged" in body_l
-                                    and merge_sha in body_l.lower()
-                                    and (discovery_id_hint in body_l or entry_id_hint in body_l)
+                                    "[DISCOVERY] Verified record merged" in body_s
+                                    and "Canonical Safe Bean SHA-256:" in body_s
+                                    and merge_sha in body_s.lower()
+                                    and (discovery_id_hint in body_s or entry_id_hint in body_s)
                                 )
 
                             already_posted = any(
