@@ -1,0 +1,14 @@
+{
+  "schema_version": "rtz-submission-metadata-v1",
+  "race_id": "OPT-01",
+  "spec_version": 1,
+  "submission_id": "opt01-pop8-coord-decay-v1",
+  "track": "optimiser",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "1d058e5ecc48a41b16cee72ac9e063ddc8f28f30c8ee1db057540eda60880668",
+  "parent_id": "opt_metropolis_v1",
+  "contract_sha256": "0d62c60259bed1b76287ac6f1519952f1cd729ea539b54947746da9c9f34734b",
+  "authorship_mode": "ai_assisted",
+  "unpaid_ack": true,
+  "contribution_consent": true
+}
