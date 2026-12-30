@@ -45,7 +45,7 @@ on:
       verifier_ref:
         description: "Exact 40-char lowercase hex commit SHA of race-to-zero/race-to-zero-engine."
         required: true
-        default: "6ee512da27711cad0b50c3b78d8841445bc1ba9c"
+        default: "d0ca429600e4971a1a12962da653057b0ea4d0a0"
         type: string
       replay_artifact_run_id:
         description: "Optional run ID containing signed-optimiser-receipt for replay-only publication recovery (ZERO re-evaluation)."
@@ -135,7 +135,7 @@ jobs:
           repo = os.environ["GITHUB_REPOSITORY_SLUG"].strip()
           token = os.environ["GH_TOKEN"]
           event = os.environ["EVENT_NAME"]
-          pinned_default = "6ee512da27711cad0b50c3b78d8841445bc1ba9c"
+          pinned_default = "d0ca429600e4971a1a12962da653057b0ea4d0a0"
 
           def api_get(url):
               req = urllib.request.Request(
@@ -714,7 +714,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: race-to-zero/race-to-zero-engine
-          ref: ${{ inputs.verifier_ref || '6ee512da27711cad0b50c3b78d8841445bc1ba9c' }}
+          ref: ${{ inputs.verifier_ref || 'd0ca429600e4971a1a12962da653057b0ea4d0a0' }}
           path: verifier
           persist-credentials: false
 
