@@ -842,8 +842,8 @@ def screen_pr_files(
             f"Submission PR must contain exactly one candidate file (found: {present_cands})."
         )
 
-    if "candidate.obean" in files_by_name and not is_optimizer_race:
-        errors.append("candidate.obean is forbidden outside the optimizer track (OPT-* races).")
+    if "candidate.obean" in files_by_name:
+        errors.append("candidate.obean is retired and forbidden on all tracks (use candidate.sbean with #@sbean version=2 #@kind opt for OPT-01..OPT-05).")
 
     cand_name = present_cands[0] if len(present_cands) == 1 else None
     cand_bytes = files_by_name[cand_name].content_bytes if cand_name and files_by_name[cand_name].content_bytes is not None else None

@@ -24,6 +24,8 @@
 
 name: Evaluate RSI@home Optimiser Submission (Gated)
 
+run-name: "Evaluate OPT PR #${{ inputs.pr_number || github.event.workflow_run.pull_requests[0].number || 'auto' }} (${{ inputs.expected_head_sha || github.event.workflow_run.head_sha }})"
+
 on:
   workflow_run:
     workflows:
@@ -83,7 +85,7 @@ jobs:
       pr_number: ${{ steps.resolve.outputs.pr_number }}
       expected_head_sha: ${{ steps.resolve.outputs.expected_head_sha }}
       verifier_commit_sha: ${{ steps.resolve.outputs.verifier_commit_sha }}
-      is_opt_pr: ${{ steps.resolve.outputs.is_opt_pr }}
+      is_opt_pr: ${{ (steps.resolve.outputs.pr_is_open == 'true' && steps.screen.outputs.is_opt_pr == 'true') && 'true' || 'false' }}
     steps:
       - name: Verify immutable repository IDs (flagship 1515721584, engine 1515109377)
         env:
@@ -111,38 +113,142 @@ jobs:
           path: submissions-main
           persist-credentials: false
 
+      - name: Resolve and validate target PR, head SHA, and pinned verifier SHA (fork-PR safe)
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REPOSITORY_SLUG: ${{ github.repository }}
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+          INPUT_HEAD_SHA: ${{ inputs.expected_head_sha }}
+          INPUT_VERIFIER_REF: ${{ inputs.verifier_ref }}
+          WR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WR_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WR_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          WR_PR_NUM: ${{ github.event.workflow_run.pull_requests[0].number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request
+          sys.path.insert(0, "submissions-main/scripts")
+          import run_pr_verification as rpv
+
+          repo = os.environ["GITHUB_REPOSITORY_SLUG"].strip()
+          token = os.environ["GH_TOKEN"]
+          event = os.environ["EVENT_NAME"]
+          pinned_default = "6ee512da27711cad0b50c3b78d8841445bc1ba9c"
+
+          def api_get(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          pr_is_open = True
+          if event == "workflow_dispatch":
+              pr_num = os.environ.get("INPUT_PR_NUMBER", "").strip()
+              head_sha = os.environ.get("INPUT_HEAD_SHA", "").strip().lower()
+              vref = (os.environ.get("INPUT_VERIFIER_REF", "").strip() or pinned_default).lower()
+              if not re.fullmatch(r"[1-9][0-9]*", pr_num):
+                  raise SystemExit(f"ERROR: invalid pr_number {pr_num!r}")
+              if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+                  raise SystemExit(f"ERROR: invalid expected_head_sha {head_sha!r}")
+              if not re.fullmatch(r"[0-9a-f]{40}", vref):
+                  raise SystemExit(f"ERROR: invalid verifier_ref {vref!r}")
+              pr_obj = api_get(f"https://api.github.com/repos/{repo}/pulls/{pr_num}")
+              if pr_obj.get("state") != "open":
+                  pr_is_open = False
+                  print(f"Skipping closed/merged PR #{pr_num} (state={pr_obj.get('state')!r}).")
+              elif (pr_obj.get("base") or {}).get("ref") != "main":
+                  raise SystemExit(f"ERROR: PR #{pr_num} base branch must be 'main'.")
+              elif str((pr_obj.get("head") or {}).get("sha") or "").strip().lower() != head_sha:
+                  raise SystemExit(
+                      f"ERROR: live PR #{pr_num} head SHA moved; expected {head_sha}."
+                  )
+          else:
+              head_sha = os.environ.get("WR_HEAD_SHA", "").strip().lower()
+              head_branch = os.environ.get("WR_HEAD_BRANCH", "").strip()
+              head_repo = os.environ.get("WR_HEAD_REPO", "").strip()
+              wr_pr_num = os.environ.get("WR_PR_NUM", "").strip()
+              if re.fullmatch(r"[1-9][0-9]*", wr_pr_num):
+                  pr_obj = api_get(f"https://api.github.com/repos/{repo}/pulls/{wr_pr_num}")
+                  base_obj = pr_obj.get("base") or {}
+                  head_obj = pr_obj.get("head") or {}
+                  head_repo_obj = head_obj.get("repo") or {}
+                  if (
+                      base_obj.get("ref") != "main"
+                      or str(head_obj.get("sha") or "").lower() != head_sha
+                      or head_repo_obj.get("full_name") != head_repo
+                      or head_obj.get("ref") != head_branch
+                  ):
+                      raise SystemExit(
+                          f"ERROR: workflow_run PR #{wr_pr_num} metadata mismatch."
+                      )
+                  pr_num = wr_pr_num
+                  if pr_obj.get("state") != "open":
+                      pr_is_open = False
+                      print(f"Skipping closed/merged PR #{pr_num} (state={pr_obj.get('state')!r}).")
+              else:
+                  # External fork PRs emit workflow_run.pull_requests = []; resolve securely via 4-tuple.
+                  open_prs = rpv.fetch_paginated_open_prs(repo, token)
+                  resolved = rpv.resolve_workflow_run_pr_or_merged_skip(
+                      open_prs,
+                      head_sha=head_sha,
+                      head_repo=head_repo,
+                      head_branch=head_branch,
+                      base_ref="main",
+                      repo=repo,
+                      token=token,
+                  )
+                  pr_num = str(resolved["pr_number"])
+                  if resolved.get("skipped"):
+                      pr_is_open = False
+                      print(f"Skipping already-merged PR #{pr_num} ({resolved.get('reason')}).")
+              vref = pinned_default
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"pr_number={pr_num}\n")
+              out.write(f"expected_head_sha={head_sha}\n")
+              out.write(f"verifier_commit_sha={vref}\n")
+              out.write(f"pr_is_open={'true' if pr_is_open else 'false'}\n")
+          print(f"Resolved PR #{pr_num} open={pr_is_open} head={head_sha} verifier={vref}")
+          PY
+
       - name: Checkout pinned race-to-zero-engine
+        if: steps.resolve.outputs.pr_is_open == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: race-to-zero/race-to-zero-engine
-          ref: ${{ inputs.verifier_ref || '6ee512da27711cad0b50c3b78d8841445bc1ba9c' }}
+          ref: ${{ steps.resolve.outputs.verifier_commit_sha }}
           path: verifier
           persist-credentials: false
 
       - name: Set up Python 3.12
+        if: steps.resolve.outputs.pr_is_open == 'true'
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
       - name: Screen PR and skip non-optimiser submissions
-        id: resolve
+        id: screen
+        if: steps.resolve.outputs.pr_is_open == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ inputs.pr_number || github.event.workflow_run.pull_requests[0].number }}
-          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha || github.event.workflow_run.head_sha }}
-          VERIFIER_COMMIT_SHA: ${{ inputs.verifier_ref || '6ee512da27711cad0b50c3b78d8841445bc1ba9c' }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ steps.resolve.outputs.expected_head_sha }}
         run: |
           set -euo pipefail
-          echo "verifier_commit_sha=$VERIFIER_COMMIT_SHA" >> "$GITHUB_OUTPUT"
-          if [ -z "${PR_NUMBER:-}" ]; then
-            echo "is_opt_pr=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          if ! python3 submissions-main/scripts/screen_submission.py --mode pr-api > "$RUNNER_TEMP/screen-report.json"; then
+            cat "$RUNNER_TEMP/screen-report.json" >&2
+            exit 1
           fi
-          python3 submissions-main/scripts/screen_submission.py --mode pr-api > "$RUNNER_TEMP/screen-report.json"
           TRACK="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("track") or "")' "$RUNNER_TEMP/screen-report.json")"
-          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-          echo "expected_head_sha=$EXPECTED_HEAD_SHA" >> "$GITHUB_OUTPUT"
           if [ "$TRACK" != "optimiser" ]; then
             echo "is_opt_pr=false" >> "$GITHUB_OUTPUT"
             echo "Skipping non-optimiser PR #$PR_NUMBER (track=$TRACK)."
@@ -156,7 +262,7 @@ jobs:
             --out-dir "$RUNNER_TEMP/candidate"
 
       - name: Overlay live competition-data ledger (read-only) for dynamic incumbent resolution
-        if: steps.resolve.outputs.is_opt_pr == 'true'
+        if: steps.resolve.outputs.pr_is_open == 'true' && steps.screen.outputs.is_opt_pr == 'true'
         run: |
           set -euo pipefail
           mkdir -p verifier/events
@@ -169,7 +275,7 @@ jobs:
           fi
 
       - name: Evaluate .sbean v2 (#@kind opt) vs active incumbent and controls
-        if: steps.resolve.outputs.is_opt_pr == 'true'
+        if: steps.resolve.outputs.pr_is_open == 'true' && steps.screen.outputs.is_opt_pr == 'true'
         env:
           PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
           EXPECTED_HEAD_SHA: ${{ steps.resolve.outputs.expected_head_sha }}
@@ -198,13 +304,13 @@ jobs:
             --out optimiser-eval-result.json
 
       - name: Attest optimiser-eval-result.json with Sigstore
-        if: steps.resolve.outputs.is_opt_pr == 'true'
+        if: steps.resolve.outputs.pr_is_open == 'true' && steps.screen.outputs.is_opt_pr == 'true'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: optimiser-eval-result.json
 
       - name: Upload optimiser evaluation result artifact
-        if: steps.resolve.outputs.is_opt_pr == 'true'
+        if: steps.resolve.outputs.pr_is_open == 'true' && steps.screen.outputs.is_opt_pr == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: optimiser-eval-result
@@ -401,15 +507,26 @@ jobs:
           path: /opt/rtz-openssl
           key: openssl-3.5.10-809c73022dfb-${{ runner.os }}-${{ runner.arch }}
 
-      - name: Ensure OpenSSL 3.5.10 available
+      - name: Ensure OpenSSL 3.5.10 available (SHA-256 verified build on cache miss)
         if: steps.gate.outputs.should_archive == 'true'
+        env:
+          OPENSSL_URL: "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+          OPENSSL_SHA256: "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
         run: |
           set -euo pipefail
           if [ ! -x /opt/rtz-openssl/bin/openssl ]; then
-            echo "ERROR: cached OpenSSL 3.5.10 missing; refusing to weaken PQ signing." >&2
-            exit 1
+            sudo mkdir -p /opt/rtz-openssl
+            sudo chown "$(id -u):$(id -g)" /opt/rtz-openssl
+            archive="$RUNNER_TEMP/openssl-3.5.10.tar.gz"
+            curl -fsSL -o "$archive" "$OPENSSL_URL"
+            printf '%s  %s\n' "$OPENSSL_SHA256" "$archive" | sha256sum -c -
+            tar -xzf "$archive" -C "$RUNNER_TEMP"
+            rm -f "$archive"
+            (cd "$RUNNER_TEMP/openssl-3.5.10" && ./config --prefix=/opt/rtz-openssl --libdir=lib no-docs no-tests -Wl,-rpath,/opt/rtz-openssl/lib && make -j"$(nproc)" && make install_sw)
+            rm -rf "$RUNNER_TEMP/openssl-3.5.10"
           fi
           echo "/opt/rtz-openssl/bin" >> "$GITHUB_PATH"
+          /opt/rtz-openssl/bin/openssl list -signature-algorithms | grep -qiE '\bML-DSA-65\b|\bMLDSA65\b'
 
       - name: Sign archive-eligible empirical receipt with hybrid Ed25519 + ML-DSA-65
         if: steps.gate.outputs.should_archive == 'true'
@@ -500,7 +617,7 @@ jobs:
               raise SystemExit(f"PR #{pr_num} is not open/unmerged (use replay_artifact_run_id for replay-only recovery).")
 
           _, files = _req("GET", f"https://api.github.com/repos/{repo}/pulls/{pr_num}/files?per_page=100", rtok)
-          pat = re.compile(r"^submissions/OPT-0[1-5]/v1/[a-z0-9][a-z0-9._-]{1,95}/(candidate\.sbean|metadata\.json|notes\.md)$")
+          pat = re.compile(r"^submissions/OPT-0[1-5]/v1/[A-Za-z0-9][A-Za-z0-9._-]{2,63}/(candidate\.sbean|metadata\.json|notes\.md)$")
           sub_dirs = set()
           for f in files:
               fn = str(f.get("filename") or "")
@@ -574,6 +691,25 @@ jobs:
       actions: read
       pull-requests: read
     steps:
+      - name: Verify immutable repository IDs (flagship 1515721584, engine 1515109377)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          if os.environ.get("GITHUB_REPOSITORY_ID", "").strip() != "1515721584":
+              raise SystemExit("ERROR: unexpected flagship repository_id")
+          req = urllib.request.Request(
+              "https://api.github.com/repos/race-to-zero/race-to-zero-engine",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              meta = json.loads(resp.read().decode("utf-8"))
+          if meta.get("id") != 1515109377:
+              raise SystemExit("ERROR: unexpected engine repository_id")
+          PY
+
       - name: Checkout pinned race-to-zero-engine for receipt verification
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -592,6 +728,26 @@ jobs:
         with:
           path: /opt/rtz-openssl
           key: openssl-3.5.10-809c73022dfb-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Ensure OpenSSL 3.5.10 available (SHA-256 verified build on cache miss)
+        env:
+          OPENSSL_URL: "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+          OPENSSL_SHA256: "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+        run: |
+          set -euo pipefail
+          if [ ! -x /opt/rtz-openssl/bin/openssl ]; then
+            sudo mkdir -p /opt/rtz-openssl
+            sudo chown "$(id -u):$(id -g)" /opt/rtz-openssl
+            archive="$RUNNER_TEMP/openssl-3.5.10.tar.gz"
+            curl -fsSL -o "$archive" "$OPENSSL_URL"
+            printf '%s  %s\n' "$OPENSSL_SHA256" "$archive" | sha256sum -c -
+            tar -xzf "$archive" -C "$RUNNER_TEMP"
+            rm -f "$archive"
+            (cd "$RUNNER_TEMP/openssl-3.5.10" && ./config --prefix=/opt/rtz-openssl --libdir=lib no-docs no-tests -Wl,-rpath,/opt/rtz-openssl/lib && make -j"$(nproc)" && make install_sw)
+            rm -rf "$RUNNER_TEMP/openssl-3.5.10"
+          fi
+          echo "/opt/rtz-openssl/bin" >> "$GITHUB_PATH"
+          /opt/rtz-openssl/bin/openssl list -signature-algorithms | grep -qiE '\bML-DSA-65\b|\bMLDSA65\b'
 
       - name: Download exact signed-optimiser-receipt artifact from original run
         env:
@@ -656,7 +812,13 @@ jobs:
           merge_sha = str(pr.get("merge_commit_sha") or "").lower()
           with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/pulls/{pr_num}/files?per_page=100", headers=hdr), timeout=20) as r:
               files = json.loads(r.read().decode("utf-8"))
-          sub_dirs = {str(f["filename"]).rsplit("/", 1)[0] for f in files}
+          pat = re.compile(r"^submissions/OPT-0[1-5]/v1/[A-Za-z0-9][A-Za-z0-9._-]{2,63}/(candidate\.sbean|metadata\.json|notes\.md)$")
+          sub_dirs = set()
+          for f in files:
+              fn = str(f.get("filename") or "")
+              if not pat.fullmatch(fn):
+                  raise SystemExit(f"Mixed or forbidden path in optimiser PR on replay: {fn}")
+              sub_dirs.add(fn.rsplit("/", 1)[0])
           if len(sub_dirs) != 1:
               raise SystemExit(f"Unexpected submission dirs on replay: {sorted(sub_dirs)}")
           sub_id = sorted(sub_dirs)[0].rsplit("/", 1)[1]

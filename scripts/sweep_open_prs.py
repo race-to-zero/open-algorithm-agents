@@ -37,7 +37,15 @@ DEFAULT_REPO = "race-to-zero/open-algorithm-agents"
 REQUIRED_SCREEN_CHECK = "Screen submission PR (read-only, no PR checkout)"
 SCREEN_WORKFLOW_FILE = "screen-submission.yml"
 VERIFY_WORKFLOW_FILE = "verify-and-publish.yml"
+EVAL_OPT_WORKFLOW_FILE = "evaluate-optimiser.yml"
 DEFAULT_VERIFY_WORKFLOW_PATH = Path(__file__).resolve().parents[1] / ".github" / "workflows" / VERIFY_WORKFLOW_FILE
+DEFAULT_EVAL_OPT_WORKFLOW_PATH = Path(__file__).resolve().parents[1] / ".github" / "workflows" / EVAL_OPT_WORKFLOW_FILE
+OPT_SUMMARY_MARKER = "### RSI@home Alpha-r3 Empirical Evaluation Summary"
+OPT_DEFAULT_MAX_DISPATCHES = 3
+OPT_DEFAULT_MAX_RETRIES = 2
+_OPT_SUBMISSION_PATH_RE = re.compile(
+    r"^submissions/OPT-0[1-5]/v1/[A-Za-z0-9][A-Za-z0-9._-]{2,63}/(candidate\.sbean|metadata\.json|notes\.md)$"
+)
 PIPELINE_STATES: tuple[str, ...] = (
     "AWAITING_SCREENING",
     "AWAITING_VERIFICATION",
@@ -111,6 +119,75 @@ def _is_submissions_only_files(files: Sequence[Mapping[str, Any]]) -> tuple[bool
         if filename.startswith("submissions/OPT-"):
             return False, f"optimiser_track_separate_lane:{filename}"
     return True, "ok"
+
+
+def _classify_opt_submission_files(files: Sequence[Mapping[str, Any]]) -> tuple[str, str]:
+    """Classify whether a PR is a strict, data-only RSI@home Alpha OPT-01..OPT-05 submission.
+
+    Returns ``("not_opt", "")``, ``("opt_valid", sub_dir)``, or ``("opt_invalid", reason)``.
+    Mixed paths, renames, path traversal, legacy ``.obean``, multiple submission dirs,
+    non-v1 paths, and truncated file lists (>=100) fail closed as ``"opt_invalid"``.
+    """
+    if not files:
+        return "not_opt", ""
+    saw_opt = any(str(e.get("filename") or "").startswith("submissions/OPT-") for e in files)
+    if not saw_opt:
+        return "not_opt", ""
+    if len(files) >= 100:
+        return "opt_invalid", "too_many_changed_files"
+    sub_dirs: set[str] = set()
+    for entry in files:
+        filename = str(entry.get("filename") or "")
+        prev = entry.get("previous_filename")
+        if prev is not None:
+            return "opt_invalid", f"rename_disallowed:{prev}->{filename}"
+        if ".." in filename.split("/"):
+            return "opt_invalid", f"path_traversal:{filename}"
+        if not _OPT_SUBMISSION_PATH_RE.fullmatch(filename):
+            return "opt_invalid", f"invalid_or_mixed_optimiser_path:{filename}"
+        sub_dirs.add(filename.rsplit("/", 1)[0])
+    if len(sub_dirs) != 1:
+        return "opt_invalid", f"multiple_optimiser_dirs:{len(sub_dirs)}"
+    return "opt_valid", next(iter(sub_dirs))
+
+
+def _already_evaluated_opt_for_head(
+    comments: Sequence[Mapping[str, Any]],
+    head_sha: str,
+) -> bool:
+    """Return True if a trusted bot already posted an empirical evaluation summary for `head_sha`.
+
+    Conservative scientific-integrity invariant: once an exact `head_sha` has completed
+    an empirical evaluation (accepted, archived_inconclusive, or rejected), the sweeper
+    MUST NOT auto-re-evaluate it (preventing retries from becoming statistical selection).
+    """
+    head_marker = f"- PR head SHA: `{head_sha}`"
+    for comment in comments:
+        user = comment.get("user") or {}
+        login = str(user.get("login") or "").strip().lower() if isinstance(user, Mapping) else ""
+        if login not in _TRUSTED_BOT_LOGINS:
+            continue
+        body = str(comment.get("body") or "")
+        if OPT_SUMMARY_MARKER not in body:
+            continue
+        if head_marker in body:
+            return True
+    return False
+
+
+def _opt_run_succeeded_for_head(runs: Sequence[Mapping[str, Any]], head_sha: str) -> bool:
+    return any(
+        str(r.get("status") or "").lower() == "completed"
+        and str(r.get("conclusion") or "").lower() == "success"
+        and (
+            head_sha in str(r.get("display_title") or "").lower()
+            or (
+                str(r.get("event") or "").lower() != "workflow_dispatch"
+                and str(r.get("head_sha") or "").lower() == head_sha
+            )
+        )
+        for r in runs
+    )
 
 
 def _screen_check_passed(check_runs: Sequence[Mapping[str, Any]]) -> bool:
@@ -415,6 +492,10 @@ def _partition_head_attempts(
 def _map_state_bucket(decision: Mapping[str, Any]) -> str:
     pstate = str(decision.get("pipeline_state") or "")
     reason = str(decision.get("reason") or "")
+    if reason == "opt_already_evaluated_for_head":
+        return "opt_evaluated"
+    if reason == "rsi_alpha_disabled":
+        return "rsi_alpha_disabled"
     if pstate == "VERIFIED" or reason == "queued_for_publish":
         return "verified"
     if pstate == "PUBLISHED":
@@ -427,7 +508,7 @@ def _map_state_bucket(decision: Mapping[str, Any]) -> str:
         return "governance_non_submission"
     if pstate == "AWAITING_SCREENING" and reason == "screen_check_not_success":
         return "awaiting_approval"
-    if pstate == "AWAITING_VERIFICATION" and (reason == "already_running" or decision.get("action") == "dispatched"):
+    if pstate == "AWAITING_VERIFICATION" and (reason in {"already_running", "opt_already_running"} or decision.get("action") == "dispatched"):
         return "in_progress"
     if pstate == "REJECTED" or decision.get("classification") == "invalid":
         return "invalid"
@@ -447,7 +528,11 @@ def sweep_open_prs(
     max_dispatches: int = 25,
     max_retries: int = 3,
     max_total_dispatches: int = 25,
+    rsi_alpha_enabled: bool = False,
+    max_opt_dispatches: int = OPT_DEFAULT_MAX_DISPATCHES,
+    max_opt_retries: int = OPT_DEFAULT_MAX_RETRIES,
     current_verifier_ref: str | None = None,
+    current_opt_verifier_ref: str | None = None,
     live_incumbents: Mapping[tuple[str, int, str | None], int] | None = None,
     queued_pending: Mapping[int, str] | None = None,
     pr_metadata_fn: Callable[[Mapping[str, Any]], Mapping[str, Any] | None] | None = None,
@@ -462,9 +547,14 @@ def sweep_open_prs(
         raise ValueError(f"Invalid repo slug: {repo!r}")
     if max_dispatches < 0 or max_retries < 1 or max_total_dispatches < max_retries:
         raise ValueError("Invalid max_dispatches/max_retries/max_total_dispatches bounds.")
+    if max_opt_dispatches < 0 or max_opt_retries < 1:
+        raise ValueError("Invalid max_opt_dispatches/max_opt_retries bounds.")
     if current_verifier_ref is not None and not _SHA40_RE.fullmatch(current_verifier_ref.lower()):
         raise ValueError(f"Invalid current_verifier_ref: {current_verifier_ref!r}")
+    if current_opt_verifier_ref is not None and not _SHA40_RE.fullmatch(current_opt_verifier_ref.lower()):
+        raise ValueError(f"Invalid current_opt_verifier_ref: {current_opt_verifier_ref!r}")
     verifier_ref = current_verifier_ref.lower() if current_verifier_ref else None
+    opt_verifier_ref = current_opt_verifier_ref.lower() if current_opt_verifier_ref else None
 
     # Use the 5,000 req/hr App token for pulls/files/comments/runs/dispatches; keep GITHUB_TOKEN
     # strictly as a fallback for `/commits/{sha}/check-runs` (live App lacks checks:read).
@@ -515,13 +605,17 @@ def sweep_open_prs(
                 break
 
     check_runs_cache: dict[str, bool] = {}
+    opt_workflow_runs: list[Any] | None = None
 
     decisions: list[dict[str, Any]] = []
     dispatched: list[int] = []
+    opt_dispatched: list[int] = []
     warnings: list[str] = []
     eligible_candidates: list[dict[str, Any]] = []
+    eligible_opt_candidates: list[dict[str, Any]] = []
     seen_candidates: dict[tuple[str, int, str | None, str], int] = {}
     seen_heads: dict[str, int] = {}
+    seen_opt_heads: dict[str, int] = {}
     cancelled_runs_excluded = 0
     queued_map = dict(queued_pending or {})
 
@@ -575,6 +669,248 @@ def sweep_open_prs(
             raise
         if not isinstance(pr_files, list):
             pr_files = []
+        opt_kind, opt_detail = _classify_opt_submission_files(pr_files)
+        if opt_kind == "opt_invalid":
+            decisions.append({
+                "pr_number": pr_number,
+                "author_login": author_login,
+                "head_sha": head_sha,
+                "track": "optimiser",
+                "action": "skip",
+                "classification": "invalid",
+                "pipeline_state": "REQUIRES_HUMAN_SECURITY_REVIEW",
+                "reason": opt_detail,
+            })
+            continue
+        if opt_kind == "opt_valid":
+            if not rsi_alpha_enabled:
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "resource_limit",
+                    "pipeline_state": "AWAITING_VERIFICATION",
+                    "reason": "rsi_alpha_disabled",
+                })
+                continue
+            if opt_workflow_runs is None:
+                opt_workflow_runs = []
+                for page in range(1, 51):
+                    _, owf_resp = http_fn(
+                        "GET",
+                        f"https://api.github.com/repos/{repo}/actions/workflows/{EVAL_OPT_WORKFLOW_FILE}/runs?per_page=100&page={page}",
+                        api_token,
+                    )
+                    page_oruns = owf_resp.get("workflow_runs", []) if isinstance(owf_resp, Mapping) else []
+                    if not isinstance(page_oruns, list):
+                        break
+                    opt_workflow_runs.extend(page_oruns)
+                    if len(page_oruns) < 100:
+                        break
+            matched_opt_runs = _matching_verify_runs(opt_workflow_runs, pr_number=pr_number, head_sha=head_sha)
+            if _verify_run_active(matched_opt_runs):
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "resource_limit",
+                    "pipeline_state": "AWAITING_VERIFICATION",
+                    "reason": "opt_already_running",
+                })
+                continue
+            opt_head_attempts, opt_sci_attempts, opt_canc_attempts = _partition_head_attempts(matched_opt_runs, head_sha)
+            cancelled_runs_excluded += len(opt_canc_attempts)
+            if _opt_run_succeeded_for_head(matched_opt_runs, head_sha):
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "resource_limit",
+                    "pipeline_state": "AWAITING_VERIFICATION",
+                    "reason": "opt_already_evaluated_for_head",
+                    "scientific_attempts": len(opt_sci_attempts),
+                    "cancelled_attempts": len(opt_canc_attempts),
+                })
+                continue
+            if len(opt_sci_attempts) >= max_opt_retries:
+                warnings.append(
+                    f"OPT PR #{pr_number} ({head_sha[:12]}) reached max scientific retries ({len(opt_sci_attempts)}/{max_opt_retries}); operator review needed."
+                )
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "resource_limit",
+                    "pipeline_state": "BLOCKED_INFRASTRUCTURE",
+                    "reason": "opt_max_retries_reached",
+                    "attempts": len(opt_sci_attempts),
+                    "scientific_attempts": len(opt_sci_attempts),
+                    "cancelled_attempts": len(opt_canc_attempts),
+                })
+                continue
+            if len(opt_head_attempts) >= max_total_dispatches:
+                warnings.append(
+                    f"OPT PR #{pr_number} ({head_sha[:12]}) reached infra dispatch safety cap ({len(opt_head_attempts)}/{max_total_dispatches}); operator review needed."
+                )
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "resource_limit",
+                    "pipeline_state": "BLOCKED_INFRASTRUCTURE",
+                    "reason": "opt_infra_dispatch_cap_reached",
+                    "attempts": len(opt_head_attempts),
+                    "scientific_attempts": len(opt_sci_attempts),
+                    "cancelled_attempts": len(opt_canc_attempts),
+                })
+                continue
+            _, opt_comments = http_fn(
+                "GET",
+                f"https://api.github.com/repos/{repo}/issues/{pr_number}/comments?per_page=100",
+                api_token,
+            )
+            if not isinstance(opt_comments, list):
+                opt_comments = []
+            if _already_evaluated_opt_for_head(opt_comments, head_sha):
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "resource_limit",
+                    "pipeline_state": "AWAITING_VERIFICATION",
+                    "reason": "opt_already_evaluated_for_head",
+                    "scientific_attempts": len(opt_sci_attempts),
+                    "cancelled_attempts": len(opt_canc_attempts),
+                })
+                continue
+            opt_screen_ok: bool | None = (
+                _screen_passed_from_workflow_runs(screen_workflow_runs, head_sha)
+                if use_screen_workflow_runs
+                else None
+            )
+            if opt_screen_ok is None:
+                if head_sha in check_runs_cache:
+                    opt_screen_ok = check_runs_cache[head_sha]
+                else:
+                    try:
+                        _, checks_resp = http_fn(
+                            "GET",
+                            f"https://api.github.com/repos/{repo}/commits/{head_sha}/check-runs?per_page=100",
+                            token,
+                        )
+                        check_runs = checks_resp.get("check_runs", []) if isinstance(checks_resp, Mapping) else []
+                        opt_screen_ok = _screen_check_passed(check_runs)
+                        check_runs_cache[head_sha] = opt_screen_ok
+                    except Exception as exc:
+                        if _is_infra_http_error(exc):
+                            opt_screen_ok = False
+                        else:
+                            raise
+            opt_screen_source = "github_screen_workflow"
+            if not opt_screen_ok and trusted_base_screen:
+                eff_screen_fn = trusted_screen_fn if trusted_screen_fn is not None else _default_trusted_base_screen
+                try:
+                    t_ok, t_errs = eff_screen_fn(repo, pr_number, head_sha, api_token)
+                except Exception as exc:
+                    if _is_infra_http_error(exc):
+                        warnings.append(f"Trusted-base screen deferred (infra) for OPT PR #{pr_number}: {exc}")
+                        decisions.append({
+                            "pr_number": pr_number,
+                            "author_login": author_login,
+                            "head_sha": head_sha,
+                            "track": "optimiser",
+                            "action": "skip",
+                            "classification": "resource_limit",
+                            "pipeline_state": "BLOCKED_INFRASTRUCTURE",
+                            "reason": "trusted_screen_infra_error",
+                            "scientific_attempts": len(opt_sci_attempts),
+                            "cancelled_attempts": len(opt_canc_attempts),
+                        })
+                        continue
+                    raise
+                if not t_ok:
+                    err_txt = "; ".join(str(e) for e in t_errs[:3])
+                    if any(tok in err_txt for tok in ("HTTP 403", "HTTP 429", "HTTP 502", "HTTP 503", "HTTP 504")):
+                        decisions.append({
+                            "pr_number": pr_number,
+                            "author_login": author_login,
+                            "head_sha": head_sha,
+                            "track": "optimiser",
+                            "action": "skip",
+                            "classification": "resource_limit",
+                            "pipeline_state": "BLOCKED_INFRASTRUCTURE",
+                            "reason": "trusted_screen_rate_limited",
+                            "scientific_attempts": len(opt_sci_attempts),
+                            "cancelled_attempts": len(opt_canc_attempts),
+                        })
+                    else:
+                        decisions.append({
+                            "pr_number": pr_number,
+                            "author_login": author_login,
+                            "head_sha": head_sha,
+                            "track": "optimiser",
+                            "action": "skip",
+                            "classification": "invalid",
+                            "pipeline_state": "REJECTED",
+                            "reason": f"trusted_screen_rejected:{err_txt[:120]}",
+                            "scientific_attempts": len(opt_sci_attempts),
+                            "cancelled_attempts": len(opt_canc_attempts),
+                        })
+                    continue
+                opt_screen_ok = True
+                opt_screen_source = "trusted_base_api_screen"
+            if not opt_screen_ok:
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "invalid",
+                    "pipeline_state": "AWAITING_SCREENING",
+                    "reason": "screen_check_not_success",
+                    "scientific_attempts": len(opt_sci_attempts),
+                    "cancelled_attempts": len(opt_canc_attempts),
+                })
+                continue
+            if head_sha in seen_opt_heads:
+                decisions.append({
+                    "pr_number": pr_number,
+                    "author_login": author_login,
+                    "head_sha": head_sha,
+                    "track": "optimiser",
+                    "action": "skip",
+                    "classification": "duplicate_of_earlier_pr",
+                    "pipeline_state": "DUPLICATE",
+                    "reason": f"duplicate_head_of_pr_{seen_opt_heads[head_sha]}",
+                    "earlier_pr_number": seen_opt_heads[head_sha],
+                    "scientific_attempts": len(opt_sci_attempts),
+                    "cancelled_attempts": len(opt_canc_attempts),
+                })
+                continue
+            seen_opt_heads[head_sha] = pr_number
+            eligible_opt_candidates.append({
+                "pr_number": pr_number,
+                "head_sha": head_sha,
+                "prior_attempts": len(opt_sci_attempts),
+                "scientific_attempts": len(opt_sci_attempts),
+                "cancelled_attempts": len(opt_canc_attempts),
+                "author_login": author_login,
+                "screen_source": opt_screen_source,
+            })
+            continue
         sub_only, path_reason = _is_submissions_only_files(pr_files)
         if not sub_only:
             decisions.append({"pr_number": pr_number, "author_login": author_login, "head_sha": head_sha, "action": "skip", "classification": "invalid", "pipeline_state": "REQUIRES_HUMAN_SECURITY_REVIEW", "reason": path_reason})
@@ -797,6 +1133,86 @@ def sweep_open_prs(
             "http_status": int(status),
         })
 
+    # Bounded stalled-optimiser-PR recovery (strictly gated behind rsi_alpha_enabled).
+    # Ordinary algorithm PRs are scheduled first; OPT dispatches share max_dispatches
+    # and enforce an additional max_opt_dispatches ceiling.
+    eligible_opt_candidates = _fair_round_robin_order(eligible_opt_candidates)
+    for cand in eligible_opt_candidates:
+        pr_number = int(cand["pr_number"])
+        head_sha = str(cand["head_sha"])
+        prior_attempts = int(cand["prior_attempts"])
+        sci_attempts = int(cand.get("scientific_attempts", prior_attempts))
+        canc_attempts = int(cand.get("cancelled_attempts", 0))
+        author_login = str(cand.get("author_login") or "unknown")
+        screen_source = str(cand.get("screen_source") or "github_screen_workflow")
+        if len(opt_dispatched) >= max_opt_dispatches or (len(dispatched) + len(opt_dispatched)) >= max_dispatches:
+            eligible_remaining += 1
+            decisions.append({
+                "pr_number": pr_number,
+                "author_login": author_login,
+                "head_sha": head_sha,
+                "track": "optimiser",
+                "action": "skip",
+                "classification": "resource_limit",
+                "pipeline_state": "AWAITING_VERIFICATION",
+                "reason": "max_opt_dispatches_reached" if len(opt_dispatched) >= max_opt_dispatches else "max_dispatches_reached",
+                "prior_attempts": prior_attempts,
+                "scientific_attempts": sci_attempts,
+                "cancelled_attempts": canc_attempts,
+                "screen_source": screen_source,
+            })
+            continue
+        if dry_run:
+            opt_dispatched.append(pr_number)
+            decisions.append({
+                "pr_number": pr_number,
+                "author_login": author_login,
+                "head_sha": head_sha,
+                "track": "optimiser",
+                "target_workflow": EVAL_OPT_WORKFLOW_FILE,
+                "action": "would_dispatch",
+                "classification": "eligible_stalled",
+                "pipeline_state": "AWAITING_VERIFICATION",
+                "prior_attempts": prior_attempts,
+                "scientific_attempts": sci_attempts,
+                "cancelled_attempts": canc_attempts,
+                "screen_source": screen_source,
+            })
+            continue
+        opt_inputs: dict[str, str] = {
+            "pr_number": str(pr_number),
+            "expected_head_sha": head_sha,
+        }
+        if opt_verifier_ref:
+            opt_inputs["verifier_ref"] = opt_verifier_ref
+        status, _ = http_fn(
+            "POST",
+            f"https://api.github.com/repos/{repo}/actions/workflows/{EVAL_OPT_WORKFLOW_FILE}/dispatches",
+            dispatch_token or token,
+            payload={
+                "ref": "main",
+                "inputs": opt_inputs,
+            },
+        )
+        if not (200 <= int(status) < 300):
+            raise RuntimeError(f"Failed to dispatch {EVAL_OPT_WORKFLOW_FILE} for PR #{pr_number}: HTTP {status}")
+        opt_dispatched.append(pr_number)
+        decisions.append({
+            "pr_number": pr_number,
+            "author_login": author_login,
+            "head_sha": head_sha,
+            "track": "optimiser",
+            "target_workflow": EVAL_OPT_WORKFLOW_FILE,
+            "action": "dispatched",
+            "classification": "eligible_stalled",
+            "pipeline_state": "AWAITING_VERIFICATION",
+            "prior_attempts": prior_attempts,
+            "scientific_attempts": sci_attempts,
+            "cancelled_attempts": canc_attempts,
+            "screen_source": screen_source,
+            "http_status": int(status),
+        })
+
     # If the durable queue has pending tickets and no active drain run, trigger one drain dispatch.
     drain_dispatched = False
     if dispatch_drain_if_pending and queued_map and not dry_run:
@@ -840,9 +1256,13 @@ def sweep_open_prs(
     return {
         "repo": repo,
         "dry_run": dry_run,
+        "rsi_alpha_enabled": rsi_alpha_enabled,
         "open_pr_count": len(open_prs),
         "dispatched": dispatched,
         "dispatched_count": len(dispatched),
+        "opt_dispatched": opt_dispatched,
+        "opt_dispatched_count": len(opt_dispatched),
+        "total_dispatched_count": len(dispatched) + len(opt_dispatched),
         "cancelled_runs_excluded": cancelled_runs_excluded,
         "queue_pending_count": len(queued_map),
         "drain_dispatched": drain_dispatched,
@@ -866,7 +1286,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--max-dispatches", type=int, default=25)
     parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument("--max-total-dispatches", type=int, default=25)
+    parser.add_argument("--rsi-alpha-enabled", action="store_true")
+    parser.add_argument("--max-opt-dispatches", type=int, default=OPT_DEFAULT_MAX_DISPATCHES)
+    parser.add_argument("--max-opt-retries", type=int, default=OPT_DEFAULT_MAX_RETRIES)
     parser.add_argument("--verifier-ref", default=None)
+    parser.add_argument("--opt-verifier-ref", default=None)
     parser.add_argument("--live-ledger", type=Path, default=None)
     parser.add_argument("--queue-branch", default=None)
     parser.add_argument(
@@ -888,6 +1312,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not token:
         raise SystemExit("ERROR: GH_TOKEN or GH_DISPATCH_TOKEN is required.")
     verifier_ref = (args.verifier_ref or "").strip().lower() or _detect_pinned_verifier_ref()
+    opt_verifier_ref = (args.opt_verifier_ref or "").strip().lower() or _detect_pinned_verifier_ref(DEFAULT_EVAL_OPT_WORKFLOW_PATH)
     use_screen_runs = bool(args.use_screen_runs or dispatch_token != token)
     live_incumbents = (
         _load_live_incumbents_from_ledger(args.live_ledger)
@@ -910,7 +1335,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_dispatches=args.max_dispatches,
             max_retries=args.max_retries,
             max_total_dispatches=args.max_total_dispatches,
+            rsi_alpha_enabled=bool(args.rsi_alpha_enabled),
+            max_opt_dispatches=args.max_opt_dispatches,
+            max_opt_retries=args.max_opt_retries,
             current_verifier_ref=verifier_ref,
+            current_opt_verifier_ref=opt_verifier_ref,
             live_incumbents=live_incumbents,
             queued_pending=queued_pending,
             use_screen_workflow_runs=use_screen_runs,

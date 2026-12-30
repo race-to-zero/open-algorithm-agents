@@ -104,13 +104,14 @@ jobs:
             fi
           fi
 
-      - name: Sweep stalled submission PRs and dispatch verify-and-publish.yml
+      - name: Sweep stalled submission PRs and dispatch verify-and-publish.yml (plus gated evaluate-optimiser.yml)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_DISPATCH_TOKEN: ${{ steps.app_token.outputs.token }}
           GITHUB_REPOSITORY_SLUG: ${{ github.repository }}
           INPUT_MAX_DISPATCHES: ${{ inputs.max_dispatches }}
           INPUT_CLASSIFY_ONLY: ${{ inputs.classify_only }}
+          RTZ_RSI_ALPHA_ENABLED: ${{ vars.RTZ_RSI_ALPHA_ENABLED }}
         run: |
           set -euo pipefail
           if [ "${{ steps.app_check.outputs.has_app }}" != "true" ]; then
@@ -131,6 +132,9 @@ jobs:
           fi
           if [ "${INPUT_CLASSIFY_ONLY:-false}" = "true" ]; then
             EXTRA_ARGS+=(--dry-run)
+          fi
+          if [ "${RTZ_RSI_ALPHA_ENABLED:-false}" = "true" ]; then
+            EXTRA_ARGS+=(--rsi-alpha-enabled --max-opt-dispatches 3 --max-opt-retries 2)
           fi
           python3 scripts/sweep_open_prs.py \
             --repo "$GITHUB_REPOSITORY_SLUG" \

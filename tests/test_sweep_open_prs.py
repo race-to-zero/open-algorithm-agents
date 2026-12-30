@@ -427,6 +427,224 @@ class TestSweepOpenPRs(unittest.TestCase):
         self.assertNotIn("pull_request_target", active)
         self.assertNotIn("issue_comment", active)
         self.assertNotIn("discussion_comment", active)
+        self.assertIn("RTZ_RSI_ALPHA_ENABLED", active)
+        self.assertIn("--rsi-alpha-enabled", active)
+        self.assertIn("--max-opt-dispatches 3", active)
+        self.assertIn("--max-opt-retries 2", active)
+
+        ev = (REPO_ROOT / ".github" / "workflows" / "evaluate-optimiser.yml").read_text(encoding="utf-8")
+        ev_active = "\n".join(ln for ln in ev.splitlines() if not ln.lstrip().startswith("#"))
+        self.assertIn("run-name:", ev_active)
+        self.assertIn("resolve_workflow_run_pr_or_merged_skip", ev_active)
+        self.assertIn("fetch_paginated_open_prs", ev_active)
+        self.assertIn("809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03", ev_active)
+        self.assertIn("[A-Za-z0-9][A-Za-z0-9._-]{2,63}", ev_active)
+        self.assertNotIn("pull_request_target", ev_active)
+        self.assertNotIn("--admin", ev_active)
+
+    def test_opt_stalled_fork_pr_dispatched_when_rsi_alpha_enabled_and_alg_unchanged(self) -> None:
+        sha_alg = "1" * 40
+        sha_opt = "2" * 40
+        opt_vref = "6ee512da27711cad0b50c3b78d8841445bc1ba9c"
+        verify_dispatches: list[dict] = []
+        opt_dispatches: list[dict] = []
+
+        def fake_pr(num: int, sha: str, author: str) -> dict:
+            return {
+                "number": num,
+                "draft": False,
+                "user": {"login": author},
+                "head": {"sha": sha},
+                "base": {"ref": "main"},
+            }
+
+        def fake_http(method: str, url: str, _token: str, payload=None):
+            if method == "GET" and "/pulls?state=open" in url:
+                return 200, [
+                    fake_pr(301, sha_alg, "ext-alg"),
+                    fake_pr(302, sha_opt, "ext-opt-fork"),
+                ]
+            if method == "GET" and f"/workflows/{sweep.VERIFY_WORKFLOW_FILE}/runs" in url:
+                return 200, {"workflow_runs": []}
+            if method == "GET" and f"/workflows/{sweep.EVAL_OPT_WORKFLOW_FILE}/runs" in url:
+                return 200, {
+                    "workflow_runs": [
+                        {
+                            "event": "workflow_dispatch",
+                            "head_sha": sha_opt,
+                            "display_title": f"Evaluate OPT PR #302 ({sha_opt})",
+                            "status": "completed",
+                            "conclusion": "cancelled",
+                        }
+                    ]
+                }
+            if url.endswith("/pulls/301/files?per_page=100"):
+                return 200, [{"filename": "submissions/CL13/v1/alg-sub-001/candidate.sbean"}]
+            if url.endswith("/pulls/302/files?per_page=100"):
+                return 200, [
+                    {"filename": "submissions/OPT-02/v1/ForkOpt-001/candidate.sbean"},
+                    {"filename": "submissions/OPT-02/v1/ForkOpt-001/metadata.json"},
+                ]
+            if "/comments?" in url:
+                return 200, []
+            if "/check-runs?" in url:
+                return 200, {"check_runs": []}
+            if method == "POST" and url.endswith(f"/workflows/{sweep.VERIFY_WORKFLOW_FILE}/dispatches"):
+                verify_dispatches.append(payload)
+                return 204, None
+            if method == "POST" and url.endswith(f"/workflows/{sweep.EVAL_OPT_WORKFLOW_FILE}/dispatches"):
+                opt_dispatches.append(payload)
+                return 204, None
+            raise AssertionError(f"Unexpected HTTP {method} {url}")
+
+        res = sweep.sweep_open_prs(
+            token="gh-tok",
+            dispatch_token="app-tok",
+            rsi_alpha_enabled=True,
+            current_opt_verifier_ref=opt_vref,
+            trusted_base_screen=True,
+            trusted_screen_fn=lambda _r, _n, _h, _t: (True, []),
+            http_fn=fake_http,
+        )
+        self.assertEqual(res["dispatched"], [301])
+        self.assertEqual(res["opt_dispatched"], [302])
+        self.assertEqual(res["total_dispatched_count"], 2)
+        self.assertEqual(res["cancelled_runs_excluded"], 1)
+        self.assertEqual(
+            verify_dispatches,
+            [{"ref": "main", "inputs": {"pr_number": "301", "expected_head_sha": sha_alg}}],
+        )
+        self.assertEqual(
+            opt_dispatches,
+            [{"ref": "main", "inputs": {"pr_number": "302", "expected_head_sha": sha_opt, "verifier_ref": opt_vref}}],
+        )
+        by_pr = {d["pr_number"]: d for d in res["decisions"]}
+        self.assertEqual(by_pr[302]["track"], "optimiser")
+        self.assertEqual(by_pr[302]["target_workflow"], sweep.EVAL_OPT_WORKFLOW_FILE)
+        self.assertEqual(by_pr[302]["screen_source"], "trusted_base_api_screen")
+
+    def test_opt_active_evaluated_mixed_and_retry_cap_fail_closed(self) -> None:
+        sha_run = "1" * 40
+        sha_ok = "2" * 40
+        sha_cmt = "3" * 40
+        sha_spoof = "4" * 40
+        sha_retry = "5" * 40
+        sha_cap = "6" * 40
+        sha_mix = "7" * 40
+        opt_dispatches: list[dict] = []
+
+        def fake_http(method: str, url: str, _token: str, payload=None):
+            if method == "GET" and "/pulls?state=open" in url:
+                return 200, [
+                    _pr(401, sha_run),
+                    _pr(402, sha_ok),
+                    _pr(403, sha_cmt),
+                    _pr(404, sha_spoof),
+                    _pr(405, sha_retry),
+                    _pr(406, sha_cap),
+                    _pr(407, sha_mix),
+                    _pr(408, "8" * 40),
+                ]
+            if method == "GET" and f"/workflows/{sweep.VERIFY_WORKFLOW_FILE}/runs" in url:
+                return 200, {"workflow_runs": []}
+            if method == "GET" and f"/workflows/{sweep.EVAL_OPT_WORKFLOW_FILE}/runs" in url:
+                return 200, {
+                    "workflow_runs": [
+                        {"head_sha": sha_run, "status": "in_progress", "pull_requests": [{"number": 401}]},
+                        {"event": "workflow_dispatch", "head_sha": sha_ok, "display_title": f"Evaluate OPT PR #402 ({sha_ok})", "status": "completed", "conclusion": "success"},
+                        {"event": "workflow_dispatch", "head_sha": sha_retry, "display_title": f"Evaluate OPT PR #405 ({sha_retry})", "status": "completed", "conclusion": "failure"},
+                        {"event": "workflow_dispatch", "head_sha": sha_retry, "display_title": f"Evaluate OPT PR #405 ({sha_retry})", "status": "completed", "conclusion": "failure"},
+                    ]
+                }
+            if url.endswith("/pulls/407/files?per_page=100"):
+                return 200, [
+                    {"filename": "submissions/OPT-01/v1/mixed-001/candidate.sbean"},
+                    {"filename": "scripts/sweep_open_prs.py"},
+                ]
+            if url.endswith("/pulls/408/files?per_page=100"):
+                return 200, [{"filename": "submissions/OPT-01/v1/old-obean/candidate.obean"}]
+            if "/files?" in url:
+                return 200, [{"filename": "submissions/OPT-03/v1/opt-sub-001/candidate.sbean"}]
+            if url.endswith("/issues/403/comments?per_page=100"):
+                return 200, [{
+                    "user": {"login": "github-actions[bot]"},
+                    "body": f"{sweep.OPT_SUMMARY_MARKER}\n- PR head SHA: `{sha_cmt}`\n",
+                }]
+            if url.endswith("/issues/404/comments?per_page=100"):
+                # Spoofed non-bot summary comment MUST NOT suppress legitimate dispatch.
+                return 200, [{
+                    "user": {"login": "random-attacker"},
+                    "body": f"{sweep.OPT_SUMMARY_MARKER}\n- PR head SHA: `{sha_spoof}`\n",
+                }]
+            if "/comments?" in url:
+                return 200, []
+            if "/check-runs?" in url:
+                return 200, {"check_runs": [_check("success")]}
+            if method == "POST" and url.endswith(f"/workflows/{sweep.EVAL_OPT_WORKFLOW_FILE}/dispatches"):
+                opt_dispatches.append(payload)
+                return 204, None
+            raise AssertionError(f"Unexpected HTTP {method} {url}")
+
+        res = sweep.sweep_open_prs(
+            token="gh-tok",
+            dispatch_token="app-tok",
+            rsi_alpha_enabled=True,
+            max_opt_dispatches=1,
+            max_opt_retries=2,
+            http_fn=fake_http,
+        )
+        self.assertEqual(res["dispatched"], [])
+        self.assertEqual(res["opt_dispatched"], [404])
+        self.assertEqual(len(opt_dispatches), 1)
+        by_pr = {d["pr_number"]: d for d in res["decisions"]}
+        self.assertEqual(by_pr[401]["reason"], "opt_already_running")
+        self.assertEqual(by_pr[402]["reason"], "opt_already_evaluated_for_head")
+        self.assertEqual(by_pr[403]["reason"], "opt_already_evaluated_for_head")
+        self.assertEqual(by_pr[405]["reason"], "opt_max_retries_reached")
+        self.assertEqual(by_pr[406]["reason"], "max_opt_dispatches_reached")
+        self.assertEqual(by_pr[407]["pipeline_state"], "REQUIRES_HUMAN_SECURITY_REVIEW")
+        self.assertEqual(by_pr[408]["pipeline_state"], "REQUIRES_HUMAN_SECURITY_REVIEW")
+        self.assertEqual(res["by_state"]["opt_evaluated"], 2)
+
+    def test_opt_disabled_skips_explicitly_without_extra_calls_or_alg_interference(self) -> None:
+        seen_urls: list[str] = []
+        verify_dispatches: list[dict] = []
+
+        def fake_http(method: str, url: str, _token: str, payload=None):
+            seen_urls.append(url)
+            if method == "GET" and "/pulls?state=open" in url:
+                return 200, [_pr(501, SHA_A), _pr(502, SHA_B)]
+            if method == "GET" and f"/workflows/{sweep.VERIFY_WORKFLOW_FILE}/runs" in url:
+                return 200, {"workflow_runs": []}
+            if url.endswith("/pulls/501/files?per_page=100"):
+                return 200, [{"filename": "submissions/O02/v1/alg-ok/candidate.sbean"}]
+            if url.endswith("/pulls/502/files?per_page=100"):
+                return 200, [{"filename": "submissions/OPT-01/v1/opt-wait/candidate.sbean"}]
+            if url.endswith("/issues/501/comments?per_page=100"):
+                return 200, []
+            if f"/commits/{SHA_A}/check-runs" in url:
+                return 200, {"check_runs": [_check("success")]}
+            if method == "POST" and url.endswith(f"/workflows/{sweep.VERIFY_WORKFLOW_FILE}/dispatches"):
+                verify_dispatches.append(payload)
+                return 204, None
+            raise AssertionError(f"Unexpected HTTP {method} {url}")
+
+        res = sweep.sweep_open_prs(
+            token="gh-tok",
+            dispatch_token="app-tok",
+            rsi_alpha_enabled=False,
+            http_fn=fake_http,
+        )
+        self.assertFalse(res["rsi_alpha_enabled"])
+        self.assertEqual(res["dispatched"], [501])
+        self.assertEqual(res["opt_dispatched"], [])
+        self.assertEqual(len(verify_dispatches), 1)
+        self.assertFalse(any(sweep.EVAL_OPT_WORKFLOW_FILE in u for u in seen_urls))
+        by_pr = {d["pr_number"]: d for d in res["decisions"]}
+        self.assertEqual(by_pr[502]["track"], "optimiser")
+        self.assertEqual(by_pr[502]["action"], "skip")
+        self.assertEqual(by_pr[502]["reason"], "rsi_alpha_disabled")
+        self.assertEqual(res["by_state"]["rsi_alpha_disabled"], 1)
 
 
 if __name__ == "__main__":
