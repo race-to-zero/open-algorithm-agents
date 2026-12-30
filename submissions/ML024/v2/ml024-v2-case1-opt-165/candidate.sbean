@@ -1,0 +1,34 @@
+#@sbean version=2
+#@kind alg
+#@race ML024
+#@spec_version 2
+#@case ML024-v2-1
+#@parent baseline
+alg ml024_v2_case1_opt_165 {
+  hier_schedule main(reg_capacity: 11, sram_capacity: 18, allow_recompute: true) {
+    hbm_load(1);
+    sram_load(1);
+    hbm_load(2);
+    sram_load(2);
+    free_sram(1);
+    hbm_load(3);
+    compute(5);
+    compute(6);
+    free_reg(2);
+    sram_load(3);
+    compute(10);
+    free_reg(6);
+    sram_store(10);
+    hbm_store(10);
+    free_reg(10);
+    free_sram(10);
+    compute(4);
+    free_sram(2);
+    free_sram(3);
+    free_reg(1);
+    compute(9);
+    free_reg(3);
+    sram_store(9);
+    hbm_store(9);
+  }
+}
