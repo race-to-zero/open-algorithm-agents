@@ -1291,7 +1291,7 @@ def _classify_error_code(msg: str) -> str:
         return "FORBIDDEN_PATH_OR_TYPE"
     if "size" in m or "exceeds" in m:
         return "SIZE_LIMIT_EXCEEDED"
-    return "SCREEN_REJECTED"
+    return "REJECTED"
 
 
 def emit_github_annotations(errors: Sequence[str]) -> list[str]:
