@@ -19212,11 +19212,11 @@
   },
   "coverage_complete": true,
   "cursors": {
-    "issues_comments_since": "2026-12-31T15:48:22Z",
-    "research_issue_offset": 316,
+    "issues_comments_since": "2026-12-31T16:12:24Z",
+    "research_issue_offset": 336,
     "unknown_research_offset": 3
   },
-  "last_scan_utc": "2026-12-31T15:48:40Z",
+  "last_scan_utc": "2026-12-31T16:12:39Z",
   "partial_failures": [],
   "pending_publication_count": 0,
   "policy_version": "1.2.2",
@@ -32927,6 +32927,6 @@
       "updated_at": "2026-12-31T11:05:35Z"
     }
   },
-  "updated_utc": "2026-12-31T15:48:40Z",
+  "updated_utc": "2026-12-31T16:12:39Z",
   "verified_ledger_sha256": "ad897dea72d17037dccc23fba42f39c1ced17619936b54eb2c4a56c4f909e0eb"
 }
