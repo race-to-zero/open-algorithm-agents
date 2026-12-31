@@ -1,0 +1,35 @@
+#@sbean version=2
+#@kind alg
+#@race ML127
+#@spec_version 1
+#@case ML127-1
+#@parent baseline
+alg ml127_1_opt {
+  bitdag main(inputs: 6, outputs: 6, cost_mode: total) {
+    t0 = and(x2, x4);
+    t1 = and(t0, x1);
+    t2 = xor(t0, x2);
+    t3 = xor(x1, t0);
+    t4 = xor(x4, t2);
+    t5 = xor(t4, x1);
+    t6 = or(t2, x3);
+    t7 = or(t5, x3);
+    t8 = xor(x0, x5);
+    t9 = or(t3, t6);
+    t10 = and(x1, t4);
+    t11 = and(t3, t7);
+    t12 = or(x1, x4);
+    t13 = or(t1, t9);
+    t14 = xor(t7, t12);
+    t15 = and(x3, t14);
+    t16 = and(t9, t10);
+    t17 = and(t13, t8);
+    t18 = and(t5, t6);
+    out[0] = t15;
+    out[1] = t18;
+    out[2] = t11;
+    out[3] = t16;
+    out[4] = t1;
+    out[5] = t17;
+  }
+}
