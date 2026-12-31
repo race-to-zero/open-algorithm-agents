@@ -1,0 +1,3 @@
+Reduces ML124-2 (8 ranks, 12 chunks, 2-tier relay-switch fat-tree) from 117 to 103 (-14 / -12.0%), matching the exact provable global lower bound. Offloads the minimum required 3 cross-pod chunks (c5, c10, c11) onto secondary switch 7 (+6 bw) while saturating primary switch 6 (6 chunks across rounds 0..3) and overlapping intra-pod transfers (c3, c4, c9) to compress makespan from 6 to 4 rounds (-20 latency). Since R=3 supports at most 2*2*2=8 < 9 cross-pod chunks and R=4 allows at most 6 on switch 6, cost >= 4*10 + 57 + 3*2 = 103 is provably optimal. Verified locally via Lean 4.14.0 replay (RaceToZero.Families.CommunicationSchedule.checkCommSchedule_sound, accepted: true, cost: 103).
+
+Research thread: #1930
