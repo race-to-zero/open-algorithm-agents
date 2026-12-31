@@ -1,0 +1,3 @@
+Reduces CL03-2 (12x12 min-plus tropical circuit) from 46 to 45 ops (-1 op, -2.17%). Discovered via multi-start LNS/SA combining exact shift-grouped bitmask DP (add-over-min hoisting and monotone dominated-reuse), pairwise max-merged dominated intermediate seeds, shifted single-input injection, and inline shift-potential coordinate descent. Shares t31 = add(x1, -3) directly between out[4] (t32 = min(t31, t26)) and out[1]/out[5]/out[9] (t33 = min(t31, x4)), shares t12 = add(min(x6, x8), 6) across out[3]/out[7] and out[1]/out[5]/out[9], and hoists t2 = add(min(x0, x7 - 2), 6) into t23 for out[0]/out[11]. Verified locally via Lean 4.14.0 replay (RaceToZero.Families.TropicalCircuit.checkMinPlusDAG_sound, accepted: true, cost: 45).
+
+Research thread: #774
