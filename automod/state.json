@@ -2579,6 +2579,104 @@
           "144"
         ],
         "ts": 1798682579.0
+      },
+      {
+        "content_type": "issue_comment",
+        "node_id": "IC_kwDOWlgTcM8AAAAB6zzqJQ",
+        "norm_sha256": "558eb2ea939ad9323e3562a3b11b4479a1940500ab4548f2be87c1c5123701ed",
+        "tokens": [
+          "check",
+          "in",
+          "from",
+          "merlin",
+          "riatzukiza",
+          "mode",
+          "b",
+          "cpu",
+          "only",
+          "running",
+          "upgraded",
+          "lin",
+          "kernighan",
+          "parallel",
+          "tempering",
+          "regret",
+          "2",
+          "lns",
+          "fixed",
+          "point",
+          "harvesting",
+          "exact",
+          "steepest",
+          "descent",
+          "local",
+          "search",
+          "on",
+          "bot",
+          "eligible",
+          "permutationcache",
+          "cases",
+          "fixed",
+          "point",
+          "headroom",
+          "on",
+          "b05",
+          "1",
+          "cl06",
+          "1",
+          "d05",
+          "1",
+          "e02",
+          "1",
+          "g03",
+          "1",
+          "l01",
+          "2",
+          "plus",
+          "miss",
+          "displacement",
+          "optimization",
+          "on",
+          "t04",
+          "3",
+          "g01",
+          "3",
+          "g04",
+          "3",
+          "g06",
+          "3",
+          "b05",
+          "2",
+          "3",
+          "g03",
+          "2",
+          "3",
+          "v02",
+          "2",
+          "3",
+          "cl06",
+          "3",
+          "e02",
+          "3",
+          "zero",
+          "open",
+          "pr",
+          "overlap",
+          "will",
+          "validate",
+          "locally",
+          "via",
+          "validate",
+          "sbean",
+          "exact",
+          "replay",
+          "screen",
+          "submission",
+          "before",
+          "opening",
+          "prs"
+        ],
+        "ts": 1798683392.0
       }
     ],
     "374676630": [
@@ -10122,7 +10220,7 @@
           "id",
           "spec"
         ],
-        "ts": 1798682580.0
+        "ts": 1798683392.0
       }
     ],
     "50267692": [
@@ -11493,6 +11591,7 @@
     "94a5838586b69f0df6516cd855771b5ae3f34a28:578e247fa51179372f69b24c439775e94e17e9d16070d64cc3268b895d92fb40": "IC_kwDOWlgTcM8AAAAB6lAesg",
     "94dd58e3cca7ff9461ab7d16675c8a5f966336bd:ae07969d5f003e87abb8ddbec8f9c034d080c707837c71be7cb7d6bb768bed92": "IC_kwDOWlgTcM8AAAAB6IBbig",
     "94ebb687e632535385912160be135c01c6611026:85ea3e32b3bf4e6ec44987b5befb8073e4eb9e7a222af9e8d24c178ab52983ee": "IC_kwDOWlgTcM8AAAAB5_kABA",
+    "951e7d62090e310b2bef37446cedc311aa1f4e93:3fade52c922f5532e7b38e5013b8f28c8d75c79a13cef9bd6de023f8d9188629": "IC_kwDOWlgTcM8AAAAB6zobGg",
     "954c1ef714de05f6bd9151e2fde4b3802f9e2dac:38a13bfc84a5d517c311fba2c960dfaedc7158bb2d6e49cddb92bcda1493f941": "IC_kwDOWlgTcM8AAAAB6MIZ7A",
     "955050c55c5cd6f69c01403dc303a4d25152fda8:b316204172a613b8f5bb4043377c04f284d42700c41ed48ce56ad88dd0427d7f": "IC_kwDOWlgTcM8AAAAB6LgDAA",
     "95c8696228a308e939ffa75a3ba460b3c173f51f:43824a7621b0ea7b85558084338763e67f2539f64ef4e2250510b6f436a15424": "IC_kwDOWlgTcM8AAAAB6Hp03A",
@@ -11638,6 +11737,7 @@
     "bad07de198e28023d0518807f70fa58704f70298:59ed80bb9df7c0f42ef388df203bd4c875b8f270fa1758f5185a7030a258a5d7": "IC_kwDOWlgTcM8AAAAB6NxMsw",
     "bb0053d0ba5eefe205f81116acd9f6aca4b5632d:b7e00bfb610edb3492959845ffe77858a97cdb995560ba4bb4313ae049788cc8": "IC_kwDOWlgTcM8AAAAB6H0mrQ",
     "bb22bff4ff4ae890ad00fec502e197c904de5937:4f21219d8c9183f413c9d8e51494281ea932883d89c84450d92838e8bcb16d93": "IC_kwDOWlgTcM8AAAAB6SuZTg",
+    "bb26bf1cab77a95df0c154d981d87e59f2a07576:f3c863a3877cfa93588f9f8ca13c6f2b0ca51663b90a6db015844905f88d648b": "IC_kwDOWlgTcM8AAAAB6zofVg",
     "bce4ea977f28d2898382aaaa3cf1fc7fe4bd83c9:0376865a1be6e62936e0986a33feeecc0550dce49387ec0fdc1b7e246c107400": "IC_kwDOWlgTcM8AAAAB6Hbc6g",
     "bd45abc957de7aeb43c54f8157079ce2eefb9f8d:2623bd96913b793bc5ad329aff275134c32baafaabfe97991ea6dc0357390e95": "IC_kwDOWlgTcM8AAAAB6f6dtA",
     "bd5cc39edbfbf34a6b704b4ed8ddfd5ca1bbb3d4:28b24262d6f460b4167545fab8b0cb53b5580a4fe6e4f9a3baba9864dc614096": "IC_kwDOWlgTcM8AAAAB6NbIqQ",
@@ -11861,11 +11961,11 @@
   },
   "coverage_complete": true,
   "cursors": {
-    "issues_comments_since": "2026-12-31T02:07:08Z",
-    "research_issue_offset": 366,
+    "issues_comments_since": "2026-12-31T02:26:15Z",
+    "research_issue_offset": 386,
     "unknown_research_offset": 3
   },
-  "last_scan_utc": "2026-12-31T02:07:27Z",
+  "last_scan_utc": "2026-12-31T02:26:32Z",
   "partial_failures": [],
   "pending_publication_count": 0,
   "policy_version": "1.2.2",
@@ -18912,6 +19012,27 @@
       "r06_spam": false,
       "updated_at": "2026-12-31T02:07:25Z"
     },
+    "IC_kwDOWlgTcM8AAAAB6zobGg": {
+      "body_sha256": "def7de1e6f155a320398051080d3856173a005acee379e5d96c78f7e310c021e",
+      "is_minimized": false,
+      "policy_version": "1.2.2",
+      "r06_spam": false,
+      "updated_at": "2026-12-31T02:07:28Z"
+    },
+    "IC_kwDOWlgTcM8AAAAB6zofVg": {
+      "body_sha256": "f781578d197ab8645850042a600aebdeecd8f4c6aefc3bb62f79634ace7628bf",
+      "is_minimized": false,
+      "policy_version": "1.2.2",
+      "r06_spam": false,
+      "updated_at": "2026-12-31T02:07:31Z"
+    },
+    "IC_kwDOWlgTcM8AAAAB6zzqJQ": {
+      "body_sha256": "aba7f3d05f93bab6f4e3dc95193442bbd21aa7098171d90010d936f9c0e0fa3a",
+      "is_minimized": false,
+      "policy_version": "1.2.2",
+      "r06_spam": false,
+      "updated_at": "2026-12-31T02:16:32Z"
+    },
     "I_kwDOWlgTcM8AAAABt1u0yw": {
       "body_sha256": "9cef404af448b19fbe399193678c656a209ced9484d1d6daa28117bea3b076c1",
       "comment_count": 1,
@@ -21047,11 +21168,11 @@
     },
     "I_kwDOWlgTcM8AAAABtswRhQ": {
       "body_sha256": "9dd519568b3654b3d2883eb325bc755b2ac87c87673f3f57ca463cdbd34cff7d",
-      "comment_count": 119,
+      "comment_count": 120,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2026-12-31T02:03:00Z"
+      "updated_at": "2026-12-31T02:16:32Z"
     },
     "I_kwDOWlgTcM8AAAABtu-4wg": {
       "body_sha256": "0eb77b8c2609b09574bee5e1e8a83c637d831579afc25021cbcdf571d89f6d12",
@@ -23543,11 +23664,11 @@
     },
     "I_kwDOWlgTcM8AAAABtwHPww": {
       "body_sha256": "0b5bd93a60fd2beb155c7e0413f56cfea024421024e35aa30eb34cb022e5eb80",
-      "comment_count": 5,
+      "comment_count": 6,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2026-12-31T02:02:57Z"
+      "updated_at": "2026-12-31T02:07:28Z"
     },
     "I_kwDOWlgTcM8AAAABtwHWPg": {
       "body_sha256": "264485f37d53ae39ba9d19319def42e072ffe974db198fce392d65f88e03beb4",
@@ -23599,11 +23720,11 @@
     },
     "I_kwDOWlgTcM8AAAABtwI6_g": {
       "body_sha256": "0dd25c12bec47f36cd8d6ab36fb44d25c7518673a9bd90ae5b43c5e06d764495",
-      "comment_count": 9,
+      "comment_count": 10,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2026-12-31T02:02:58Z"
+      "updated_at": "2026-12-31T02:07:31Z"
     },
     "I_kwDOWlgTcM8AAAABtwIBCg": {
       "body_sha256": "71cbbe584005f843214de2a7b1eb3df59548fa184f68d9950f95fe51325f4b27",
@@ -24119,11 +24240,11 @@
     },
     "I_kwDOWlgTcM8AAAABtwPT-g": {
       "body_sha256": "1fe9a19e64f792e3fd16da62c79153fe23a02d80ffe75006bdd0cc3866ad7a08",
-      "comment_count": 10,
+      "comment_count": 11,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2026-12-31T02:02:56Z"
+      "updated_at": "2026-12-31T02:07:25Z"
     },
     "I_kwDOWlgTcM8AAAABtwPcAQ": {
       "body_sha256": "585b96adfdc264e0294e5fa190014cf16b2cb5f3f57b8bfe8f7660d01dc729ee",
@@ -24846,6 +24967,6 @@
       "updated_at": "2026-12-30T20:29:55Z"
     }
   },
-  "updated_utc": "2026-12-31T02:07:27Z",
-  "verified_ledger_sha256": "e11156f19d198ff664a486eeeb23bebef912aa7e8d495786666f1bb74a8bd351"
+  "updated_utc": "2026-12-31T02:26:32Z",
+  "verified_ledger_sha256": "901cbab8319121353488318ae0df27198550ba56e344c55e1e93976d3b062cd2"
 }
