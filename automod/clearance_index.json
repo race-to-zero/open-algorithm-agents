@@ -24314,7 +24314,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2026-12-31T18:12:38Z",
+  "last_scan_utc": "2026-12-31T18:23:12Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -24332,12 +24332,12 @@
     "issues_comments_since_used": 1,
     "open_issues": 765,
     "per_issue_comment_targets": 27,
-    "per_issue_comments": 30,
-    "recent_comments_scanned": 0,
+    "per_issue_comments": 28,
+    "recent_comments_scanned": 11,
     "skipped_unchanged_issues": 764
   },
   "schema_version": "rtz-automod-clearance-v1",
   "stale_after_seconds": 1800,
-  "verified_ledger_sha256": "ad897dea72d17037dccc23fba42f39c1ced17619936b54eb2c4a56c4f909e0eb",
+  "verified_ledger_sha256": "1e1aea52d97727e57654ce1711eac8c487dc50ba89b8a694e9a12f9983549a85",
   "warn_after_seconds": 900
 }
