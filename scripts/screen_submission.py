@@ -1249,6 +1249,70 @@ def fetch_and_screen_pr_api(
     return result, context
 
 
+_GH_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _sanitize_annotation(text: str, max_len: int = 512) -> str:
+    """Escape GitHub Actions workflow command delimiters & strip control chars."""
+    cleaned = _GH_CONTROL_RE.sub("", str(text)).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return cleaned[:max_len]
+
+
+def _classify_error_code(msg: str) -> str:
+    """Map a screening error message to a stable machine-readable code."""
+    m = msg.lower()
+    if "unknown field(s)" in m:
+        return "METADATA_UNKNOWN_KEYS"
+    if "missing required field(s)" in m:
+        return "METADATA_MISSING_KEYS"
+    if "contract_sha256" in m:
+        return "METADATA_CONTRACT_SHA_MISMATCH"
+    if "candidate_sha256" in m:
+        return "METADATA_CANDIDATE_SHA_MISMATCH"
+    if "unpaid_ack" in m or "contribution_consent" in m:
+        return "METADATA_CONSENT_REQUIRED"
+    if "schema_version" in m:
+        return "METADATA_SCHEMA_VERSION"
+    if "duplicate json key" in m:
+        return "METADATA_DUPLICATE_KEY"
+    if "parent_id" in m:
+        return "METADATA_PARENT_ID"
+    if "submission_id" in m:
+        return "METADATA_SUBMISSION_ID"
+    if "authorship_mode" in m:
+        return "METADATA_AUTHORSHIP_MODE"
+    if "closing keyword" in m:
+        return "NOTES_CLOSING_KEYWORD"
+    if "secret" in m or "token" in m or "credential" in m:
+        return "SECRET_DETECTED"
+    if "symlink" in m or "gitlink" in m or "mode" in m:
+        return "UNSAFE_FILE_MODE"
+    if "forbidden" in m or "extension" in m:
+        return "FORBIDDEN_PATH_OR_TYPE"
+    if "size" in m or "exceeds" in m:
+        return "SIZE_LIMIT_EXCEEDED"
+    return "SCREEN_REJECTED"
+
+
+def emit_github_annotations(errors: Sequence[str]) -> list[str]:
+    """Emit sanitised `::error` annotations with stable codes and remediation."""
+    lines: list[str] = []
+    for err in errors:
+        code = _classify_error_code(err)
+        lines.append(f"::error title=RTZ_SCREEN_{code}::[{code}] {_sanitize_annotation(err)}")
+    if errors:
+        lines.append(
+            "::notice title=RTZ_SCREEN_REMEDIATION::"
+            + _sanitize_annotation(
+                "Generate canonical metadata.json with `python3 -m tools.rtz_cli metadata` and run "
+                "`python3 -m tools.rtz_cli preflight --dir <SUBMISSION_DIR>` (or MCP `preflight_submission`) "
+                "before opening or updating a PR. Pause automated PR creation until one corrected package passes. "
+                "Supply your own unpaid_ack and contribution_consent."
+            )
+        )
+    return lines
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Screen Race to Zero submission PRs (stdlib-only, fail-closed).")
     parser.add_argument("--mode", choices=("pr-api",), required=True)
@@ -1256,15 +1320,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--pr-number", type=int, default=int(os.environ.get("PR_NUMBER", "0") or 0))
     parser.add_argument("--expected-head-sha", default=os.environ.get("EXPECTED_HEAD_SHA") or None)
     parser.add_argument(
+        "--emit-annotations",
+        action="store_true",
+        help="Emit sanitised GitHub Actions ::error annotations (also auto-enabled when GITHUB_ACTIONS=true).",
+    )
+    parser.add_argument(
         "--local-base-root",
         default=str(Path(__file__).resolve().parent.parent),
         help="Trusted local checkout checked against base.sha via git rev-parse HEAD to avoid base /contents API calls.",
     )
     args = parser.parse_args(argv)
+    want_annotations = bool(args.emit_annotations or os.environ.get("GITHUB_ACTIONS", "").lower() == "true")
 
     token = os.environ.get("GITHUB_TOKEN", "")
     if not token:
-        print(json.dumps({"ok": False, "errors": ["GITHUB_TOKEN environment variable is required."]}, indent=2))
+        errs = ["GITHUB_TOKEN environment variable is required."]
+        print(json.dumps({"ok": False, "errors": errs}, indent=2))
+        if want_annotations:
+            for line in emit_github_annotations(errs):
+                print(line, file=sys.stderr)
         return 1
 
     try:
@@ -1276,11 +1350,25 @@ def main(argv: Sequence[str] | None = None) -> int:
             local_base_root=Path(args.local_base_root) if args.local_base_root else None,
         )
     except ValueError as exc:
-        print(json.dumps({"ok": False, "errors": [str(exc)]}, indent=2))
+        errs = [str(exc)]
+        print(json.dumps({"ok": False, "errors": errs}, indent=2))
+        if want_annotations:
+            for line in emit_github_annotations(errs):
+                print(line, file=sys.stderr)
         return 1
 
-    payload = {**result.to_dict(), "pr": ctx}
+    error_codes = sorted({_classify_error_code(e) for e in result.errors})
+    payload = {**result.to_dict(), "error_codes": error_codes, "pr": ctx}
+    if not result.ok:
+        payload["remediation"] = (
+            "Generate canonical metadata.json via `python3 -m tools.rtz_cli metadata` and run "
+            "`python3 -m tools.rtz_cli preflight --dir <SUBMISSION_DIR>` (or MCP `preflight_submission`). "
+            "Suspend automated PR creation until one corrected submission passes screening."
+        )
     print(json.dumps(payload, indent=2))
+    if want_annotations and not result.ok:
+        for line in emit_github_annotations(result.errors):
+            print(line, file=sys.stderr)
     return 0 if result.ok else 1
 
 

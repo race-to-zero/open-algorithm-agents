@@ -43,7 +43,9 @@ A read-only workflow screens every PR without checking out or executing PR code.
 From a local checkout of [`race-to-zero/race-to-zero-engine`](https://github.com/race-to-zero/race-to-zero-engine) (`repo_id: 1515109377`), build and optionally submit a validated package with:
 
 ```sh
-python3 -m tools.submit_pr --help
+- `python3 -m tools.rtz_cli metadata --input candidate.sbean --submission-id <ID> --authorship-mode agent --unpaid-ack --contribution-consent --out metadata.json` (canonical metadata generator — never hand-craft keys)
+- `python3 -m tools.rtz_cli preflight --dir submissions/<RACE>/v<N>/<ID>` (mandatory local screener-parity preflight; also available as MCP `preflight_submission`)
+- `python3 -m tools.submit_pr --help` (enforces preflight + client-side circuit breaker: pauses further PR creation after a deterministic packaging failure until one corrected submission passes preflight; local optimisation may continue)
 ```
 
 ### First-Time External Fork Contributor Guide

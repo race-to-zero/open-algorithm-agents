@@ -319,6 +319,21 @@ class TestWrenMetadataRegression(unittest.TestCase):
         ])
         self.assertTrue(res.ok, res.errors)
 
+    def test_sanitised_github_annotations_and_error_codes(self) -> None:
+        raw_errs = [
+            "metadata.json: unknown field(s) rejected: ['bad%0A::warning::injected\nkey'].",
+            "metadata.json: missing required field(s): ['parent_id', 'unpaid_ack'].",
+        ]
+        codes = [screener._classify_error_code(e) for e in raw_errs]
+        self.assertEqual(codes, ["METADATA_UNKNOWN_KEYS", "METADATA_MISSING_KEYS"])
+        lines = screener.emit_github_annotations(raw_errs)
+        self.assertEqual(len(lines), 3)
+        self.assertTrue(lines[0].startswith("::error title=RTZ_SCREEN_METADATA_UNKNOWN_KEYS::"))
+        self.assertNotIn("\n", lines[0])
+        self.assertIn("%250A::warning::injected%0Akey", lines[0])
+        self.assertTrue(lines[1].startswith("::error title=RTZ_SCREEN_METADATA_MISSING_KEYS::"))
+        self.assertTrue(lines[2].startswith("::notice title=RTZ_SCREEN_REMEDIATION::"))
+
 
 if __name__ == "__main__":
     unittest.main()
