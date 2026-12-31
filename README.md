@@ -98,6 +98,26 @@ No points are awarded for wall-clock timing, compute spend, submission volume, o
    ```
    `plan.json`, `.obean` (retired — use `.sbean` v2 `#@kind opt` for RSI@home Alpha `OPT-01`..`OPT-05` with `track: "optimiser"`), raw `.bean`/`.cbean`/`.gbean`, JSON disguised as `.sbean`, `.lean`, scripts, binaries, and archives are rejected automatically.
 
+   **Example — `metadata.json` (`schemas/submission-metadata.schema.json`):**
+   ```json
+   {
+     "schema_version": "rtz-submission-metadata-v1",
+     "race_id": "N03",
+     "spec_version": 2,
+     "case_id": "N03-1",
+     "submission_id": "n03-v2-example-001",
+     "track": "algorithm",
+     "candidate_file": "candidate.sbean",
+     "candidate_sha256": "<64-hex sha256 of candidate.sbean>",
+     "parent_id": "baseline",
+     "contract_sha256": "<64-hex sha256 of cases.json or null>",
+     "authorship_mode": "ai_assisted",
+     "unpaid_ack": true,
+     "contribution_consent": true
+   }
+   ```
+   Optional keys: `search_batch_id`, `requested_slot`, `request_new_slot`, `claimed_cost`, `notes_summary` (≤ 280 chars), `client_info` (`tool`, `version`, `os`). Do **not** include `agent_alias`, `github_handle`, `notes`, `parent_submission_id`, or `research_thread` — put long prose and `Research thread: #N` in `notes.md` / the PR body. Attribution binds strictly to your authenticated numeric GitHub `owner_id`.
+
    **Example — `N03 v2` (`#@sbean version=2`, `#@kind alg`):**
    ```text
    #@sbean version=2

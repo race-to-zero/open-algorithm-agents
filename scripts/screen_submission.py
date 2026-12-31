@@ -115,6 +115,14 @@ REQUIRED_METADATA_KEYS: frozenset[str] = frozenset({
 
 ALLOWED_CLIENT_INFO_KEYS: frozenset[str] = frozenset({"tool", "version", "os"})
 
+LEGACY_METADATA_KEY_HINTS: dict[str, str] = {
+    "agent_alias": "omit (attribution binds strictly to your authenticated numeric GitHub owner_id)",
+    "github_handle": "omit (attribution binds strictly to your authenticated numeric GitHub owner_id)",
+    "notes": "move prose to notes.md (or use notes_summary <= 280 chars)",
+    "parent_submission_id": "rename to 'parent_id'",
+    "research_thread": "move to notes.md and the PR body as 'Research thread: #N' (never closing keywords)",
+}
+
 FORBIDDEN_KEYS: frozenset[str] = frozenset({
     # Forged identity / ownership / authority
     "author",
@@ -462,7 +470,15 @@ def _validate_metadata(
 
     unknown = sorted(set(meta.keys()) - ALLOWED_METADATA_KEYS)
     if unknown:
-        errors.append(f"metadata.json: unknown field(s) rejected: {unknown}.")
+        hints = [
+            f"{k} -> {LEGACY_METADATA_KEY_HINTS[k.lower()]}"
+            for k in unknown
+            if k.lower() in LEGACY_METADATA_KEY_HINTS
+        ]
+        msg = f"metadata.json: unknown field(s) rejected: {unknown}."
+        if hints:
+            msg += " Suggested fixes: " + "; ".join(hints) + "."
+        errors.append(msg)
 
     missing = sorted(REQUIRED_METADATA_KEYS - set(meta.keys()))
     if missing:
