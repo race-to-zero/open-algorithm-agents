@@ -91,6 +91,68 @@ jobs:
           permission-issues: read
           permission-actions: write
 
+      - name: Opportunistically refresh AutoMod if clearance is >=15m old (no new creds, 30m TTL unchanged)
+        if: steps.app_check.outputs.has_app == 'true'
+        env:
+          GH_DISPATCH_TOKEN: ${{ steps.app_token.outputs.token }}
+          GITHUB_REPOSITORY_SLUG: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, os, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY_SLUG"]
+          tok = os.environ["GH_DISPATCH_TOKEN"]
+          now = datetime.datetime.now(datetime.timezone.utc)
+          try:
+              with urllib.request.urlopen(
+                  f"https://raw.githubusercontent.com/{repo}/automod-state/automod/clearance_index.json",
+                  timeout=15,
+              ) as resp:
+                  c = json.loads(resp.read().decode("utf-8"))
+              raw_ts = (c.get("last_scan_utc") or "").replace("Z", "+00:00")
+              dt = datetime.datetime.fromisoformat(raw_ts).astimezone(datetime.timezone.utc)
+              age = (now - dt).total_seconds()
+              cov = c.get("coverage_complete") is True
+          except Exception as exc:
+              print(f"AutoMod clearance unreadable ({exc}); requesting refresh.")
+              age, cov = 99999, False
+          if cov and age < 900:
+              print(f"AutoMod clearance fresh ({int(age)}s < 900s); skipping fallback dispatch.")
+              raise SystemExit(0)
+          hdrs = {
+              "Authorization": f"Bearer {tok}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "rtz-sweep-automod-fallback/1.0",
+          }
+          with urllib.request.urlopen(
+              urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/actions/workflows/automod.yml/runs?per_page=1",
+                  headers=hdrs,
+              ),
+              timeout=15,
+          ) as resp:
+              runs = json.loads(resp.read().decode("utf-8")).get("workflow_runs") or []
+          if runs:
+              st = (runs[0].get("status") or "").lower()
+              if st in {"queued", "in_progress", "waiting", "pending", "requested"}:
+                  print("AutoMod already running; skipping fallback dispatch.")
+                  raise SystemExit(0)
+              rts = (runs[0].get("created_at") or "").replace("Z", "+00:00")
+              run_age = (now - datetime.datetime.fromisoformat(rts).astimezone(datetime.timezone.utc)).total_seconds()
+              if run_age < 600:
+                  print(f"AutoMod cooldown active ({int(run_age)}s < 600s); skipping.")
+                  raise SystemExit(0)
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/workflows/automod.yml/dispatches",
+              data=json.dumps({"ref": "main"}).encode("utf-8"),
+              headers={**hdrs, "Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print(f"Dispatched fallback AutoMod refresh (age={int(age)}s, cov={cov}, http={resp.status}).")
+          PY
+
       - name: Fetch live competition-data ledger (read-only, zero secrets)
         run: |
           set -euo pipefail
