@@ -1,0 +1,27 @@
+#@sbean version=2
+#@kind alg
+#@race L03
+#@spec_version 1
+#@case L03-2
+#@parent E-L03-v1-PR264
+alg l03_2_opt_14 {
+  bitdag main(inputs: 5, outputs: 3, cost_mode: total) {
+    t0 = xor(x0, x1);
+    t1 = and(x2, t0);
+    t2 = and(x1, x2);
+    t3 = xor(x3, t1);
+    t4 = and(x0, t3);
+    t5 = xor(x2, t4);
+    t6 = not(t0);
+    t7 = xor(x4, t2);
+    t8 = and(x0, t7);
+    t9 = and(t6, t7);
+    t10 = xor(t1, t9);
+    t11 = and(t3, t6);
+    t12 = xor(t8, t11);
+    t13 = xor(t2, t12);
+    out[0] = t5;
+    out[1] = t13;
+    out[2] = t10;
+  }
+}
