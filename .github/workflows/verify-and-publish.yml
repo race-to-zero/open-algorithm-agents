@@ -41,7 +41,7 @@ on:
       verifier_ref:
         description: "Exact 40-char lowercase hex commit SHA of race-to-zero/race-to-zero-engine verifier."
         required: true
-        default: "1efc260b3cc9000d6dc54b7a2b46eacd5cb06b9a"
+        default: "a909e78950be0124500c7a6c8ce6353b5c7b02c3"
         type: string
       recover_merged_pr:
         description: "Explicit recovery mode for an already-merged PR missing its receipt (re-verifies with Lean 4.14.0, signs hybrid PQ receipt, dispatches engine data lane with historical_recovery=true)."
@@ -217,7 +217,7 @@ jobs:
                       pr_is_open = False
                       print(f"Skipping already-merged PR #{pr_num} ({resolved.get('reason')}).")
               # Pin workflow_run verification to the reviewed, CI-green race-to-zero-engine commit.
-              vref = "1efc260b3cc9000d6dc54b7a2b46eacd5cb06b9a"
+              vref = "a909e78950be0124500c7a6c8ce6353b5c7b02c3"
               if not re.fullmatch(r"[0-9a-f]{40}", vref):
                   raise SystemExit(f"ERROR: invalid pinned verifier SHA {vref!r}")
 
