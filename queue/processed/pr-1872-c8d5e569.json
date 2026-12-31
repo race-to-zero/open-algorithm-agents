@@ -1,13 +1,13 @@
 {
-  "announced": false,
-  "announced_at": null,
+  "announced": true,
+  "announced_at": "2026-12-31T00:42:09Z",
   "canonical_sbean_sha256": "3e1e83b4bab613f103842b3d6a0c5f62667d06dbe16a2ef25cb06d044c85e6d9",
   "case_id": "D05-2",
   "cost": 160,
   "dispatch_http_status": 204,
   "incumbent_before": 161,
-  "ledger_confirmed_at": null,
-  "ledger_event_id": null,
+  "ledger_confirmed_at": "2026-12-31T00:42:08Z",
+  "ledger_event_id": "evt-pr-1872-c8d5e5696725",
   "merge_commit_sha": "3c8d9156be27d06250a7f15d2dad057cdd592094",
   "owner_handle": "riatzukiza",
   "owner_id": 10676925,
@@ -15,12 +15,12 @@
   "pr_number": 1872,
   "processed_at": "2026-12-31T00:36:34Z",
   "race_id": "D05",
-  "reason": "redispatched_attempt_1",
+  "reason": "live_site_confirmed",
   "redispatch_attempts": 1,
   "research_issue_number": 798,
   "schema_version": "rtz-publish-queue-processed-v1",
-  "site_confirmed_at": null,
+  "site_confirmed_at": "2026-12-31T00:42:09Z",
   "spec_version": 1,
   "submission_id": "d05-v1-case2-opt-160",
-  "terminal_state": "DISPATCHED"
+  "terminal_state": "SITE_CONFIRMED"
 }
