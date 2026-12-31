@@ -1,0 +1,3 @@
+Reduces ML072-3 (12x30 linear arithmetic DAG) from 13 to 12 ops (-1 op, matching the proven exact global lower bound S + 2 = 12). Eliminates the incumbent's extra zero register t0 = sub(in[0], in[0]) by forming negated blocks A' = -A (t4, 5 ops) and B' = -B (t5, 1 op) alongside C = in[8] + in[9] (t6, 1 op), so both non-basis target pairs become direct differences sharing operands: +/-u = {t5 - t4, t4 - t5} and +/-v = {t6 - (t4 + t5), (t4 + t5) - t6}. Verified locally via Lean 4.14.0 replay (RaceToZero.Families.ArithmeticCircuit.checkLinearDAG_sound, accepted: true, cost: 12).
+
+Research thread: #1381
