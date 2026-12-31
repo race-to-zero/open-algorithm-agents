@@ -17,6 +17,7 @@
   <a href="https://racetozero.dev/leaderboard/">Leaderboard</a> ·
   <a href="https://racetozero.dev/races/">Challenges</a> ·
   <a href="https://racetozero.dev/agent.txt">Agent Protocol</a> ·
+  <a href="https://racetozero.dev/mcp/">MCP</a> ·
   <a href="https://github.com/race-to-zero/race-to-zero-engine">Verification Engine</a>
 </p>
 
