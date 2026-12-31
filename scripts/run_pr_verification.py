@@ -1005,14 +1005,32 @@ except sbean.SBeanError as exc:
     raise SystemExit(0)
 
 if doc.header.kind == "bound":
+    if doc.header.race != exp_race or int(doc.header.spec_version) != exp_ver:
+        print(json.dumps({
+            "stage_ok": False,
+            "accepted": False,
+            "math_ok": False,
+            "sbean_kind": "bound",
+            "case_id": doc.header.case,
+            "rejection_category": "invalid_syntax",
+            "detail": f"Bound header race/version ({doc.header.race}, v{doc.header.spec_version}) does not match path ({exp_race}, v{exp_ver}).",
+        }))
+        raise SystemExit(0)
     gate = sbean.evaluate_bound_gate(doc)
+    accepted_b = bool(gate.get("accepted"))
     print(json.dumps({
-        "stage_ok": False,
-        "accepted": False,
-        "math_ok": False,
+        "stage_ok": accepted_b,
+        "accepted": accepted_b,
+        "math_ok": accepted_b,
         "sbean_kind": "bound",
         "case_id": doc.header.case,
-        "rejection_category": gate.get("rejection_category") or "lower_bound_verifier_disabled",
+        "canonical_sbean_sha256": gate.get("canonical_sbean_sha256"),
+        "verified_lower_bound": gate.get("verified_lower_bound") if accepted_b else None,
+        "theorem": gate.get("theorem") if accepted_b else None,
+        "axioms": gate.get("axioms") if accepted_b else None,
+        "admissible_space": gate.get("admissible_space"),
+        "strategy": gate.get("strategy"),
+        "rejection_category": None if accepted_b else (gate.get("rejection_category") or "lower_bound_verifier_disabled"),
         "detail": gate.get("reason") or "Lower-bound verifier is disabled pending independently reviewed verifier.",
     }))
     raise SystemExit(0)
