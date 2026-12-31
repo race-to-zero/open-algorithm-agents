@@ -1,6 +1,6 @@
 {
   "backlog_remaining": false,
-  "canonical_registry_sha256": "7f4b3859d2475e14fd4a4ee2b881309a2755ac09876a0c1921ed3e73e830afb6",
+  "canonical_registry_sha256": "c0a3028cd079667dccd48cf7e0977a52c1c937003953c3c16f41832ce7a4f6fb",
   "coverage_complete": true,
   "entries": {
     "D_kwDOWlgTcM4Astea": {
@@ -1327,6 +1327,19 @@
       "repository_id": 1515721584,
       "revision": "2026-12-31T11:22:24Z",
       "updated_at": "2026-12-31T11:22:24Z",
+      "would_enforce_decision": "ALLOW"
+    },
+    "IC_kwDOWlgTcM8AAAAB6-WIjQ": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6-WIjQ",
+      "content_sha256": "a351eb4aa7bdfcfee36b03f3ba4909919237bf562d1e3a1c6a58b150edcab304",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-31T11:46:12Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-31T11:26:43Z",
+      "updated_at": "2026-12-31T11:26:43Z",
       "would_enforce_decision": "ALLOW"
     },
     "IC_kwDOWlgTcM8AAAAB60BXEA": {
@@ -17623,12 +17636,12 @@
       "content_sha256": "9dd519568b3654b3d2883eb325bc755b2ac87c87673f3f57ca463cdbd34cff7d",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-31T11:24:55Z",
+      "evaluated_utc": "2026-12-31T11:46:12Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-31T11:20:00Z",
-      "updated_at": "2026-12-31T11:20:00Z",
+      "revision": "2026-12-31T11:26:43Z",
+      "updated_at": "2026-12-31T11:26:43Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABtu-4wg": {
@@ -24184,7 +24197,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2026-12-31T11:24:55Z",
+  "last_scan_utc": "2026-12-31T11:46:12Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -24193,18 +24206,18 @@
   "repository": "race-to-zero/open-algorithm-agents",
   "repository_id": 1515721584,
   "scan_stats": {
-    "canonical_registry_issues": 753,
-    "dedicated_comments": 151,
+    "canonical_registry_issues": 768,
+    "dedicated_comments": 152,
     "dedicated_issues": 1,
     "discussion_comments": 0,
     "discussion_replies": 0,
     "discussions": 1,
     "issues_comments_since_used": 1,
     "open_issues": 765,
-    "per_issue_comment_targets": 29,
-    "per_issue_comments": 37,
-    "recent_comments_scanned": 5,
-    "skipped_unchanged_issues": 762
+    "per_issue_comment_targets": 27,
+    "per_issue_comments": 29,
+    "recent_comments_scanned": 1,
+    "skipped_unchanged_issues": 764
   },
   "schema_version": "rtz-automod-clearance-v1",
   "stale_after_seconds": 1800,
