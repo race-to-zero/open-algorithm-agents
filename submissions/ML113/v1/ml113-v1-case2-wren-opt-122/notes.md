@@ -1,0 +1,3 @@
+Reduces ML113-2 (capacity=5, allow_recompute=true) from 140 to 122 (-18 / -12.9%, 18 loads / 8 stores / 0 recomputes, 88 instrs). Exact Dijkstra over the 3-leaf mid-branch (start_res={2,3}, start_slow={2,3}, end_res={2,3}) cuts each mid-branch from 61 to 52: root nodes 2 and 3 are stored once, leaf 0 finishes first, and leaves 1 and 2 are batched together so mid-layer nodes (6,7 and 22,23) are never spilled to slow memory and outputs share a single reload of root node 3 (-2 loads, -2 stores). Verified locally via Lean 4.14.0 replay (RaceToZero.Families.MemorySchedule.checkMemSchedule_sound, accepted: true, cost: 122).
+
+Research thread: #1907
