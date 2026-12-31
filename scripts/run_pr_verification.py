@@ -799,6 +799,7 @@ def _load_case_incumbent_context(
                 ledger_incumbent_cost = cost if ledger_incumbent_cost is None else min(ledger_incumbent_cost, cost)
 
     # Also overlay live `events/ledger.jsonl` (e.g. fetched from `origin/competition-data`).
+    ledger_lower_bound: int | None = None
     ledger_path = verifier_root / "events" / "ledger.jsonl"
     if ledger_path.is_file() and ledger_path.stat().st_size > 0:
         replayed_via_engine = False
@@ -821,6 +822,18 @@ def _load_case_incumbent_context(
                         c = inc.get("work_cost")
                         if isinstance(c, int) and not isinstance(c, bool) and c >= 0:
                             ledger_incumbent_cost = c if ledger_incumbent_cost is None else min(ledger_incumbent_cost, c)
+                    # Extract strongest non-withdrawn lower bound for exact (race, version, case).
+                    lb_map = getattr(replay_state, "case_lower_bounds", None) or getattr(replay_state, "lower_bounds", None)
+                    if isinstance(lb_map, Mapping):
+                        lb_rec = (
+                            lb_map.get((race_id, spec_version, case_id))
+                            if case_id is not None
+                            else lb_map.get((race_id, spec_version))
+                        )
+                        if isinstance(lb_rec, Mapping):
+                            lbv = lb_rec.get("lower_bound")
+                            if isinstance(lbv, int) and not isinstance(lbv, bool) and lbv >= 0:
+                                ledger_lower_bound = lbv
                 replayed_via_engine = True
             except Exception as exc:
                 raise ValueError(f"Failed to replay overlaid events/ledger.jsonl: {exc}") from exc
@@ -828,6 +841,7 @@ def _load_case_incumbent_context(
                 sys.path[:] = old_sys_path
         if not replayed_via_engine:
             revoked_entries: set[str] = set()
+            revoked_bounds: set[str] = set()
             parsed_events: list[dict[str, Any]] = []
             for lineno, raw_line in enumerate(ledger_path.read_bytes().splitlines(), start=1):
                 if not raw_line.strip():
@@ -839,7 +853,29 @@ def _load_case_incumbent_context(
                         eid = ev.get("entry_id") or ev.get("target_entry_id")
                         if isinstance(eid, str) and eid:
                             revoked_entries.add(eid)
+                    if ev.get("type") == "bound_withdrawn":
+                        bid = ev.get("bound_id") or ev.get("target_bound_id")
+                        if isinstance(bid, str) and bid:
+                            revoked_bounds.add(bid)
             for ev in parsed_events:
+                if ev.get("type") == "lower_bound_evaluated":
+                    if ev.get("race_id") != race_id or int(ev.get("spec_version") or 0) != spec_version:
+                        continue
+                    if ev.get("bound_id") in revoked_bounds:
+                        continue
+                    if ev.get("decision") not in (None, "accepted_lower_bound"):
+                        continue
+                    if ev.get("accepted") is False:
+                        continue
+                    if case_id is not None:
+                        if ev.get("case_id") != case_id:
+                            continue
+                    elif ev.get("case_id") is not None:
+                        continue
+                    lbv = ev.get("lower_bound")
+                    if isinstance(lbv, int) and not isinstance(lbv, bool) and lbv >= 0:
+                        ledger_lower_bound = lbv if ledger_lower_bound is None else max(ledger_lower_bound, lbv)
+                    continue
                 if ev.get("type") != "plan_evaluated":
                     continue
                 if ev.get("race_id") != race_id or int(ev.get("spec_version") or 0) != spec_version:
@@ -880,6 +916,7 @@ def _load_case_incumbent_context(
         "ledger_incumbent_cost": ledger_incumbent_cost,
         "incumbent_cost": incumbent_cost,
         "incumbent_source": incumbent_source,
+        "lower_bound": ledger_lower_bound,
         "all_cases_present": all_cases_present,
         "is_multi_case_race": is_multi_case_race,
     }
