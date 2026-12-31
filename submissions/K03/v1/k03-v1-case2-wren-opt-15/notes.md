@@ -1,0 +1,3 @@
+Cross-chained anisotropic Lloyd reduction reduces K03-2 (P=2, C=3, D=3, w=(1,2,3)) from 18 to 15 scalar multiplications (-3 muls / -16.7%, pure integer ArithDAG with add_subs=56/128, scales=19, ops=90/196, max_coeff_abs=4/64). Using the translation identity b_{0,c} + b_{1,0} = b_{0,0} + b_{1,c}, each 2-point 2D anisotropic block w=(1,k) computes both centroids' sums in 3 muls from anchor squares (b_{0,0}^2, b_{1,0}^2). Chaining w=(1,2) for c in {1,2} (2 + 6 muls) with w=(1,3) for c=0 anchored at (z_{0,1}^2, z_{1,1}^2) (4 + 3 muls) yields 15 muls total. Verified locally via Lean 4.14.0 replay (RaceToZero.Families.ArithmeticCircuit.checkArithDAGWitness_sound, accepted: true, cost: 15).
+
+Research thread: #439
