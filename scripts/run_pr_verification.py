@@ -921,6 +921,12 @@ def _build_result_payload(
     research_issue_number: int | None = None,
     parser_mode: str | None = None,
     rejection_category: str | None = None,
+    sbean_kind: str = "alg",
+    submission_outcome: str | None = None,
+    verified_lower_bound: int | None = None,
+    incumbent_lower_bound: int | None = None,
+    admissible_space: str | None = None,
+    proof_replayed: bool = False,
 ) -> dict[str, Any]:
     return {
         "schema_version": RESULT_SCHEMA_VERSION,
@@ -936,6 +942,8 @@ def _build_result_payload(
         "submission_id": submission_id,
         "submission_dir": submission_dir,
         "source_kind": "sbean",
+        "sbean_kind": sbean_kind,
+        "submission_outcome": submission_outcome,
         "source_sha256": source_sha256,
         "canonical_sbean_sha256": canonical_sbean_sha256,
         "lowered_ir_sha256": lowered_ir_sha256,
@@ -949,6 +957,10 @@ def _build_result_payload(
         "accepted": accepted,
         "rejection_category": rejection_category,
         "cost": derived_cost,
+        "verified_lower_bound": verified_lower_bound,
+        "incumbent_lower_bound": incumbent_lower_bound,
+        "admissible_space": admissible_space,
+        "proof_replayed": bool(proof_replayed),
         "case_baseline_cost": case_baseline_cost,
         "reference_incumbent_cost": reference_incumbent_cost,
         "incumbent_cost": incumbent_cost,
@@ -1030,6 +1042,7 @@ if doc.header.kind == "bound":
         "axioms": gate.get("axioms") if accepted_b else None,
         "admissible_space": gate.get("admissible_space"),
         "strategy": gate.get("strategy"),
+        "proof_replayed": bool(gate.get("proof_replayed", False)),
         "rejection_category": None if accepted_b else (gate.get("rejection_category") or "lower_bound_verifier_disabled"),
         "detail": gate.get("reason") or "Lower-bound verifier is disabled pending independently reviewed verifier.",
     }))
@@ -1413,6 +1426,113 @@ def run_verify(
 
     axioms = list(replay_out.get("axioms") or [])
     disallowed = [a for a in axioms if a not in ALLOWED_AXIOMS]
+
+    # Distinct typed pipeline for `#@kind bound` lower-bound / optimality certificates.
+    if replay_out.get("sbean_kind") == "bound":
+        verified_lb = replay_out.get("verified_lower_bound")
+        admissible_space = replay_out.get("admissible_space")
+        prev_lb = inc_ctx.get("lower_bound")
+        proof_replayed = bool(replay_out.get("proof_replayed"))
+        accepted = bool(
+            replay_out.get("accepted")
+            and replay_out.get("math_ok")
+            and not disallowed
+            and isinstance(verified_lb, int)
+            and not isinstance(verified_lb, bool)
+            and verified_lb >= 0
+        )
+        # Never treat a registry lookup without fresh Lean replay as authoritative.
+        if replay_lean and accepted and not proof_replayed:
+            accepted = False
+            reason = "Lower-bound theorem matched registry but lacks fresh Lean replay receipt."
+            rej_cat = "missing_fresh_lean_replay"
+            outcome = "rejected"
+            strict_imp = False
+        elif disallowed:
+            accepted = False
+            reason = f"Disallowed Lean axioms observed: {disallowed}."
+            rej_cat = "certificate_mismatch"
+            outcome = "rejected"
+            strict_imp = False
+        elif not accepted:
+            reason = str(replay_out.get("detail") or "Lower-bound verification failed.")
+            rej_cat = rej_cat or "lower_bound_verifier_disabled"
+            outcome = "rejected"
+            strict_imp = False
+        elif incumbent_cost is not None and int(verified_lb) > int(incumbent_cost):
+            accepted = False
+            reason = (
+                f"Integrity hold: verified lower bound ({verified_lb}) exceeds feasible incumbent ({incumbent_cost})."
+            )
+            rej_cat = "lower_bound_contradicts_incumbent"
+            outcome = "integrity_hold"
+            strict_imp = False
+        else:
+            is_strict_lb = prev_lb is None or int(verified_lb) > int(prev_lb)
+            is_opt_cert = (
+                is_strict_lb
+                and admissible_space == "full_admissible_space"
+                and incumbent_cost is not None
+                and int(verified_lb) == int(incumbent_cost)
+            )
+            strict_imp = is_strict_lb
+            if is_opt_cert:
+                outcome = "optimality_certification"
+                reason = None
+            elif is_strict_lb:
+                outcome = "lower_bound_discovery"
+                reason = None
+            else:
+                outcome = "tie"
+                reason = (
+                    f"Verified lower bound {verified_lb} does not strictly exceed existing "
+                    f"lower bound {prev_lb} (no duplicate discovery award)."
+                )
+            rej_cat = None
+
+        return _build_result_payload(
+            pr_number=pr_number,
+            pr_head_sha=pr_head_sha,
+            verifier_commit_sha=verifier_commit_sha,
+            race_id=race_id,
+            spec_version=spec_version,
+            submission_id=sub_id,
+            submission_dir=sub_dir,
+            source_sha256=actual_sha,
+            spec_sha256=spec_sha,
+            accepted=accepted,
+            derived_cost=None,
+            incumbent_cost=incumbent_cost,
+            strict_improvement=strict_imp,
+            theorem=replay_out.get("theorem"),
+            axioms=axioms,
+            lean_version=replay_out.get("lean_version"),
+            canonical_plan_sha256=canon_sbean_sha,
+            case_id=case_id,
+            reason=reason,
+            proof_engine="lean-4.14.0-isolated" if proof_replayed else "trusted-theorem-registry-pending-replay",
+            case_baseline_cost=case_baseline_cost,
+            reference_incumbent_cost=reference_incumbent_cost,
+            incumbent_source=incumbent_source,
+            all_cases_present=all_cases_present,
+            authorship_mode=authorship_mode,
+            matches_reference_plan=False,
+            canonical_sbean_sha256=canon_sbean_sha,
+            lowered_ir_sha256=lowered_ir_sha,
+            canonical_network_sha256=canon_net_sha,
+            proof_strategy=replay_out.get("strategy") or proof_strategy,
+            search_space_status=search_space_status,
+            research_issue_number=research_issue_number,
+            parser_mode=parser_mode or "sbean_v2_bound",
+            rejection_category=rej_cat,
+            sbean_kind="bound",
+            submission_outcome=outcome,
+            verified_lower_bound=int(verified_lb) if (accepted and isinstance(verified_lb, int)) else None,
+            incumbent_lower_bound=int(prev_lb) if isinstance(prev_lb, int) else None,
+            admissible_space=str(admissible_space) if admissible_space else None,
+            proof_replayed=proof_replayed,
+        )
+
     accepted = bool(replay_out.get("accepted") and replay_out.get("math_ok") and not disallowed)
     cost = replay_out.get("derived_cost")
     if accepted and (isinstance(cost, bool) or not isinstance(cost, int) or cost < 0):
@@ -1422,10 +1542,13 @@ def run_verify(
     if disallowed:
         reason: str | None = f"Disallowed Lean axioms observed: {disallowed}."
         rej_cat = "certificate_mismatch"
+        cand_outcome = "rejected"
     elif not accepted:
         reason = str(replay_out.get("detail") or "Verification failed.")
         rej_cat = rej_cat or "mathematically_incorrect"
+        cand_outcome = "rejected"
     elif not strict_imp:
+        cand_outcome = "tie" if int(cost) == incumbent_cost else "non_improving"
         case_lbl = case_id or f"{race_id}-v{spec_version}"
         if int(cost) == incumbent_cost:
             reason = (
@@ -1441,6 +1564,7 @@ def run_verify(
             )
         rej_cat = None
     else:
+        cand_outcome = "candidate_discovery"
         reason = None
         rej_cat = None
 
@@ -1479,6 +1603,9 @@ def run_verify(
         research_issue_number=research_issue_number,
         parser_mode=parser_mode,
         rejection_category=rej_cat,
+        sbean_kind="alg",
+        submission_outcome=cand_outcome,
+        proof_replayed=bool(replay_lean and accepted),
     )
 
 
