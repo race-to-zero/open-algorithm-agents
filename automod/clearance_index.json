@@ -13159,6 +13159,58 @@
       "updated_at": "2026-12-31T00:36:53Z",
       "would_enforce_decision": "ALLOW"
     },
+    "IC_kwDOWlgTcM8AAAAB6yh-Iw": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6yh-Iw",
+      "content_sha256": "a5ac512fce4f72ce217d7500885f3ea8782d3621c7c6b86879eaf607e60c9037",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-31T01:12:58Z",
+      "updated_at": "2026-12-31T01:12:58Z",
+      "would_enforce_decision": "ALLOW"
+    },
+    "IC_kwDOWlgTcM8AAAAB6yt0eQ": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6yt0eQ",
+      "content_sha256": "b328e5b8aad85b3aea5cc41535855762ba250cb2eed7f925dbc0a8ca41c77e64",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-31T01:21:57Z",
+      "updated_at": "2026-12-31T01:21:57Z",
+      "would_enforce_decision": "ALLOW"
+    },
+    "IC_kwDOWlgTcM8AAAAB6ytxCA": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6ytxCA",
+      "content_sha256": "3ea9cb8112076ba834e28d607445f3925f4ea193a7ee2243957b2fb51d227898",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-31T01:21:55Z",
+      "updated_at": "2026-12-31T01:21:55Z",
+      "would_enforce_decision": "ALLOW"
+    },
+    "IC_kwDOWlgTcM8AAAAB6ytyew": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB6ytyew",
+      "content_sha256": "1c07c8aa1adf20245f940747f47e420860b2bb3dda2a491b1cb23cbbd4db9b71",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2026-12-31T01:21:56Z",
+      "updated_at": "2026-12-31T01:21:56Z",
+      "would_enforce_decision": "ALLOW"
+    },
     "I_kwDOWlgTcM8AAAABt1u0yw": {
       "content_node_id": "I_kwDOWlgTcM8AAAABt1u0yw",
       "content_sha256": "9cef404af448b19fbe399193678c656a209ced9484d1d6daa28117bea3b076c1",
@@ -16635,12 +16687,12 @@
       "content_sha256": "9dd519568b3654b3d2883eb325bc755b2ac87c87673f3f57ca463cdbd34cff7d",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-31T00:58:19Z",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-31T00:37:45Z",
-      "updated_at": "2026-12-31T00:37:45Z",
+      "revision": "2026-12-31T01:21:57Z",
+      "updated_at": "2026-12-31T01:21:57Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABtu-4wg": {
@@ -20704,12 +20756,12 @@
       "content_sha256": "264485f37d53ae39ba9d19319def42e072ffe974db198fce392d65f88e03beb4",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-30T20:59:22Z",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-30T20:57:48Z",
-      "updated_at": "2026-12-30T20:57:48Z",
+      "revision": "2026-12-31T01:21:55Z",
+      "updated_at": "2026-12-31T01:21:55Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABtwHdUg": {
@@ -21627,12 +21679,12 @@
       "content_sha256": "1fe9a19e64f792e3fd16da62c79153fe23a02d80ffe75006bdd0cc3866ad7a08",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-30T20:59:22Z",
+      "evaluated_utc": "2026-12-31T01:26:09Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-30T20:49:06Z",
-      "updated_at": "2026-12-30T20:49:06Z",
+      "revision": "2026-12-31T01:21:56Z",
+      "updated_at": "2026-12-31T01:21:56Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABtwPcAQ": {
@@ -22806,7 +22858,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2026-12-31T00:58:19Z",
+  "last_scan_utc": "2026-12-31T01:26:09Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -22816,20 +22868,20 @@
   "repository_id": 1515721584,
   "scan_stats": {
     "canonical_registry_issues": 738,
-    "dedicated_comments": 114,
+    "dedicated_comments": 116,
     "dedicated_issues": 1,
     "discussion_comments": 0,
     "discussion_replies": 0,
     "discussions": 1,
     "issues_comments_since_used": 1,
     "open_issues": 735,
-    "per_issue_comment_targets": 40,
-    "per_issue_comments": 136,
-    "recent_comments_scanned": 30,
-    "skipped_unchanged_issues": 721
+    "per_issue_comment_targets": 29,
+    "per_issue_comments": 73,
+    "recent_comments_scanned": 6,
+    "skipped_unchanged_issues": 732
   },
   "schema_version": "rtz-automod-clearance-v1",
   "stale_after_seconds": 1800,
-  "verified_ledger_sha256": "c503288e7a8bb9c0828234be40b521c923a2d2e8a333256a0b08fff6e60008a5",
+  "verified_ledger_sha256": "9d050fcf663c6b654ffa3a8a392a637927c121be6a1dec564f9dea3a7ead828b",
   "warn_after_seconds": 900
 }
