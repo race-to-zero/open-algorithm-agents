@@ -241,7 +241,7 @@ class TestMergeAndDispatchGate(unittest.TestCase):
     def test_codeowners_unowns_submissions_only(self) -> None:
         text = (REPO_ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8")
         lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
-        self.assertEqual(lines, ["* @Chokyotager", "/submissions/**"])
+        self.assertEqual(lines, ["* @Chokyotager @riatzukiza", "/submissions/**"])
         self.assertFalse((REPO_ROOT / "CODEOWNERS").exists())
 
     def test_happy_path_org_and_external_fork_with_embedded_receipt(self) -> None:
