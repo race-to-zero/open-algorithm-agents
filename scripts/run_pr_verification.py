@@ -823,7 +823,11 @@ def _load_case_incumbent_context(
                         if isinstance(c, int) and not isinstance(c, bool) and c >= 0:
                             ledger_incumbent_cost = c if ledger_incumbent_cost is None else min(ledger_incumbent_cost, c)
                     # Extract strongest non-withdrawn lower bound for exact (race, version, case).
-                    lb_map = getattr(replay_state, "case_lower_bounds", None) or getattr(replay_state, "lower_bounds", None)
+                    lb_map = (
+                        getattr(replay_state, "lower_bound_incumbents", None)
+                        or getattr(replay_state, "case_lower_bounds", None)
+                        or getattr(replay_state, "lower_bounds", None)
+                    )
                     if isinstance(lb_map, Mapping):
                         lb_rec = (
                             lb_map.get((race_id, spec_version, case_id))
@@ -1065,7 +1069,7 @@ if doc.header.kind == "bound":
             "detail": f"Bound header race/version ({doc.header.race}, v{doc.header.spec_version}) does not match path ({exp_race}, v{exp_ver}).",
         }))
         raise SystemExit(0)
-    gate = sbean.evaluate_bound_gate(doc)
+    gate = sbean.evaluate_bound_gate(doc, replay_lean=replay_lean_b)
     accepted_b = bool(gate.get("accepted"))
     print(json.dumps({
         "stage_ok": accepted_b,
@@ -1077,6 +1081,7 @@ if doc.header.kind == "bound":
         "verified_lower_bound": gate.get("verified_lower_bound") if accepted_b else None,
         "theorem": gate.get("theorem") if accepted_b else None,
         "axioms": gate.get("axioms") if accepted_b else None,
+        "lean_version": gate.get("lean_version"),
         "admissible_space": gate.get("admissible_space"),
         "strategy": gate.get("strategy"),
         "proof_replayed": bool(gate.get("proof_replayed", False)),
@@ -1692,6 +1697,38 @@ def sign_verification_result(
         raise RuntimeError(t_signing.ML_DSA_65_REQUIRED_MSG)
 
     discovery_id = f"RTZ-{pr_num:06d}"
+    is_bound_res = verification_result.get("sbean_kind") == "bound"
+    eff_cost = (
+        verification_result.get("verified_lower_bound")
+        if is_bound_res
+        else verification_result.get("cost")
+    )
+    assumptions_list = [
+        f"pr_number={pr_num}",
+        f"pr_head_sha={res_head}",
+        f"verifier_repo_id={ENGINE_REPO_ID}",
+        f"verifier_commit_sha={res_verifier}",
+        f"submission_id={verification_result.get('submission_id')}",
+        f"strict_improvement={verification_result['strict_improvement']}",
+        f"incumbent_cost={verification_result.get('incumbent_cost')}",
+        f"case_id={verification_result.get('case_id')}",
+        f"case_baseline_cost={verification_result.get('case_baseline_cost')}",
+        f"incumbent_source={verification_result.get('incumbent_source')}",
+        f"all_cases_present={verification_result.get('all_cases_present')}",
+        f"authorship_mode={verification_result.get('authorship_mode')}",
+        f"canonical_sbean_sha256={verification_result.get('canonical_sbean_sha256')}",
+        f"lowered_ir_sha256={verification_result.get('lowered_ir_sha256') or verification_result.get('canonical_sbean_sha256')}",
+        f"rejection_category={verification_result.get('rejection_category')}",
+        f"sbean_kind={verification_result.get('sbean_kind') or 'alg'}",
+        f"submission_outcome={verification_result.get('submission_outcome')}",
+        f"proof_replayed={verification_result.get('proof_replayed', False)}",
+    ]
+    if is_bound_res:
+        assumptions_list.extend([
+            f"verified_lower_bound={verification_result.get('verified_lower_bound')}",
+            f"admissible_space={verification_result.get('admissible_space')}",
+            f"proof_strategy={verification_result.get('proof_strategy')}",
+        ])
     receipt = t_signing.build_verification_receipt(
         discovery_id=discovery_id,
         race_id=str(verification_result["race_id"]),
@@ -1701,30 +1738,18 @@ def sign_verification_result(
         source_sha256=str(verification_result["source_sha256"]),
         proof_engine=str(verification_result["proof_engine"]),
         accepted=bool(verification_result["accepted"]),
-        cost=verification_result.get("cost"),
+        cost=eff_cost,
         theorem=verification_result.get("theorem"),
         axioms=list(verification_result.get("axioms") or []),
         lean_version=str(verification_result.get("lean_version") or "unknown"),
-        assumptions=[
-            f"pr_number={pr_num}",
-            f"pr_head_sha={res_head}",
-            f"verifier_repo_id={ENGINE_REPO_ID}",
-            f"verifier_commit_sha={res_verifier}",
-            f"submission_id={verification_result.get('submission_id')}",
-            f"strict_improvement={verification_result['strict_improvement']}",
-            f"incumbent_cost={verification_result.get('incumbent_cost')}",
-            f"case_id={verification_result.get('case_id')}",
-            f"case_baseline_cost={verification_result.get('case_baseline_cost')}",
-            f"incumbent_source={verification_result.get('incumbent_source')}",
-            f"all_cases_present={verification_result.get('all_cases_present')}",
-            f"authorship_mode={verification_result.get('authorship_mode')}",
-            f"canonical_sbean_sha256={verification_result.get('canonical_sbean_sha256')}",
-            f"lowered_ir_sha256={verification_result.get('lowered_ir_sha256')}",
-            f"rejection_category={verification_result.get('rejection_category')}",
-        ],
+        assumptions=assumptions_list,
         verifier_key_id=ed_key_id,
         timestamp_utc=str(verification_result.get("verified_at_utc") or _utc_now()),
-        canonical_plan_sha256=verification_result.get("lowered_ir_sha256") or verification_result.get("canonical_plan_sha256"),
+        canonical_plan_sha256=(
+            verification_result.get("lowered_ir_sha256")
+            or verification_result.get("canonical_plan_sha256")
+            or verification_result.get("canonical_sbean_sha256")
+        ),
     )
 
     with tempfile.TemporaryDirectory(prefix="rtz_keys_") as td:

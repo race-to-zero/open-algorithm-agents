@@ -164,6 +164,34 @@ class TestBoundVerificationOutcomes(unittest.TestCase):
         self.assertEqual(res["submission_outcome"], "integrity_hold")
         self.assertEqual(res["rejection_category"], "lower_bound_contradicts_incumbent")
 
+    def test_unmocked_incumbent_context_loads_live_lower_bound_and_respects_withdrawal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "challenges" / "ML097" / "v1").mkdir(parents=True)
+            (t / "challenges" / "ML097" / "v1" / "cases.json").write_text(
+                json.dumps({"cases": [{"case_id": "ML097-1", "baseline_cost": 42, "reference_cost": 22}]}),
+                encoding="utf-8",
+            )
+            (t / "events").mkdir()
+            (t / "events" / "ledger.jsonl").write_text(
+                json.dumps({
+                    "type": "lower_bound_evaluated", "race_id": "ML097", "spec_version": 1, "case_id": "ML097-1",
+                    "bound_id": "B-1", "lower_bound": 18, "decision": "accepted_lower_bound", "accepted": True,
+                }) + "\n" + json.dumps({
+                    "type": "lower_bound_evaluated", "race_id": "ML097", "spec_version": 1, "case_id": "ML097-1",
+                    "bound_id": "B-2", "lower_bound": 21, "decision": "accepted_lower_bound", "accepted": True,
+                }) + "\n" + json.dumps({
+                    "type": "bound_withdrawn", "race_id": "ML097", "spec_version": 1, "bound_id": "B-2",
+                }) + "\n",
+                encoding="utf-8",
+            )
+            ctx = rpv._load_case_incumbent_context(
+                t, "ML097", 1, "ML097-1",
+                "challenges/ML097/v1/baseline.json", "challenges/ML097/v1/reference.json",
+            )
+            self.assertEqual(ctx["incumbent_cost"], 22)
+            self.assertEqual(ctx["lower_bound"], 18)
+
 
 if __name__ == "__main__":
     unittest.main()
