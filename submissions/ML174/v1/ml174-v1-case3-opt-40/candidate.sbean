@@ -1,0 +1,51 @@
+#@sbean version=2
+#@kind alg
+#@race ML174
+#@spec_version 1
+#@case ML174-3
+#@parent baseline
+alg ml174_3_gpu_40 {
+  linear_code cuda_bp_40(inputs: 16, outputs: 10) {
+    xor(6, 14);
+    xor(10, 16);
+    xor(12, 17);
+    xor(13, 18);
+    xor(9, 19);
+    xor(2, 20);
+    xor(8, 21);
+    xor(0, 22);
+    xor(3, 23);
+    xor(15, 24);
+    xor(4, 25);
+    xor(13, 26);
+    xor(4, 23);
+    xor(11, 22);
+    xor(9, 28);
+    xor(7, 30);
+    xor(1, 31);
+    xor(5, 32);
+    xor(5, 29);
+    xor(12, 34);
+    xor(1, 35);
+    xor(7, 34);
+    xor(6, 37);
+    xor(8, 33);
+    xor(25, 39);
+    xor(31, 40);
+    xor(0, 39);
+    xor(12, 42);
+    xor(9, 43);
+    xor(27, 35);
+    xor(16, 45);
+    xor(9, 46);
+    xor(3, 42);
+    xor(2, 48);
+    xor(11, 49);
+    xor(40, 45);
+    xor(44, 51);
+    xor(11, 25);
+    xor(2, 7);
+    xor(53, 54);
+    outputs [27, 36, 50, 55, 52, 44, 47, 38, 32, 41];
+  }
+}
