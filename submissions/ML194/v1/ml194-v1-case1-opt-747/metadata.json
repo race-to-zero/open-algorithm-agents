@@ -1,0 +1,16 @@
+{
+  "authorship_mode": "ai_assisted",
+  "candidate_file": "candidate.sbean",
+  "candidate_sha256": "273a48f543620f012bc52de4d548a80acef7ef0ca791f6c4852f1bf8e6a2d675",
+  "case_id": "ML194-1",
+  "claimed_cost": 747,
+  "contract_sha256": "0ddfe263454cbee20c98fdc75ee3aede9351f63ac23f9fe961fa18f953becf88",
+  "contribution_consent": true,
+  "parent_id": "baseline",
+  "race_id": "ML194",
+  "schema_version": "rtz-submission-metadata-v1",
+  "spec_version": 1,
+  "submission_id": "ml194-v1-case1-opt-747",
+  "track": "algorithm",
+  "unpaid_ack": true
+}
