@@ -1,0 +1,40 @@
+#@sbean version=2
+#@kind alg
+#@race ML172
+#@spec_version 1
+#@case ML172-3
+#@parent baseline
+alg ml172_3_gpu_29 {
+  linear_code cuda_bp_29(inputs: 12, outputs: 12) {
+    xor(1, 5);
+    xor(0, 12);
+    xor(8, 13);
+    xor(4, 14);
+    xor(3, 7);
+    xor(9, 15);
+    xor(16, 17);
+    xor(13, 17);
+    xor(5, 19);
+    xor(11, 16);
+    xor(8, 21);
+    xor(4, 22);
+    xor(9, 12);
+    xor(6, 24);
+    xor(2, 25);
+    xor(10, 25);
+    xor(1, 27);
+    xor(15, 27);
+    xor(11, 27);
+    xor(6, 30);
+    xor(7, 31);
+    xor(21, 26);
+    xor(31, 33);
+    xor(13, 32);
+    xor(26, 35);
+    xor(14, 30);
+    xor(24, 37);
+    xor(4, 20);
+    xor(33, 39);
+    outputs [15, 26, 34, 23, 20, 28, 36, 40, 18, 29, 32, 38];
+  }
+}
