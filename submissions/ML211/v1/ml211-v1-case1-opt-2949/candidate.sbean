@@ -1,0 +1,13 @@
+#@sbean version=2
+#@kind alg
+#@race ML211
+#@spec_version 1
+#@case ML211-1
+#@parent baseline
+alg ml211_1_gpu_2949 {
+  hadamard_orthogonal cuda_sa_2949(dim: 16) {
+    stage(block: 8, perm: [6, 8, 14, 2, 7, 1, 13, 9, 0, 5, 12, 11, 4, 15, 3, 10], signs: [1, 1, 1, 1, 1, 1, 1, -1, 1, -1, 1, -1, 1, -1, -1, 1]);
+    stage(block: 8, perm: [1, 11, 10, 5, 2, 14, 7, 8, 6, 9, 12, 4, 0, 15, 13, 3], signs: [-1, -1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, 1]);
+    stage(block: 8, perm: [0, 4, 7, 6, 12, 9, 8, 3, 10, 11, 5, 2, 13, 1, 15, 14], signs: [1, -1, 1, 1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
+  }
+}
