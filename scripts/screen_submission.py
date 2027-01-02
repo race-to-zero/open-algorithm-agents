@@ -58,7 +58,7 @@ MAX_ARRAY_LENGTH = 256
 MAX_STRING_LENGTH = 2048
 MAX_INT_ABS = 10**18
 
-ALGORITHM_RACE_RE = re.compile(r"^(?:[A-Z][0-9]{2}|(?:CL|AD|SP)[0-9]{2}|ML[0-9]{3})$")
+ALGORITHM_RACE_RE = re.compile(r"^(?:[A-Z][0-9]{2}|(?:CL|AD|SP)[0-9]{2}|ML[0-9]{3}|G4-[0-9]{2})$")
 RSI_ALPHA_RACE_RE = re.compile(r"^OPT-0[1-5]$")
 OPTIMIZER_RACE_RE = re.compile(r"^OPT-[A-Z0-9][A-Z0-9-]{0,15}$")
 # Backward-compatible alias.

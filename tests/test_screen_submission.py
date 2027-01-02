@@ -100,8 +100,10 @@ class TestScreenSubmission(unittest.TestCase):
                         self.assertEqual(meta_doc.get("track", "algorithm"), "algorithm", f"Unexpected optimiser track in {sub_dir}")
                         self.assertNotIn("#@kind opt", sbean_txt, f"Optimiser profile forbidden in {sub_dir}")
 
-        # Negative race-dir checks: only canonical algorithm or OPT-01..OPT-05 IDs are allowed.
-        for bad in ("OPT-00", "OPT-06", "OPT-99", "FAKE-01", "BAD", "opt-01", "../M03"):
+        # Positive & negative race-dir checks: canonical algorithm (incl. G4-01/G4-02) or OPT-01..OPT-05 IDs.
+        for good in ("M03", "CL01", "AD01", "SP01", "ML179", "G4-01", "G4-02", "OPT-01", "OPT-05"):
+            self.assertTrue(screener.is_valid_race_dir(good), f"Should accept {good!r}")
+        for bad in ("OPT-00", "OPT-06", "OPT-99", "G4-0", "G4-999", "G5-01", "FAKE-01", "BAD", "opt-01", "../M03"):
             self.assertFalse(screener.is_valid_race_dir(bad), f"Should reject {bad!r}")
 
     def test_valid_sbean_submission_passes(self) -> None:
