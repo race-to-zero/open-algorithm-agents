@@ -503,7 +503,7 @@ def _validate_metadata(
             errors.append(f"metadata.json: optimiser track requires race_id matching ^OPT-0[1-5]$, got {race_id!r}.")
     else:
         if not isinstance(race_id, str) or not ALGORITHM_RACE_RE.fullmatch(race_id):
-            errors.append(f"metadata.json: race_id must match ^(?:[A-Z][0-9]{{2}}|(?:CL|AD|SP)[0-9]{{2}}|ML[0-9]{{3}})$, got {race_id!r}.")
+            errors.append(f"metadata.json: race_id must match ^(?:[A-Z][0-9]{{2}}|(?:CL|AD|SP)[0-9]{{2}}|ML[0-9]{{3}}|G4-[0-9]{{2}})$, got {race_id!r}.")
 
     meta_case_id = meta.get("case_id")
     if meta_case_id is not None and (not isinstance(meta_case_id, str) or not _CASE_ID_RE.fullmatch(meta_case_id)):
