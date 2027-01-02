@@ -1,0 +1,26 @@
+#@sbean version=2
+#@kind alg
+#@race ML170
+#@spec_version 1
+#@case ML170-1
+#@parent baseline
+alg ml170_1_gpu_15 {
+  linear_code cuda_bp_15(inputs: 8, outputs: 8) {
+    xor(3, 5);
+    xor(6, 8);
+    xor(2, 9);
+    xor(7, 10);
+    xor(0, 10);
+    xor(1, 12);
+    xor(4, 12);
+    xor(0, 13);
+    xor(4, 15);
+    xor(11, 16);
+    xor(8, 17);
+    xor(2, 17);
+    xor(14, 19);
+    xor(3, 18);
+    xor(6, 21);
+    outputs [18, 11, 13, 22, 16, 14, 19, 20];
+  }
+}
