@@ -15,12 +15,12 @@
   "pr_number": 2300,
   "processed_at": "2027-01-02T19:50:07Z",
   "race_id": "ML170",
-  "reason": "canonical_ledger_event_verified",
+  "reason": "live_site_confirmed",
   "redispatch_attempts": 2,
   "research_issue_number": 2117,
   "schema_version": "rtz-publish-queue-processed-v1",
-  "site_confirmed_at": null,
+  "site_confirmed_at": "2027-01-02T19:58:21Z",
   "spec_version": 1,
   "submission_id": "ml170-v1-case3-opt-29",
-  "terminal_state": "LEDGER_CONFIRMED"
+  "terminal_state": "SITE_CONFIRMED"
 }
