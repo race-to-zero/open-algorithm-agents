@@ -12539,2455 +12539,3607 @@
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBF3cw": {
-      "active": true,
+      "active": false,
       "body_sha256": "deb4991ce60ba0909fa77975c3dc78f8dba0e4ba87f7bbebfc82ddee6df1048f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBF3cw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:31Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBF7Ng": {
-      "active": true,
+      "active": false,
       "body_sha256": "3d2830b9c0ef8779fdbf2e5b930db40e6de6656a52c964622d60589bcea96cf5",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBF7Ng",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:35Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFBWA": {
-      "active": true,
+      "active": false,
       "body_sha256": "b129fd73e583aaa93a977b81933b13031e26edbeef08fd8d96d90218b3694790",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFBWA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:34Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFFQg": {
-      "active": true,
+      "active": false,
       "body_sha256": "89d4151e624674b1c40b3216f2fc25002c66bff17805c747d090cac9dd780813",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFFQg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:38Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFI-g": {
-      "active": true,
+      "active": false,
       "body_sha256": "02bb96b2bcace0a2a6bbaaa46fc5c3379f47936216314abcc56e46ca131ea103",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFI-g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:42Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFMkA": {
-      "active": true,
+      "active": false,
       "body_sha256": "52c5e665b50cf7c38fd1c49f0f98601f0a6015a666c3ee14c618496bc247beb5",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFMkA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:46Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFQXQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "c9f84a41ac0679be58addd1d4df7c6d47eb2b68ba857530572af49446c3961fa",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFQXQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:50Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFT_A": {
-      "active": true,
+      "active": false,
       "body_sha256": "18b66c55d50936ba0dcc41c21997e697c16fe41535b68a4327abffd895bc1469",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFT_A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:54Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFYGw": {
-      "active": true,
+      "active": false,
       "body_sha256": "7ac9f043c35049edb5aea3b3c27a6d4c1a0f16305bc17d70be9eb44e5bd36d2c",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFYGw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:31:58Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBF_Kg": {
-      "active": true,
+      "active": false,
       "body_sha256": "4b04cd9f4d09a6acaf119bbc6d6ee2a6c4aa77b321f3c611701d7c01e289d64a",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBF_Kg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:39Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFbwA": {
-      "active": true,
+      "active": false,
       "body_sha256": "3852b237dd94aaf7ab81bc212adab1706254bb34ddfc8d804c6c85ec91775932",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFbwA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:02Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFfqA": {
-      "active": true,
+      "active": false,
       "body_sha256": "7f36963770bc17f06dfa652865c14c2f22cb9859d64c3afe469c98bc4972f4ad",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFfqA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:06Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFjOw": {
-      "active": true,
+      "active": false,
       "body_sha256": "45fe96531143603b200a7d78a04f6baae3aa4c25c58ea2953e12d605236d04ef",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFjOw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:10Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFn5g": {
-      "active": true,
+      "active": false,
       "body_sha256": "761d85090401c38ff8828b2cc8d73732367e78f5a3a384830e6f87d0204acb88",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFn5g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:15Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFrrw": {
-      "active": true,
+      "active": false,
       "body_sha256": "f24b9c3c53c28451b8d2d7addb88e3b408c5756af2ef05e8905504d70d7eef22",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFrrw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:19Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFvjQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "9ce504a62ae7bda3a808a3ceb04f2040509042ef22cb9ccab883cf6f18382e21",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFvjQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:23Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBFzcw": {
-      "active": true,
+      "active": false,
       "body_sha256": "fd5bd43c19f6f7f687a0157ae46034a399e20853bfc5b1030ada80af0eb4c212",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBFzcw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:27Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBG1tw": {
-      "active": true,
+      "active": false,
       "body_sha256": "aff79f08320085a0271e2b7afeb231ce26ed5208f1d396ff1a3c435ae6f82a0b",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBG1tw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:36Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBG5Tw": {
-      "active": true,
+      "active": false,
       "body_sha256": "d38f1a9b7c9e38642e75129bbe6089cc07ca1ed3a46e17a8a76cacd5b86ca121",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBG5Tw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:40Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBG8-g": {
-      "active": true,
+      "active": false,
       "body_sha256": "896efef9f26d100cc2d7909db2f05eeb73766d3ccdb9bcff5521c94b63413835",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBG8-g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:43Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGCuw": {
-      "active": true,
+      "active": false,
       "body_sha256": "d0983bcfebcf6a3c3b43fcf4d76334a874e8f0ce807f1e1087197a8e1043abdb",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGCuw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:43Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGGpg": {
-      "active": true,
+      "active": false,
       "body_sha256": "6cc6acc703aa629d7ba963b2e79b80ed4e7275e7709f1a8f9af6c06416fc7ce2",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGGpg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:47Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGKqg": {
-      "active": true,
+      "active": false,
       "body_sha256": "f52c4637473341810bf068b42157c23ce7063336d8dc44aed13d8010db9d6b87",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGKqg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:51Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGOhw": {
-      "active": true,
+      "active": false,
       "body_sha256": "76c31bf36339e942911fc68044e74935ac29791d46cdfcf5f8afe43b5c989191",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGOhw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:55Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGSQw": {
-      "active": true,
+      "active": false,
       "body_sha256": "7b40c7f12b4d7797fcbcab5169b1184d6490a270041c753ea579ab8042c09e66",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGSQw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:32:59Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGWfA": {
-      "active": true,
+      "active": false,
       "body_sha256": "bf9bd48a2a73bac4d2dcdfd9d23ca4defafabc0025345ec1e7471cb6690c102a",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGWfA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:03Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGajQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "25bfe1f01450465698ff43340c920702851d552f8204177463c7e8a06e2bb5bf",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGajQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:07Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGeTw": {
-      "active": true,
+      "active": false,
       "body_sha256": "1f6e1e4957b62f7b15c7dd1ceec7ba93fd430b2e31a0b225f291330a66ec1149",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGeTw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:11Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGiHg": {
-      "active": true,
+      "active": false,
       "body_sha256": "b2b77749613b55a1c50705f8924df201a1b93f221db31b9b166bac0111299506",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGiHg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:15Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGl6Q": {
-      "active": true,
+      "active": false,
       "body_sha256": "55d4f49b93bba4a284c7a9a6fc7e0f82d05fc5bf0c0e3062e233c92ee2facd33",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGl6Q",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:19Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGqKQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "9dc7ca31a087dc0da01fe0401a2b7e25436f1b2f7dc7dc34bc86b73d0abc93ac",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGqKQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:23Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGuDw": {
-      "active": true,
+      "active": false,
       "body_sha256": "65dfdd679074432140598b8588cc918e149cb74b8c45cbc06aecdeca4178590c",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGuDw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:27Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBGx-w": {
-      "active": true,
+      "active": false,
       "body_sha256": "d05682ddba0fedf5d04d050cb5fbadc37df2a3ec9e503d46f3b3912b375d012d",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBGx-w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:32Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBH3ww": {
-      "active": true,
+      "active": false,
       "body_sha256": "0c7d0fd022d9be3417aae61f5da095a93cd268161c67e47d2211f43cd5107220",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBH3ww",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:46Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBH7ng": {
-      "active": true,
+      "active": false,
       "body_sha256": "dc1899cc65bd0ba721e4876c8418f0c3d63d875ed6bc5ab4106310a884a0e00f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBH7ng",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:50Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHA3A": {
-      "active": true,
+      "active": false,
       "body_sha256": "b7a512b472b6ae4bcfb1d4e9a3e3ef30f4bf41e08235ba522e4238a5be60b9b4",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHA3A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:48Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHEpQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "7c10de4645e2d04d24e585075d5f88028934613140bd2292181469d425d743fc",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHEpQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:52Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHIsw": {
-      "active": true,
+      "active": false,
       "body_sha256": "e4cc04de5127320de45c667019e36417934825df01fafdcc97bddb535cacf7f3",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHIsw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:33:56Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHM4Q": {
-      "active": true,
+      "active": false,
       "body_sha256": "3f6694fc8d74e0f09647cadbc9c274920197219f634e455cbbe055dde6bb5957",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHM4Q",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:00Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHQwA": {
-      "active": true,
+      "active": false,
       "body_sha256": "b2c9bfb3d4ce9ea8f6f18f059513fb26c098fffa0fbeb8f380740024a8fd8ec5",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHQwA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:04Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHUeQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "34a59e0cf52adb8c7af038214c48292c2c4593935fe099f8806c0a6d25ecdd51",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHUeQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:08Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHYaw": {
-      "active": true,
+      "active": false,
       "body_sha256": "a89fd859c76c499faaa7cf058ee40718735d8041c5043f2f57dc5bfea773cd27",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHYaw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:13Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBH_2w": {
-      "active": true,
+      "active": false,
       "body_sha256": "f3c968e7b8415872f9176a2b02c7413516e9dc481260f91848882197e86ebc62",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBH_2w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:55Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHcSA": {
-      "active": true,
+      "active": false,
       "body_sha256": "431c31f816cc17c2f7949b47dc1938be061ce2085c25a9011d2553271cae33bc",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHcSA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:17Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHgKw": {
-      "active": true,
+      "active": false,
       "body_sha256": "de2f041d7d7163ce97dc8e0d555016e3298092ff71f599724e1336cd9bacf3dc",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHgKw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:21Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHj2Q": {
-      "active": true,
+      "active": false,
       "body_sha256": "ca54bc7599232cfc1c84489611ea783f188dd836757606c028b554c7064ff5c4",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHj2Q",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:25Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHn0w": {
-      "active": true,
+      "active": false,
       "body_sha256": "63d2cc97ff240e6e96c8110a7af535343bc196b3ba9f53fc31e39cd4dba9d03e",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHn0w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:29Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHr7g": {
-      "active": true,
+      "active": false,
       "body_sha256": "c1ffc154ffccd9ae13547ffb0a7a6cdb0217d1d5f4f0aeffd7faf4fc5acd33d2",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHr7g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:33Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHv2w": {
-      "active": true,
+      "active": false,
       "body_sha256": "dd47f255010d4734ebfa3b6e7856c54934c339efeed642b22d4a61e6cb6aff1b",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHv2w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:37Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBHz9Q": {
-      "active": true,
+      "active": false,
       "body_sha256": "8d12d1dedb2be2c042c948f840f648603588ef3efdfd269a954291cc07611f40",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBHz9Q",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:42Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBI0Ew": {
-      "active": true,
+      "active": false,
       "body_sha256": "ba080f42a9773dc0845287e18c5c0dc209800a4bc55dca1c4a1014753d3d3177",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBI0Ew",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:50Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBI4cA": {
-      "active": true,
+      "active": false,
       "body_sha256": "329f1cff6c6172fa69fc21f6a40d7f22f171d8b473183fd6b70f9997d8a0d541",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBI4cA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:54Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBI8gw": {
-      "active": true,
+      "active": false,
       "body_sha256": "381b26fbd7c39b8af7a8676e74e2cfa2812c3de36609cb3bfc7f34d3e64efa39",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBI8gw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:58Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIDpw": {
-      "active": true,
+      "active": false,
       "body_sha256": "69c4f6031e6fa7ade80fc751a1a355dd57bc833547c485e3012a8c8f19dcbe77",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIDpw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:34:59Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIHrQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "bea76ec486c39fd96d28a3acc22ac51e773cc496409d0ae8e682cb8f1c9e91e4",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIHrQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:03Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBILtg": {
-      "active": true,
+      "active": false,
       "body_sha256": "8b3a9cf1b6e0aaf899b6c06c3de47d7fe8bf817f2375d75e46acefa95fe03daa",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBILtg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:08Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIPZw": {
-      "active": true,
+      "active": false,
       "body_sha256": "d57c9f0272c0ae1c07514b5f2431909f59ccf8edfb8666a50651e4353d96d0b6",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIPZw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:12Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBITug": {
-      "active": true,
+      "active": false,
       "body_sha256": "f50540c3653a43c0f15f16500dc84a71e80b1204022a0a2c517d946f540a3ef2",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBITug",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:16Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIX3w": {
-      "active": true,
+      "active": false,
       "body_sha256": "2c59e408775c45be04740fe5b795f1481f9ac8a844b6bce6c2178b0727417a75",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIX3w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:20Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIbyQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "7014782b50f95c22911c0513aa6462a5168990602eac6e98d401b272e87a4b9c",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIbyQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:24Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIf8g": {
-      "active": true,
+      "active": false,
       "body_sha256": "1a7570bd6d34c0c0336ad7ed96964c00e01d194d7ab843900b6e462d2d5de3d0",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIf8g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:29Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIj8Q": {
-      "active": true,
+      "active": false,
       "body_sha256": "7562c8d0efc4adb3e895e2fce04921baa6dfb4367491f9d68ada85b6a438f289",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIj8Q",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:33Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIohQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "134888c4707512bffc1a251eea0407f8a2fd3a5158841ab0addb05826ee68c10",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIohQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:38Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIsUA": {
-      "active": true,
+      "active": false,
       "body_sha256": "376f99b653a610c7606561c55f0595245b14f99fc0814357d7c8ccd5d1c462a7",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIsUA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:42Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBIwYg": {
-      "active": true,
+      "active": false,
       "body_sha256": "421961532342a9f9408f758f787255cfc26c1633495289d08ef387e720538d26",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBIwYg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:35:46Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJ0UQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "cc981c43cf277c7ceaee5d3646b2357a05bb6b7e6f4ebeb6fec793cad503333f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJ0UQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:56Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJ4Dg": {
-      "active": true,
+      "active": false,
       "body_sha256": "21ae69463056b085772722c92b251f698bf85e711e43af6ab098ba28eba4c96f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJ4Dg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:00Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJ7vQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "ebf6cd463ff8e096e4f7cb6d7ea55919caae9febdf591b3a0fd4e6fb0e6cb192",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJ7vQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:04Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJAQw": {
-      "active": true,
+      "active": false,
       "body_sha256": "07f54be0749bc5037e790c352aa198461fdf2db0943ee7e1bacc90f42cf14422",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJAQw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:02Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJD5A": {
-      "active": true,
+      "active": false,
       "body_sha256": "6db89e8911fe8573e3b9cb8272004e4932200df0b980bd8f83332ac0bc4ffe21",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJD5A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:06Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJH3A": {
-      "active": true,
+      "active": false,
       "body_sha256": "ec119fb99a7f8c60df80bb60ee79aeb3fa1c464dbbbffa31141a1b50a74e4845",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJH3A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:10Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJMpA": {
-      "active": true,
+      "active": false,
       "body_sha256": "a8158b47d11b809f374788420cbc6074e45ec85c4147a4cda0601b44f4f9dfc6",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJMpA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:15Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJQiw": {
-      "active": true,
+      "active": false,
       "body_sha256": "67a518fa41e9b590fd995110b654d35172bcbad424a7f265f45ffbde5fccd5e1",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJQiw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:19Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJUhQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "6eeb99e33337a0ee0dd196f2dc3e0d48fe314ba40be6fd4674eba1e9299037b5",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJUhQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:23Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJZYA": {
-      "active": true,
+      "active": false,
       "body_sha256": "2a603c839b22ebd1252b9a7eba1d836b8276f081e2f835d2826fe59f80fb2a7b",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJZYA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:28Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJ_Lw": {
-      "active": true,
+      "active": false,
       "body_sha256": "44f5d05d4e28e91a4d63c1ab2f5bce63b6edd63de3d699d883bf08a44f52be19",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJ_Lw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:08Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJdkA": {
-      "active": true,
+      "active": false,
       "body_sha256": "fc20312c161f9001b37b15380ebadda342187cfa3edd3c813f8c09ddc876a6da",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJdkA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:32Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJhWg": {
-      "active": true,
+      "active": false,
       "body_sha256": "ba1373e30d5b770550afa84d61679b6f5f1b666f376ef3b3d770316057bda361",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJhWg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:36Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJlQw": {
-      "active": true,
+      "active": false,
       "body_sha256": "1359011463b641d435e2cfa4561a4f4024057efb5b7faf48dc6128d5628d8e24",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJlQw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:40Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJpIg": {
-      "active": true,
+      "active": false,
       "body_sha256": "39d34957bff999f66f69e46c2df8326a8b037d22bf71e8c53371f09678bcc3b7",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJpIg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:44Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJs7A": {
-      "active": true,
+      "active": false,
       "body_sha256": "62cfc5ab52a5841c273a0096625d54b57161764b15ebb83885e358fb9153f904",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJs7A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:48Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBJw1Q": {
-      "active": true,
+      "active": false,
       "body_sha256": "09a016e4165af9d01dc866bbd8059b9acc81c77e4da248819b3e4f9cd882a82b",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBJw1Q",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:36:53Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBK-nA": {
-      "active": true,
+      "active": false,
       "body_sha256": "8c27caab85d70c20c08b2cc24915dbc5d2edfd58bc9dc3ab27494c70a29d1474",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBK-nA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:13Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBK1yg": {
-      "active": true,
+      "active": false,
       "body_sha256": "0afbbd15ccea1e63a4f7f98b5541977b0f9eec1583003db358f4698734e893ad",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBK1yg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:05Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBK6RA": {
-      "active": true,
+      "active": false,
       "body_sha256": "a46019e1aa4fd279dfc7c8204e6f50a6cf3a071a354da53d305b90cc467b49d0",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBK6RA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:09Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKDqg": {
-      "active": true,
+      "active": false,
       "body_sha256": "81b3c82a51bd20079bff6f4c1932a05af0bf32b0fa878358ea8186a843fdb36d",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKDqg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:12Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKHfA": {
-      "active": true,
+      "active": false,
       "body_sha256": "a257cb451b7d1b36a0964c690c0b9929077fe2a1f43225063f6dd2c8c0c68e64",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKHfA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:16Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKLBQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "5c2bc93262db562b30e296308de277b7702b1474c5216b485fd730df1a636dff",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKLBQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:20Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKO1w": {
-      "active": true,
+      "active": false,
       "body_sha256": "61b49657f9ff9b3e6ebd6710ef6387027ae7dae83dc8df896403ae84281ea9ab",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKO1w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:24Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKTLQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "0a74e9fc3ac116b54d5e54774a0a5542b873dd9b718ff24f147e4e98689c0e81",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKTLQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:29Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKXLg": {
-      "active": true,
+      "active": false,
       "body_sha256": "3d83dcffe7dbcc7a73b7d2ba0e9c3deb2a1cbe70f568fa07a6a31cde8a5d71f7",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKXLg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:33Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKbAw": {
-      "active": true,
+      "active": false,
       "body_sha256": "72def70070ab8c24c2de0e079e84a9d3669a7d2a784f3ff5f2e2b228b1e949cd",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKbAw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:37Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKekw": {
-      "active": true,
+      "active": false,
       "body_sha256": "ff098f9b1c980db1c9b1473c1039263dcb08c5c72812ed23fee78f7a82d76bba",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKekw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:41Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKinQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "979479b5770ee44acac872178e47c064af5d27f51a5341b4f0ca633d006202c9",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKinQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:45Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKmMQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "92a41fc48d170eec2e117b5047df63497ba561bfed5d3c489ea2f7fa41704144",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKmMQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:49Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKp3A": {
-      "active": true,
+      "active": false,
       "body_sha256": "b2d2424d64df5a68779005e01a1ebe0e3d3fac1b169ecc8206a6228758aad50f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKp3A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:53Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKtVw": {
-      "active": true,
+      "active": false,
       "body_sha256": "85140c747dbbd11f828b5cb87ae56a356cc27013dba210fac2e3690bdc9f9b9f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKtVw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:37:57Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBKxlw": {
-      "active": true,
+      "active": false,
       "body_sha256": "c659b4700e93b2c79f3f2d2832271cd40ed72ebe3a9fa7d30fee78ef8a345763",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBKxlw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:01Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBL0gA": {
-      "active": true,
+      "active": false,
       "body_sha256": "f3209116282b7aa960a184d8e0209a30b6344b9398ddbc93389758fd44ad7e6c",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBL0gA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:09Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBL4WQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "416955f4584479b7c7f14dbb5cf2e5ca110612d2ba556223fa330a224297ee2d",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBL4WQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:13Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBL8Kg": {
-      "active": true,
+      "active": false,
       "body_sha256": "1f7f1790756145d7f52da92581dc3c5fc32af5f0646b8dd25b7bccfc66de8314",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBL8Kg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:17Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLCbg": {
-      "active": true,
+      "active": false,
       "body_sha256": "00ec714aad03d9f8ef2c50d9569df23e7eaa400fb0c4b8958b50d786112f2d96",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLCbg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:17Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLGUg": {
-      "active": true,
+      "active": false,
       "body_sha256": "a456aa7042bfe5abde2bbde2b62c87c7c9cb566fcdd37e3d208a42b29673cec2",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLGUg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:21Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLKHQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "4b7106616838dacdcf80f6649c867a88ec6ad4d982fdec2931cad70ffa94f2b8",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLKHQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:25Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLN7A": {
-      "active": true,
+      "active": false,
       "body_sha256": "6e081eb28c6de2ae34ff2aed6bceb49a73eea407ffdc88f58bbbb48a081d4c80",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLN7A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:29Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLR9w": {
-      "active": true,
+      "active": false,
       "body_sha256": "24a57903b2f22bea9b5e9713047bb284adbfd8e0b732f368b6f6d66b942a2008",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLR9w",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:33Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLVTQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "81c37ff2d605d82548f43c3b4be3902d4bc7ee2535a814f5d989b988e4369e89",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLVTQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:36Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLZTQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "863a9449644384987335aabaa36eb7d0c7cc53c93d2006f322aeea3f97c0b697",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLZTQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:40Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLdCA": {
-      "active": true,
+      "active": false,
       "body_sha256": "0388e26dcbebf91d0a5e60a03740632444fa0d68d67a68ba6d1963ce3aa01dc1",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLdCA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:44Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLg1g": {
-      "active": true,
+      "active": false,
       "body_sha256": "96e3a43dc13d45acf315380422de8824e741a4c4bff29639847f4b03986946e3",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLg1g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:49Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLkPQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "8774edf4512be54d2b7d59d2a9655477fc94debf1c1ea0d70710e9da7f001b23",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLkPQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:52Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLn5g": {
-      "active": true,
+      "active": false,
       "body_sha256": "3c0df47051f866e8aa299efe76817af2017325a99fce42239dfc6936b9d6dadc",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLn5g",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:38:56Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLrzg": {
-      "active": true,
+      "active": false,
       "body_sha256": "cec9b046ea22a05dd5544019d07ad591fd53ab9f3e1e44b2c3705456e8fe14c7",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLrzg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:00Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBLwVw": {
-      "active": true,
+      "active": false,
       "body_sha256": "50bafca47fb02dbca3a3d6713ff012e71c9de502e4bd7b2b31b6b59341a26b05",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBLwVw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:05Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBM0dg": {
-      "active": true,
+      "active": false,
       "body_sha256": "9b16f5cb722f09be3b2e8740c2fd1ea1608f4465371086af1fb7f9d15c179b91",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBM0dg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:14Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBM4VA": {
-      "active": true,
+      "active": false,
       "body_sha256": "fdd76391ce4c39e3e9ed81a38bc5bf3c76d859ff82ed882ece08ae4389faf37a",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBM4VA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:18Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBM8fA": {
-      "active": true,
+      "active": false,
       "body_sha256": "f762729fefa52bea8da1468a5dac9732ecaf0d8027632e694a80ab97b50fb2b7",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBM8fA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:22Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMAJQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "c75b96efffe5a1d15232b264fe92afa9b8f4d33fa772116dec01f7e9cf6e61f4",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMAJQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:21Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMDqg": {
-      "active": true,
+      "active": false,
       "body_sha256": "fce39460adaadb032b4a507b015bbdd3ff550ee113fcb7ac1d0648d79fec49a6",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMDqg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:25Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMH1A": {
-      "active": true,
+      "active": false,
       "body_sha256": "e9fd657ef7d4ab96ab8ebe438056209f0548da9e20d63734858ca5427044a50e",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMH1A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:30Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMLsg": {
-      "active": true,
+      "active": false,
       "body_sha256": "77f4a2dfc670f98dd38225e8c4f1a415703278a815efe10faefb8e887057e97a",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMLsg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:33Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMPgw": {
-      "active": true,
+      "active": false,
       "body_sha256": "5faa3730cfd536d07cff5a9ffe24dd089fc20deb2e2047bc7697698d6421a46d",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMPgw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:37Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMTaw": {
-      "active": true,
+      "active": false,
       "body_sha256": "bbd856b22263caef087d3f918947abcc3e45468fb1fe0b169434ea864052b8bb",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMTaw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:41Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMXig": {
-      "active": true,
+      "active": false,
       "body_sha256": "9caee7d0e85d707a11b3098c991abc7afd82816a2d7f3d25f795d14369710665",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMXig",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:46Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMbYQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "8ce64e2090c8940222cdbb175028ea9ec4517653cb5f109ea04791f54cc1ed52",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMbYQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:49Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMfbA": {
-      "active": true,
+      "active": false,
       "body_sha256": "74a9965293c202533b7da39cb74b8fa7849cd7c1eb7f3ee9439b4d0d4305e550",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMfbA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:53Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMjww": {
-      "active": true,
+      "active": false,
       "body_sha256": "be14fabef5bc697982b1b0b3da7510d78138d52721dd3d3446cb429b49aeb8cf",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMjww",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:39:57Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMn3A": {
-      "active": true,
+      "active": false,
       "body_sha256": "96611e29e003533f181e2f6c025ce9566d1b9b9b7d7c21e37cd6e0c70327e154",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMn3A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:01Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMsHQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "fabd83ce75322a745402996bb4dae9d95fb76f610e945ce302a9fc87831b063f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMsHQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:06Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBMwOg": {
-      "active": true,
+      "active": false,
       "body_sha256": "67f8098788477faef471ba0815b4817397e5b3625c467093c5ebbfcf5f13b876",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBMwOg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:10Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNArQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "3e8dc3b34248968ceed4b1fbc2132b49f3eaa0b3e1c71bc3e6aaa2b1ea841914",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNArQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:26Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNE3A": {
-      "active": true,
+      "active": false,
       "body_sha256": "5e01d18c109f52a3916b253c79b066c08edf37b19fd1c8a2a16e2cf8f80d3db1",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNE3A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:30Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNJDA": {
-      "active": true,
+      "active": false,
       "body_sha256": "d9b40338023c30c16c0b748c033cef93e68229c7993b2c4016ba2ddfc4e65b0f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNJDA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:34Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNNEA": {
-      "active": true,
+      "active": false,
       "body_sha256": "cd2984bba16d7a399c3d4bfa0455318f6c3b5c62ca33ff3453abbc701a03c09e",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNNEA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:38Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNQsA": {
-      "active": true,
+      "active": false,
       "body_sha256": "5865eb6678b320b98999a42aeb70158a3cd9759ed932444236ad02213063673d",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNQsA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:42Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNUSw": {
-      "active": true,
+      "active": false,
       "body_sha256": "e554c888005ff85ffe3e6cb0b8d45873ea1c59804f51a1d62baaef5269623d45",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNUSw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:45Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNYOg": {
-      "active": true,
+      "active": false,
       "body_sha256": "d8caf90addd47bb389530d6728a4de3b6c095ab4f99559c8102369cbf72a0b6f",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNYOg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:49Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNcCg": {
-      "active": true,
+      "active": false,
       "body_sha256": "76495a7f11f65ea03ee3dbfdf74764ed37d1343b290a7863ec1b52360a1ab72c",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNcCg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:53Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNfvQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "807b72a09fbe68d09211ce1789710d940bd23a878e48153f50744ee46b009289",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNfvQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:40:57Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNi9A": {
-      "active": true,
+      "active": false,
       "body_sha256": "68b1fc5e09f3aad36bea1c7873f555a25d2c308861c4e10d4c93e431ba9afa1e",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNi9A",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:41:01Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNmMA": {
-      "active": true,
+      "active": false,
       "body_sha256": "05dbcbd2d32a1cb52a3ee4bbd6b887b7457bc4eca1cef57ad451d820737d37b6",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNmMA",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:41:05Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNqVQ": {
-      "active": true,
+      "active": false,
       "body_sha256": "c603cf6293b5dddcff302700956f9223c374bd341840a987250a9c04d00d12cf",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNqVQ",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:41:09Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNtrw": {
-      "active": true,
+      "active": false,
       "body_sha256": "103043b363c9bd893bcee15cfef8f4d7fa8b480556c66c824e49dd5cea7c9993",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNtrw",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:41:13Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABvBNxTg": {
-      "active": true,
+      "active": false,
       "body_sha256": "8a5f6b5d0b3fcf3b9cd561e59bf584ebb3c4a57148eb252793c8828f5591dec9",
       "confidence": "high",
       "content_node_id": "I_kwDOWlgTcM8AAAABvBNxTg",
       "content_type": "issue",
-      "decision": "FLAG",
+      "decision": "ALLOW",
       "escalate_to_maintainers": false,
-      "exclude_from_agent_ingestion": true,
-      "exclude_from_website": true,
+      "exclude_from_agent_ingestion": false,
+      "exclude_from_website": false,
+      "original_decision": "FLAG",
+      "original_rule_ids": [
+        "R06"
+      ],
+      "original_would_enforce_decision": "MINIMISE",
       "pending_publication_reconcile": false,
+      "recovered_policy_version": "1.2.2",
+      "recovered_utc": "2027-01-02T15:36:36Z",
+      "recovery_reason": "registry_sync_reevaluation_allow",
       "rule_ids": [
         "R06"
       ],
       "updated_at": "2027-01-02T14:41:17Z",
-      "would_enforce_decision": "MINIMISE"
+      "would_enforce_decision": "ALLOW"
     }
   },
   "repository_id": 1515721584,
   "schema_version": "rtz-automod-quarantine-v1",
-  "updated_utc": "2027-01-02T14:48:39Z"
+  "updated_utc": "2027-01-02T15:36:36Z"
 }
