@@ -1,0 +1,12 @@
+#@sbean version=2
+#@kind alg
+#@race ML210
+#@spec_version 1
+#@case ML210-1
+#@parent baseline
+alg ml210_1_gpu_1770 {
+  hadamard_orthogonal cuda_sa_1770(dim: 16) {
+    stage(block: 8, perm: [6, 15, 7, 14, 5, 12, 4, 13, 9, 1, 10, 3, 0, 11, 2, 8], signs: [1, 1, -1, 1, -1, 1, -1, 1, 1, 1, 1, -1, 1, 1, 1, -1]);
+    stage(block: 8, perm: [15, 12, 10, 14, 8, 11, 9, 1, 0, 6, 13, 2, 7, 5, 3, 4], signs: [1, 1, 1, 1, -1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1]);
+  }
+}
