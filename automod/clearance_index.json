@@ -14251,6 +14251,19 @@
       "updated_at": "2026-12-31T02:16:32Z",
       "would_enforce_decision": "ALLOW"
     },
+    "IC_kwDOWlgTcM8AAAAB75qXBA": {
+      "content_node_id": "IC_kwDOWlgTcM8AAAAB75qXBA",
+      "content_sha256": "b101f6a1c5c44a931a4e1143a486640ce0bc8eab210a5c254476f63c4fa098b7",
+      "content_type": "issue_comment",
+      "decision": "ALLOW",
+      "evaluated_utc": "2027-01-02T19:31:44Z",
+      "override_applied": false,
+      "policy_version": "1.2.2",
+      "repository_id": 1515721584,
+      "revision": "2027-01-02T19:26:53Z",
+      "updated_at": "2027-01-02T19:26:53Z",
+      "would_enforce_decision": "ALLOW"
+    },
     "IC_kwDOWlgTcM8AAAAB7Aw0pQ": {
       "content_node_id": "IC_kwDOWlgTcM8AAAAB7Aw0pQ",
       "content_sha256": "a49f9ea70a781ecd8a3631a8159c5a547b8a3b8de40391f398efaeaccd7af439",
@@ -18598,12 +18611,12 @@
       "content_sha256": "9dd519568b3654b3d2883eb325bc755b2ac87c87673f3f57ca463cdbd34cff7d",
       "content_type": "issue",
       "decision": "ALLOW",
-      "evaluated_utc": "2026-12-31T23:00:34Z",
+      "evaluated_utc": "2027-01-02T19:31:44Z",
       "override_applied": false,
       "policy_version": "1.2.2",
       "repository_id": 1515721584,
-      "revision": "2026-12-31T22:45:56Z",
-      "updated_at": "2026-12-31T22:45:56Z",
+      "revision": "2027-01-02T19:26:53Z",
+      "updated_at": "2027-01-02T19:26:53Z",
       "would_enforce_decision": "ALLOW"
     },
     "I_kwDOWlgTcM8AAAABtu-4wg": {
@@ -29345,7 +29358,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2027-01-02T19:09:03Z",
+  "last_scan_utc": "2027-01-02T19:31:44Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -29355,7 +29368,7 @@
   "repository_id": 1515721584,
   "scan_stats": {
     "canonical_registry_issues": 1090,
-    "dedicated_comments": 160,
+    "dedicated_comments": 161,
     "dedicated_issues": 1,
     "discussion_comments": 0,
     "discussion_replies": 0,
@@ -29363,8 +29376,8 @@
     "issues_comments_since_used": 1,
     "open_issues": 1087,
     "per_issue_comment_targets": 27,
-    "per_issue_comments": 43,
-    "recent_comments_scanned": 0,
+    "per_issue_comments": 38,
+    "recent_comments_scanned": 3,
     "skipped_unchanged_issues": 1086
   },
   "schema_version": "rtz-automod-clearance-v1",
