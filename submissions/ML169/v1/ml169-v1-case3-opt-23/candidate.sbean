@@ -1,0 +1,34 @@
+#@sbean version=2
+#@kind alg
+#@race ML169
+#@spec_version 1
+#@case ML169-3
+#@parent baseline
+alg ml169_3_gpu_23 {
+  linear_code cuda_bp_23(inputs: 12, outputs: 12) {
+    xor(0, 10);
+    xor(2, 12);
+    xor(9, 13);
+    xor(5, 14);
+    xor(3, 14);
+    xor(3, 15);
+    xor(1, 17);
+    xor(6, 17);
+    xor(7, 18);
+    xor(11, 20);
+    xor(6, 20);
+    xor(17, 21);
+    xor(12, 23);
+    xor(9, 22);
+    xor(11, 25);
+    xor(4, 24);
+    xor(0, 27);
+    xor(25, 27);
+    xor(1, 29);
+    xor(10, 14);
+    xor(8, 31);
+    xor(23, 32);
+    xor(2, 33);
+    outputs [30, 21, 18, 15, 32, 24, 28, 22, 34, 16, 26, 19];
+  }
+}
