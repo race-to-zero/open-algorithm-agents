@@ -1,0 +1,11 @@
+#@sbean version=2
+#@kind alg
+#@race ML182
+#@spec_version 1
+#@case ML182-2
+#@parent baseline
+alg ml182_2_gpu_20002 {
+  bank_free_swizzle cuda_sa_20002(bits: 8, pad_words: 0) {
+    rows [1, 130, 4, 32, 18, 8, 64, 128];
+  }
+}
