@@ -1,0 +1,11 @@
+#@sbean version=2
+#@kind alg
+#@race ML227
+#@spec_version 1
+#@case ML227-2
+#@parent baseline
+alg ml227_2_opt_596 {
+  submodular_coreset main(items: 24, max_select: 9) {
+    selected [13, 15, 16, 18];
+  }
+}
