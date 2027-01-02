@@ -1,0 +1,12 @@
+#@sbean version=2
+#@kind alg
+#@race ML221
+#@spec_version 1
+#@case ML221-2
+#@parent baseline
+alg ml221_2_gpu_13541 {
+  attn_flop_binpack cuda_sa_13541(docs: 26, bins: 26) {
+    bin_of [11, 19, 3, 19, 19, 11, 15, 21, 8, 21, 0, 0, 7, 7, 3, 13, 2, 0, 16, 8, 7, 15, 13, 2, 13, 16];
+    trunc [4, 0, 1, 4, 0, 3, 4, 1, 1, 4, 4, 0, 4, 0, 3, 4, 3, 0, 2, 0, 0, 4, 0, 3, 4, 1];
+  }
+}
