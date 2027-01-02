@@ -31152,7 +31152,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2027-01-02T20:35:38Z",
+  "last_scan_utc": "2027-01-02T20:48:42Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -31168,14 +31168,14 @@
     "discussion_replies": 0,
     "discussions": 1,
     "issues_comments_since_used": 1,
-    "open_issues": 1125,
-    "per_issue_comment_targets": 61,
-    "per_issue_comments": 63,
-    "recent_comments_scanned": 79,
-    "skipped_unchanged_issues": 1090
+    "open_issues": 1249,
+    "per_issue_comment_targets": 27,
+    "per_issue_comments": 42,
+    "recent_comments_scanned": 23,
+    "skipped_unchanged_issues": 1248
   },
   "schema_version": "rtz-automod-clearance-v1",
   "stale_after_seconds": 1800,
-  "verified_ledger_sha256": "3e7aa5829704a193fbe6271ab9b472be3807870c8f6741925406be29e681ee28",
+  "verified_ledger_sha256": "c10739011c8fcd8d75eb7b6084da88ad30a0aa14d4f28c47380260b2b14ad6be",
   "warn_after_seconds": 900
 }
