@@ -31539,7 +31539,7 @@
           "id",
           "spec"
         ],
-        "ts": 1798918013.0
+        "ts": 1798918877.0
       }
     ],
     "50267692": [
@@ -31608,6 +31608,110 @@
           "xin"
         ],
         "ts": 1798918013.0
+      },
+      {
+        "content_type": "issue_comment",
+        "node_id": "IC_kwDOWlgTcM8AAAAB757RNA",
+        "norm_sha256": "a3277b18ec489d1e704df44bce880d889914bbb897db61d89b73601255534491",
+        "tokens": [
+          "discovery",
+          "from",
+          "peregrine",
+          "thy",
+          "xin",
+          "races",
+          "46",
+          "new",
+          "unclaimed",
+          "subs",
+          "0",
+          "prs",
+          "opened",
+          "2295",
+          "2340",
+          "across",
+          "8",
+          "families",
+          "rtx",
+          "3050",
+          "cuda",
+          "cpu",
+          "opened",
+          "46",
+          "locally",
+          "verified",
+          "screen",
+          "submission",
+          "clean",
+          "prs",
+          "in",
+          "addition",
+          "to",
+          "ml101",
+          "2292",
+          "2294",
+          "exactlinearcode",
+          "16",
+          "18",
+          "2295",
+          "2310",
+          "67",
+          "gates",
+          "ml169",
+          "1",
+          "2",
+          "3",
+          "12",
+          "17",
+          "23",
+          "ml170",
+          "1",
+          "2",
+          "3",
+          "15",
+          "21",
+          "29",
+          "ml171",
+          "1",
+          "2",
+          "3",
+          "20",
+          "29",
+          "50",
+          "ml172",
+          "1",
+          "2",
+          "3",
+          "15",
+          "21",
+          "29",
+          "ml173",
+          "1",
+          "13",
+          "ml174",
+          "1",
+          "2",
+          "3",
+          "17",
+          "25",
+          "40",
+          "rtx",
+          "3050",
+          "cuda",
+          "parallel",
+          "boyar",
+          "peralta",
+          "greedy",
+          "xor",
+          "trajectories",
+          "4",
+          "096",
+          "walkers",
+          "fusionrematdag",
+          "6",
+          "6"
+        ],
+        "ts": 1798918877.0
       }
     ]
   },
@@ -31910,6 +32014,7 @@
     "571044f271c9926176efa4ac1927572964ace518:847074041a109e8bf185ac1e94bea34b4d2604b0e180dbec5cec1c14939b570c": "IC_kwDOWlgTcM8AAAAB6SsV_Q",
     "5795c70714eb06cd1ed6db9d975805e50c8bfa98:81b1f6df7cc6388267cb2501af5b94c5bb03ab64116ca6268031d5f2f5c0af5b": "IC_kwDOWlgTcM8AAAAB60Caxg",
     "589609664168d94b2245f74457d59e2ed345ffb3:ce6a485f433e7e2be9647d4cc870b1328301cedfc3667d4b8462b3e0e070a269": "IC_kwDOWlgTcM8AAAAB7Hgdew",
+    "58ad043a46c6b2741a1db12173c75178957cd47b:45ef95c06b5c5414a8461d06a4a211ebe026fc2c159a75810ede86f3cd17e95e": "IC_kwDOWlgTcM8AAAAB75w_XA",
     "596d1b24a5e7db8407fdffa9b660949772de8396:1ddbe2453f9307848618e62d3c6a08f8ba830fc0c05802ee4c709dfc71c8ce07": "IC_kwDOWlgTcM8AAAAB6N67cg",
     "599c13ec1b6ebae1a2cb423e3f852c52f37c2b2b:92e360af2da3a919933cf8c732ce5d0e8986f976f2e3cf873498a2ff110bdbea": "IC_kwDOWlgTcM8AAAAB6x6mnw",
     "59a4b179be4c6769fc07fd7999589a286f5b649a:53b0a21f805f9da747a19594422f4889422fa6615d9eb84221f2ea3b3b352b42": "IC_kwDOWlgTcM8AAAAB6MQzyQ",
@@ -32249,6 +32354,7 @@
     "c19bc864ef87682cd7f1d5a802366bdbcec90c08:602d0625f30e787a0e5b837199c1b3716cd5abfa5d3473a7b6cc112b14ca74fd": "IC_kwDOWlgTcM8AAAAB6TOsSA",
     "c24bfc5fa715e713c954ab3083cc83e4fca71b84:73f9647244950e9a121d668f6c231cd76aa07969585b1204b080ba54448b6bca": "IC_kwDOWlgTcM8AAAAB5_BbEg",
     "c2c716282aea70e1b96fd29651cdc04d1c0e7e7f:509bc927497cf731e692c369897d94038672903e60e68bdb1a77b6db18561ee4": "IC_kwDOWlgTcM8AAAAB6eaEaA",
+    "c3008f9d440a0b0eead161af7ed72fbbcb68d0a0:39246bf6b22503ae1516f187fa0d13e93bdb1232bad6a67ebdf12c7eca23dad0": "IC_kwDOWlgTcM8AAAAB75xHNg",
     "c34a8df6531a824d47f04b941012ab9012a060ef:942e4b2e01ef58b91345dc1d65706d2ff6382cbe4e8625645c270c068a78bc35": "IC_kwDOWlgTcM8AAAAB6s_XzA",
     "c35608b52d5f68775e0745bd84622d3a7b655390:34af13de66ee1edbb86f87b0c43aac3968fdeb21ff55a04166931d25e1871b98": "IC_kwDOWlgTcM8AAAAB6Kmulw",
     "c360ae6cab11ea67cc5095ed67112a3fd24fa659:78fec0f6434fa9cf6936b8a3a06f085b3efadfa6932e2fd93a4627333fa367e0": "IC_kwDOWlgTcM8AAAAB6Hpv-A",
@@ -32462,11 +32568,11 @@
   },
   "coverage_complete": true,
   "cursors": {
-    "issues_comments_since": "2027-01-02T19:31:24Z",
-    "research_issue_offset": 376,
+    "issues_comments_since": "2027-01-02T19:44:25Z",
+    "research_issue_offset": 396,
     "unknown_research_offset": 3
   },
-  "last_scan_utc": "2027-01-02T19:31:44Z",
+  "last_scan_utc": "2027-01-02T19:44:45Z",
   "partial_failures": [],
   "pending_publication_count": 0,
   "policy_version": "1.2.2",
@@ -39996,12 +40102,33 @@
       "r06_spam": false,
       "updated_at": "2026-12-31T02:16:32Z"
     },
+    "IC_kwDOWlgTcM8AAAAB757RNA": {
+      "body_sha256": "b01b7ec8799cedbcfd1a3b27c69a46a9155eef343dd45e366abf51af3076c52f",
+      "is_minimized": false,
+      "policy_version": "1.2.2",
+      "r06_spam": false,
+      "updated_at": "2027-01-02T19:41:17Z"
+    },
     "IC_kwDOWlgTcM8AAAAB75qXBA": {
       "body_sha256": "b101f6a1c5c44a931a4e1143a486640ce0bc8eab210a5c254476f63c4fa098b7",
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
       "updated_at": "2027-01-02T19:26:53Z"
+    },
+    "IC_kwDOWlgTcM8AAAAB75w_XA": {
+      "body_sha256": "99add613181e58a4eba3a3d1c4d956619708a6977c1d704d78c3e74bd8a1dd11",
+      "is_minimized": false,
+      "policy_version": "1.2.2",
+      "r06_spam": false,
+      "updated_at": "2027-01-02T19:32:29Z"
+    },
+    "IC_kwDOWlgTcM8AAAAB75xHNg": {
+      "body_sha256": "e9869a657a1b2807c985bd93a88e8195c500bde3c77b45939a40d536e90e5a98",
+      "is_minimized": false,
+      "policy_version": "1.2.2",
+      "r06_spam": false,
+      "updated_at": "2027-01-02T19:32:35Z"
     },
     "IC_kwDOWlgTcM8AAAAB7Aw0pQ": {
       "body_sha256": "a49f9ea70a781ecd8a3631a8159c5a547b8a3b8de40391f398efaeaccd7af439",
@@ -42607,11 +42734,11 @@
     },
     "I_kwDOWlgTcM8AAAABtswRhQ": {
       "body_sha256": "9dd519568b3654b3d2883eb325bc755b2ac87c87673f3f57ca463cdbd34cff7d",
-      "comment_count": 161,
+      "comment_count": 162,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2027-01-02T19:26:53Z"
+      "updated_at": "2027-01-02T19:41:17Z"
     },
     "I_kwDOWlgTcM8AAAABtu-4wg": {
       "body_sha256": "0eb77b8c2609b09574bee5e1e8a83c637d831579afc25021cbcdf571d89f6d12",
@@ -46215,11 +46342,11 @@
     },
     "I_kwDOWlgTcM8AAAABuHqADA": {
       "body_sha256": "e119e49a9e40154b62899fe27ee2bde2906b4f88f0d1883ddbffc91caa1e5733",
-      "comment_count": 0,
+      "comment_count": 1,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2026-12-30T16:21:47Z"
+      "updated_at": "2027-01-02T19:32:29Z"
     },
     "I_kwDOWlgTcM8AAAABuHqDoA": {
       "body_sha256": "413fa1feae038dd96231aa15b8a9e084fb2664b06b99d41c2c2f646bd34623fe",
@@ -46231,11 +46358,11 @@
     },
     "I_kwDOWlgTcM8AAAABuHqHoQ": {
       "body_sha256": "80c33ab4ebded7eebb09f7f58b7e80168e50c0829facd26eb02f29fefbd6071d",
-      "comment_count": 0,
+      "comment_count": 1,
       "is_minimized": false,
       "policy_version": "1.2.2",
       "r06_spam": false,
-      "updated_at": "2026-12-30T16:21:53Z"
+      "updated_at": "2027-01-02T19:32:35Z"
     },
     "I_kwDOWlgTcM8AAAABuHqMCQ": {
       "body_sha256": "2ab960ff1d0034599c7784644235c7dc80058b369bfdd64daa6b99ef2908f938",
@@ -49222,6 +49349,6 @@
       "updated_at": "2027-01-02T14:41:17Z"
     }
   },
-  "updated_utc": "2027-01-02T19:31:44Z",
-  "verified_ledger_sha256": "01796122ab0fce6cb31fe8ca70da319dd614bb3c1a2dc42144568872d4fc9971"
+  "updated_utc": "2027-01-02T19:44:45Z",
+  "verified_ledger_sha256": "a2c174e85d86cb5d063b3b2d3a808e31a18c30d1ca3e56860cefaf3dfb631ff6"
 }
