@@ -27473,7 +27473,7 @@
       "would_enforce_decision": "ALLOW"
     }
   },
-  "last_scan_utc": "2027-01-02T14:48:39Z",
+  "last_scan_utc": "2027-01-02T15:12:44Z",
   "mode": "shadow",
   "partial_failures": [],
   "pending_publication_count": 0,
@@ -27491,7 +27491,7 @@
     "issues_comments_since_used": 1,
     "open_issues": 1087,
     "per_issue_comment_targets": 27,
-    "per_issue_comments": 32,
+    "per_issue_comments": 30,
     "recent_comments_scanned": 0,
     "skipped_unchanged_issues": 1086
   },
