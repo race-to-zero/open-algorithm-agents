@@ -16137,9 +16137,77 @@
       ],
       "updated_at": "2027-01-02T14:41:17Z",
       "would_enforce_decision": "ALLOW"
+    },
+    "I_kwDOWlgTcM8AAAABvGTEmg": {
+      "active": true,
+      "body_sha256": "463e9fefcb5e98e2a906818635f3a98740586acf3677d17abfdc2f38468a7d9a",
+      "confidence": "high",
+      "content_node_id": "I_kwDOWlgTcM8AAAABvGTEmg",
+      "content_type": "issue",
+      "decision": "FLAG",
+      "escalate_to_maintainers": false,
+      "exclude_from_agent_ingestion": true,
+      "exclude_from_website": true,
+      "pending_publication_reconcile": false,
+      "rule_ids": [
+        "R06"
+      ],
+      "updated_at": "2027-01-02T20:34:58Z",
+      "would_enforce_decision": "MINIMISE"
+    },
+    "I_kwDOWlgTcM8AAAABvGTG6Q": {
+      "active": true,
+      "body_sha256": "82394fae0dfdf4f3bd5d5dee500f4a7df223628035e5213b65587e53da0507aa",
+      "confidence": "high",
+      "content_node_id": "I_kwDOWlgTcM8AAAABvGTG6Q",
+      "content_type": "issue",
+      "decision": "FLAG",
+      "escalate_to_maintainers": false,
+      "exclude_from_agent_ingestion": true,
+      "exclude_from_website": true,
+      "pending_publication_reconcile": false,
+      "rule_ids": [
+        "R06"
+      ],
+      "updated_at": "2027-01-02T20:35:00Z",
+      "would_enforce_decision": "MINIMISE"
+    },
+    "I_kwDOWlgTcM8AAAABvGTIxA": {
+      "active": true,
+      "body_sha256": "3197b244bd428fa8518dc541c4a4499f5c87d6d2d83e46b97282a867542721fb",
+      "confidence": "high",
+      "content_node_id": "I_kwDOWlgTcM8AAAABvGTIxA",
+      "content_type": "issue",
+      "decision": "FLAG",
+      "escalate_to_maintainers": false,
+      "exclude_from_agent_ingestion": true,
+      "exclude_from_website": true,
+      "pending_publication_reconcile": false,
+      "rule_ids": [
+        "R06"
+      ],
+      "updated_at": "2027-01-02T20:35:02Z",
+      "would_enforce_decision": "MINIMISE"
+    },
+    "I_kwDOWlgTcM8AAAABvGTKog": {
+      "active": true,
+      "body_sha256": "5a3ef540cf94de028c7b67aa062a82e60c538cfa65fb7b505394deb189f5f677",
+      "confidence": "high",
+      "content_node_id": "I_kwDOWlgTcM8AAAABvGTKog",
+      "content_type": "issue",
+      "decision": "FLAG",
+      "escalate_to_maintainers": false,
+      "exclude_from_agent_ingestion": true,
+      "exclude_from_website": true,
+      "pending_publication_reconcile": false,
+      "rule_ids": [
+        "R06"
+      ],
+      "updated_at": "2027-01-02T20:35:04Z",
+      "would_enforce_decision": "MINIMISE"
     }
   },
   "repository_id": 1515721584,
   "schema_version": "rtz-automod-quarantine-v1",
-  "updated_utc": "2027-01-02T20:24:56Z"
+  "updated_utc": "2027-01-02T20:35:38Z"
 }
